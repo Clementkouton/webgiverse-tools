@@ -1,7 +1,16 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { autoriserRequete, ipClient } from "@/lib/limitation-debit";
 
 export async function GET(req: Request) {
+  // Route publique : 30 requêtes/minute par IP (le formulaire qui
+  // l'appelle n'a besoin que d'un appel par outil, la limite garde une
+  // large marge tout en fermant la porte au mass-crawl de la base).
+  const ip = ipClient(req.headers);
+  if (!autoriserRequete(`outils-info-ip:${ip}`, 30, 60_000)) {
+    return Response.json({ erreur: "Trop de requêtes. Ralentis un instant." }, { status: 429 });
+  }
+
   const { searchParams } = new URL(req.url);
   const slug = searchParams.get("outil");
   if (!slug) {

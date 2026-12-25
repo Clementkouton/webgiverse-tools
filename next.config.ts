@@ -56,6 +56,12 @@ import type { NextConfig } from "next";
 
 const enDeveloppement = process.env.NODE_ENV === "development";
 
+// Lot 93 — URL canonique du site (même logique que lib/app-url.ts) :
+// priorité à NEXT_PUBLIC_APP_URL, repli sur le domaine réel.
+const URL_CANONIQUE = (
+  process.env.NEXT_PUBLIC_APP_URL ?? "https://webgiverse.com"
+).replace(/\/+$/, "");
+
 const POLITIQUE_CSP = [
   "default-src 'self'",
   enDeveloppement
@@ -79,6 +85,14 @@ const POLITIQUE_CSP = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  // ───────────────────────────────────────────────────────────────
+  // Ne pas annoncer la technologie utilisée au monde extérieur :
+  // sans cette option, Next.js envoie l'en-tête « X-Powered-By:
+  // Next.js <version> » sur chaque réponse — une indication
+  // gratuite pour un attaquant qui cherche une faille connue de
+  // cette version précise.
+  // ───────────────────────────────────────────────────────────────
+  poweredByHeader: false,
   // ───────────────────────────────────────────────────────────────
   // Redirection des anciennes URL de métiers au singulier
   // (/prompts/role/consultants) vers la route réelle au pluriel
@@ -123,6 +137,39 @@ const nextConfig: NextConfig = {
   // ───────────────────────────────────────────────────────────────
   async headers() {
     return [
+      {
+        // Lot 93 — CANONICAL AUTO-RÉFÉRENT UNIVERSEL via en-tête HTTP
+        // « Link: rel="canonical" », supporté par Google et Bing.
+        // La substitution des paramètres nommés (:path*) est SUPPORTÉE
+        // dans la valeur d'un en-tête (vérifié en dev : /connexion →
+        // « <https://…/connexion>; rel="canonical" ») ; les captures
+        // numérotées ($1) ne le sont PAS — d'où le pattern nommé.
+        //   • chaque page canonise sa propre URL (sans la query) ;
+        //   • ?page=2 sur les listes canonise vers la page sans filtre ;
+        //   • les futurs contenus héritent du canonical sans y penser ;
+        //   • sans conséquence sur /api, /dashboard et /admin (non
+        //     indexés : disallow robots.txt + pages privées).
+        // Deux blocs : « /:path+ » (un segment au minimum) couvre toutes
+        // les pages SAUF la racine — sur laquelle un paramètre optionnel
+        // vide ne serait PAS substitué et sortirait littéralement ; la
+        // racine a donc son bloc dédié avec une URL fixe.
+        source: "/:path+",
+        headers: [
+          {
+            key: "Link",
+            value: `<${URL_CANONIQUE}/:path+>; rel="canonical"`,
+          },
+        ],
+      },
+      {
+        source: "/",
+        headers: [
+          {
+            key: "Link",
+            value: `<${URL_CANONIQUE}/>; rel="canonical"`,
+          },
+        ],
+      },
       {
         // En-têtes de base sur TOUTES les pages (CSP exclue : elle est
         // posée par les deux blocs suivants, contextes distincts).
