@@ -36,9 +36,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { slug } = await params;
   const prompt = await obtenirPrompt(slug);
   return {
-    title: prompt
-      ? `${prompt.emoji} ${prompt.titre} — Prompt IA | Webgiverse`
-      : "Prompt introuvable",
+    title: prompt ? `${prompt.titre} — Prompt IA | Webgiverse` : "Prompt introuvable",
     description: prompt?.description,
   };
 }
@@ -202,7 +200,7 @@ export default async function PagePrompt({ params }: { params: Params }) {
             {!premium && (
               <p className="mt-3 flex items-start gap-2 text-[12px] leading-5 text-encre/80">
                 <Lock className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-                <span>Les variables {"{{entre accolades}}"} se remplacent avec tes propres informations.</span>
+                <span>Les variables {{"{{entre accolades}}"}} se remplacent avec tes propres informations.</span>
               </p>
             )}
           </div>

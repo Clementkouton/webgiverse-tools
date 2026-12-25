@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { APP_URL } from "@/lib/app-url";
 import { Badge } from "@/components/ui/badge";
 import { formatteDate } from "@/lib/dates";
 import { preparerHtmlPourAffichage, sembleHtml } from "@/lib/html";
@@ -29,7 +30,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     ? articleAvecMotsCles.motsCles.split(",").map((m) => m.trim()).filter(Boolean)
     : undefined;
 
-  return { title: article.titre, description: article.extrait, keywords: motsCles };
+  return {
+    title: article.titre,
+    description: article.extrait,
+    keywords: motsCles,
+    openGraph: {
+      type: "article",
+      title: article.titre,
+      description: article.extrait,
+      publishedTime: article.publieLe?.toISOString() ?? undefined,
+      authors: [article.auteur],
+      ...(article.image ? { images: [article.image] } : {}),
+    },
+  };
 }
 
 export default async function PageArticle({ params }: { params: Promise<{ slug: string }> }) {
@@ -56,8 +69,33 @@ export default async function PageArticle({ params }: { params: Promise<{ slug: 
   const retour = article.type === "ACTUALITE" ? { href: "/actualites", libelle: "Toutes les actualités" } : { href: "/blog", libelle: "Retour au blog" };
   const paragraphes: string[] = article.contenu.split("\n").map((p: string) => p.trim()).filter(Boolean);
 
+  // ── SEO — données structurées de l'article (JSON-LD) ───────────────
+  // Google peut afficher l'auteur et la date de publication dans les
+  // résultats enrichis. Le contenu est assaini avant rendu, pas ici :
+  // seul le titre, l'extrait et les métadonnées sont sérialisés.
+  const donneesArticle = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.titre,
+    description: article.extrait,
+    ...(article.image ? { image: [article.image] } : {}),
+    ...(article.publieLe ? { datePublished: article.publieLe.toISOString() } : {}),
+    dateModified: article.majLe.toISOString(),
+    author: { "@type": "Organization", name: article.auteur },
+    publisher: {
+      "@type": "Organization",
+      name: "Webgiverse",
+      logo: { "@type": "ImageObject", url: `${APP_URL}/logo.png` },
+    },
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${APP_URL}/articles/${slug}` },
+  };
+
   return (
     <article className="mx-auto max-w-3xl px-4 py-12 lg:py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(donneesArticle) }}
+      />
       <Link href={retour.href} className="inline-flex items-center gap-1 text-[14px] font-semibold text-sky-500 hover:underline">
         <ChevronLeft className="size-4" aria-hidden /> {retour.libelle}
       </Link>

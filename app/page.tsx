@@ -34,6 +34,7 @@ import { CarteSkill } from "@/components/skills/carte-skill";
 import { CarteArticle } from "@/components/commun/carte-article";
 import { ACTU, FAQ } from "@/content/accueil";
 import { TEMOIGNAGES } from "@/content/temoignages";
+import { APP_URL } from "@/lib/app-url";
 import {
   compterStats,
   listerCategories,
@@ -84,6 +85,41 @@ const STATS_PROMPTS_VIDE: StatsPrompts = { total: 0, categories: 0 };
 const STATS_SKILLS_VIDE: StatsSkills = { total: 0, categories: 0 };
 const RESULTAT_SKILLS_VIDE: ResultatSkills = { skills: [], total: 0, page: 1, pages: 1 };
 
+// ── SEO — données structurées de l'accueil (JSON-LD) ────────────────
+// WebSite + SearchAction : Google peut proposer la recherche du site
+// directement dans ses résultats (« recherche dans le site »).
+// Organization : renforce la connaissance de la marque (panneau de
+// connaissance, logo dans les résultats enrichis).
+const JSON_LD_ACCUEIL = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${APP_URL}/#site`,
+      name: "Webgiverse Outils IA",
+      alternateName: "Webgiverse",
+      url: APP_URL,
+      inLanguage: "fr-FR",
+      publisher: { "@id": `${APP_URL}/#org` },
+      potentialAction: {
+        "@type": "SearchAction",
+        target: {
+          "@type": "EntryPoint",
+          urlTemplate: `${APP_URL}/outils?q={search_term_string}`,
+        },
+        "query-input": "required name=search_term_string",
+      },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${APP_URL}/#org`,
+      name: "Webgiverse",
+      url: APP_URL,
+      logo: { "@type": "ImageObject", url: `${APP_URL}/logo.png` },
+    },
+  ],
+};
+
 function TitreSection({ children }: { children: React.ReactNode }) {
   return <h2 className="text-[26px] leading-8 font-semibold sm:text-h2">{children}</h2>;
 }
@@ -129,6 +165,11 @@ export default async function Accueil() {
     <>
       {/* ── Hero ─────────────────────────────────────────────── */}
       <section className="hero-verre border-b border-bordure">
+        {/* Données structurées pour Google (WebSite + SearchAction + Organization). */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD_ACCUEIL) }}
+        />
         <div className="mx-auto max-w-7xl px-4 py-14 text-center lg:py-20">
           <h1 className="mx-auto max-w-215 text-[34px] leading-[42px] font-bold tracking-tight sm:text-h1">
             Trouve le <span className="texte-degrade">bon outil IA</span> pour ton projet
@@ -498,7 +539,7 @@ export default async function Accueil() {
       <section className="bg-bleu py-16 text-center lg:py-20">
         <div className="mx-auto max-w-3xl px-4">
           <h2 className="text-[28px] leading-9 font-semibold text-white sm:text-h2">
-            Une marque. Une vision. <span className="texte-degrade-clair">Un avenir digital.</span>
+            Ton prochain outil IA est déjà <span className="texte-degrade-clair">dans l&apos;annuaire</span>
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-[16px] leading-6 text-white/70">
             Webgiverse t'accompagne pour apprendre, créer et réussir avec l'IA — en français, sans jargon.
