@@ -10,6 +10,11 @@
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 
+import type { Metadata } from "next";
+
+// Page de service (lien personnel d'e-mail) : jamais indexée par Google.
+export const metadata: Metadata = { robots: { index: false, follow: true } };
+
 export const dynamic = "force-dynamic";
 
 type PropsRecherche = {
