@@ -36,6 +36,7 @@ import {
 } from "lucide-react";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
+import { APP_URL } from "@/lib/app-url";
 import {
   accesTutoriels,
   peutRegarderTuto,
@@ -131,11 +132,26 @@ type Params = Promise<{ slug: string }>;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
   const tuto = await obtenirTuto(slug);
+  // Miniature (peut être null tant que ni miniature ni vidéo définies).
+  const miniature = tuto ? urlMiniature(tuto) : null;
   return {
     title: tuto ? `${tuto.titre} — Tutoriels IA Webgiverse` : "Tutoriel introuvable",
     description: tuto
       ? `Tutoriel vidéo (${formaterDuree(tuto.dureeMin)}, niveau ${NIVEAUX[tuto.niveau].libelle.toLowerCase()}) : ${tuto.titre}.`
       : undefined,
+    ...(tuto
+      ? {
+          // Aperçu vidéo pour les partages (WhatsApp, X, LinkedIn…).
+          openGraph: {
+            type: "video.other" as const,
+            title: tuto.titre,
+            ...(tuto.youtubeId
+              ? { videos: [{ url: `https://www.youtube.com/embed/${tuto.youtubeId}` }] }
+              : {}),
+            ...(miniature ? { images: [miniature] } : {}),
+          },
+        }
+      : {}),
   };
 }
 
@@ -224,7 +240,7 @@ export default async function PageTuto({ params }: { params: Params }) {
         where: { userId: utilisateurId, tutoId: tuto.id },
         orderBy: { creeLe: "desc" },
         take: 50,
-        select: { role: true, contenu: true, creeLe: true },
+        select: { role: true; contenu: true; creeLe: true },
       })) ?? [];
       historiqueChat = retirerReponsesOrphelinesDebut(
         ordonnerMessagesChronologique(messagesBdd),
@@ -251,6 +267,23 @@ export default async function PageTuto({ params }: { params: Params }) {
 
   return (
     <>
+      {/* ── SEO — fil d'Ariane structuré (JSON-LD) ─────────────────
+          100 % données réelles de la page : Google peut afficher le
+          chemin Accueil › Tutoriels › titre dans ses résultats. ── */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Accueil", item: `${APP_URL}/` },
+              { "@type": "ListItem", position: 2, name: "Tutoriels", item: `${APP_URL}/tutoriels` },
+              { "@type": "ListItem", position: 3, name: tuto.titre, item: `${APP_URL}/tutoriels/${slug}` },
+            ],
+          }),
+        }}
+      />
       {/* ── Fil d'Ariane ────────────────────────────────────────── */}
       <nav aria-label="Fil d'Ariane" className="mx-auto w-full max-w-7xl px-4 pt-6">
         <ol className="flex flex-wrap items-center gap-1.5 text-[13px] leading-4 text-encre">
