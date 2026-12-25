@@ -25,6 +25,7 @@
 // toucher au reste du projet — aucune autre modification nécessaire.
 // ─────────────────────────────────────────────────────────────────
 // Extrait du composant de l'Assistant IA du tutoriel
+import { Sparkles } from "lucide-react";
 import { AffichageMarkdown } from "@/components/commun/affichage-markdown";
 
 // Même forme que le type MessageChat utilisé dans chat-tutoriel.tsx
@@ -42,7 +43,7 @@ export function AssistantTutoriel({ conversation, enChargement }: Props) {
       {/* En-tête de l'assistant */}
       <div className="flex items-center justify-between gap-2 border-b border-bordure pb-3">
         <h3 className="flex items-center gap-2 text-[15px] font-semibold text-bleu">
-          <span>✨</span> Assistant IA du tutoriel
+          <Sparkles className="size-4" aria-hidden /> Assistant IA du tutoriel
         </h3>
         <span className="rounded-[7px]  not-italic bg-violet/10 px-2.5 py-0.5 text-[11px] font-bold text-sky-500">
           Premium

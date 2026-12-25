@@ -6,6 +6,7 @@
 // se télécharge automatiquement dans le dossier Téléchargements.
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { Coins, Lock, NotebookPen, Star, Wrench } from "lucide-react";
 import BoutonExportPdf, { type OutilExport } from "@/components/pdf/bouton-export-pdf";
 
 const LIBELLES: Record<string, string> = {
@@ -64,9 +65,9 @@ export default function PageFavoris() {
     <main className="mx-auto min-h-screen max-w-5xl px-4 py-10">
       <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="mb-2 text-3xl font-bold">Mes favoris ⭐</h1>
+          <h1 className="mb-2 text-3xl font-bold">Mes favoris</h1>
           <p className="text-gray-500">
-            Les outils IA que tu suivis, en un seul endroit.
+            Les outils IA que tu as suivis, en un seul endroit.
           </p>
         </div>
         {outilsPourPdf.length > 0 && (
@@ -84,18 +85,20 @@ export default function PageFavoris() {
         <p className="text-gray-400">Chargement…</p>
       ) : !connecte ? (
         <div className="rounded-xl border border-dashed border-gray-300 p-10 text-center">
-          <p className="mb-4 text-4xl">🔒</p>
+          <span className="mx-auto mb-4 grid size-16 place-items-center rounded-xl bg-violet/10">
+            <Lock className="size-8 text-sky-500" aria-hidden />
+          </span>
           <p className="mb-4 font-medium">Connecte-toi pour voir tes favoris.</p>
           <Link
             href="/connexion"
-              className="rounded-lg bg-sky-500 px-4 py-2 text-sm font-medium text-white hover:bg-sky-500-700"
+            className="rounded-lg bg-sky-500 px-4 py-2 text-sm font-medium text-white hover:bg-sky-600"
           >
             Se connecter
           </Link>
         </div>
       ) : favoris.length === 0 ? (
         <div className="rounded-xl border border-dashed border-gray-300 p-10 text-center">
-          <p className="mb-2 text-4xl">☆</p>
+          <Star className="mx-auto mb-2 size-10 text-gray-300" aria-hidden />
           <p className="font-medium">Aucun favori pour l'instant.</p>
           <p className="text-sm text-gray-500">
             Clique sur l'étoile d'un outil pour l'enregistrer ici.
@@ -121,8 +124,8 @@ export default function PageFavoris() {
                           className="h-10 w-10 rounded-lg object-contain"
                         />
                       ) : (
-                          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-sky-500-100">
-                          🔧
+                        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-sky-100">
+                          <Wrench className="size-5 text-sky-500" aria-hidden />
                         </div>
                       )}
                       <h2 className="font-semibold">{outil.nom ?? "Outil"}</h2>
@@ -139,11 +142,13 @@ export default function PageFavoris() {
                     {outil.description ?? ""}
                   </p>
                   {f.note ? (
-                    <p className="mt-2 text-xs italic text-gray-400">📝 {f.note}</p>
+                    <p className="mt-2 flex items-center gap-1 text-xs italic text-gray-400">
+                      <NotebookPen className="size-3.5 shrink-0" aria-hidden /> {f.note}
+                    </p>
                   ) : null}
                   {outil.tarif ? (
-                    <p className="mt-2 text-xs font-medium text-gray-400">
-                      💰 {outil.tarif}
+                    <p className="mt-2 flex items-center gap-1 text-xs font-medium text-gray-400">
+                      <Coins className="size-3.5 shrink-0" aria-hidden /> {outil.tarif}
                     </p>
                   ) : null}
                 </div>

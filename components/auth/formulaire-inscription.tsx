@@ -2,6 +2,7 @@
 "use client";
 import Link from "next/link";
 import { useActionState } from "react";
+import { Gift } from "lucide-react";
 import { Bouton } from "@/components/ui/bouton";
 import { inscriptionAction, connexionGoogleAction } from "@/app/actions/authentification";
 
@@ -20,9 +21,12 @@ export function FormulaireInscription({
   return (
     <div className="grid gap-4">
       {refParrain && (
-        <p className="rounded-champ border border-violet/30 bg-violet/5 px-3 py-2 text-[13px] leading-4 font-semibold text-sky-500">
-          🎁 Invité par le code <span className="font-mono">{refParrain}</span> — ton parrain
-          recevra sa récompense dès ton Premium.
+        <p className="flex items-start gap-2 rounded-champ border border-violet/30 bg-violet/5 px-3 py-2 text-[13px] leading-4 font-semibold text-sky-500">
+          <Gift className="mt-0.5 size-4 shrink-0" aria-hidden />
+          <span>
+            Invité par le code <span className="font-mono">{refParrain}</span> — ton parrain
+            recevra sa récompense dès ton Premium.
+          </span>
         </p>
       )}
       <form action={action} className="grid gap-3">

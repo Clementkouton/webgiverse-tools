@@ -32,7 +32,7 @@ export function ModaleConnexion({
           >
             ×
           </button>
-          <h2 className="text-h3 font-semibold">Connecte-toi pour continuer 🔒</h2>
+          <h2 className="text-h3 font-semibold">Connecte-toi pour continuer</h2>
           <p className="mb-5 mt-2 text-legende text-encre">
             Cette partie de Webgiverse est réservée aux membres. Crée un compte gratuit ou connecte-toi.
           </p>
