@@ -17,7 +17,11 @@ import { prisma } from "@/lib/prisma";
 import { PLANS } from "@/lib/plans";
 import { VerificationRetour } from "@/components/tarifs/verification-retour";
 
-export const metadata: Metadata = { title: "Paiement — Webgiverse Outils IA" };
+export const metadata: Metadata = {
+  title: "Paiement — Webgiverse Outils IA",
+  // Page de retour de paiement : contexte privé → pas d'indexation.
+  robots: { index: false, follow: true },
+};
 export const dynamic = "force-dynamic";
 
 export default async function PageRetour({
@@ -62,7 +66,7 @@ export default async function PageRetour({
           <span className="mx-auto grid size-16 place-items-center rounded-[7px]  not-italic bg-sky-500/10">
             <Crown className="size-8 text-sky-500" aria-hidden />
           </span>
-          <h1 className="mt-5 text-h2 font-titre font-semibold">Bienvenue en Premium ! 🎉</h1>
+          <h1 className="mt-5 text-h2 font-titre font-semibold">Bienvenue en Premium !</h1>
           <p className="mt-3 text-[15px] leading-6 text-encre">
             Ton paiement est confirmé et ton plan{" "}
             <strong className="text-sky-500">{nomPlan ?? "Premium"}</strong> est actif jusqu&apos;au{" "}

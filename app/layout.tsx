@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { inter, spaceGrotesk } from "@/lib/fonts";
+import { APP_URL } from "@/lib/app-url";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { PiedSite } from "@/components/layout/pied-site";
 import { BandeauImpersonation } from "@/components/auth/bandeau-impersonation";
 import "./globals.css";
-
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),

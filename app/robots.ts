@@ -1,10 +1,10 @@
 // app/robots.ts
 import type { MetadataRoute } from "next";
+import { APP_URL } from "@/lib/app-url";
 
 export default function robots(): MetadataRoute.Robots {
-  const base = process.env.NEXT_PUBLIC_APP_URL ?? "https://webgiverse.com";
   return {
     rules: { userAgent: "*", allow: "/", disallow: ["/api/", "/dashboard", "/admin"] },
-    sitemap: `${base}/sitemap.xml`,
+    sitemap: `${APP_URL}/sitemap.xml`,
   };
 }

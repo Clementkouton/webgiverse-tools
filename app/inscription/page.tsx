@@ -1,8 +1,13 @@
 // app/inscription/page.tsx
 import type { Metadata } from "next";
+import { Handshake } from "lucide-react";
 import { FormulaireInscription } from "@/components/auth/formulaire-inscription";
 
-export const metadata: Metadata = { title: "Créer un compte — Webgiverse" };
+export const metadata: Metadata = {
+  title: "Créer un compte — Webgiverse",
+  // Page d'authentification : aucune valeur pour Google → pas d'indexation.
+  robots: { index: false, follow: true },
+};
 
 export default async function PageInscription({
   searchParams,
@@ -16,8 +21,9 @@ export default async function PageInscription({
       {/* 🤝 Lot 20 — arrivée via un lien de parrainage ?ref=… */}
       {ref && (
         <div className="mb-6 rounded-carte border border-violet/30 bg-violet/5 p-4">
-          <p className="text-[13px] leading-5 font-semibold text-bleu">
-            🤝 Tu as été invité sur Webgiverse !
+          <p className="flex items-center gap-2 text-[13px] leading-5 font-semibold text-bleu">
+            <Handshake className="size-4 shrink-0" aria-hidden />
+            Tu as été invité sur Webgiverse !
           </p>
           <p className="mt-1 text-[12px] leading-4 text-encre">
             Crée ton compte : ton parrain recevra 14 jours Premium quand tu
@@ -25,7 +31,7 @@ export default async function PageInscription({
           </p>
         </div>
       )}
-      <h1 className="text-h2 font-semibold">Crée ton compte gratuit 🚀</h1>
+      <h1 className="text-h2 font-semibold">Crée ton compte gratuit</h1>
       <p className="mt-2 mb-6 text-encre">
         Sauvegarde tes outils préférés, crée des listes et discute avec l'assistant.
       </p>
