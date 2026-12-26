@@ -91,7 +91,7 @@ export default async function PageArticle({ params }: { params: Promise<{ slug: 
   };
 
   return (
-    <article className="mx-auto max-w-3xl px-4 py-12 lg:py-16">
+    <article className="mx-auto max-w-4xl px-5 py-14 sm:px-6 lg:py-18">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(donneesArticle) }}

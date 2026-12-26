@@ -444,7 +444,7 @@
 }
 
 .contenu-article p {
-    margin: 14px 0;
+    margin: 16px 0;
 }
 
 .contenu-article h1,
@@ -475,13 +475,13 @@
 }
 
 .contenu-article ul {
-    margin: 14px 0;
+    margin: 16px 0;
     padding-left: 1.5rem;
     list-style: disc;
 }
 
 .contenu-article ol {
-    margin: 14px 0;
+    margin: 16px 0;
     padding-left: 1.5rem;
     list-style: decimal;
 }
