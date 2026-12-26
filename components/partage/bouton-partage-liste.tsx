@@ -9,12 +9,13 @@
 //     (idée 16, Entreprise).
 // La signature du composant ne change pas : <BoutonPartageListe listeId=… />
 import { useCallback, useEffect, useState } from "react";
+import { Crown } from "lucide-react";
 
 const stylePill =
   "inline-flex items-center rounded-[7px]  not-italic border border-bordure bg-white px-3 py-1.5 text-xs font-medium text-encre transition hover:border-sky-500 hover:text-sky-500";
 
 const styleAction =
-  "inline-flex items-center rounded-[7px]  not-italic bg-sky-500 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-sky-500-700 disabled:opacity-60";
+  "inline-flex items-center rounded-[7px]  not-italic bg-sky-500 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-sky-600 disabled:opacity-60";
 
 const styleChamp =
   "w-full rounded-champ border border-bordure bg-white px-3 py-2 text-sm text-encre placeholder:text-encre/40 focus:border-sky-500 focus:outline-none";
@@ -281,8 +282,8 @@ export default function BoutonPartageListe({ listeId }: { listeId: string }) {
 
       {entreprise && publique && slug && (
         <div className="mt-4 rounded-carte border border-bordure bg-white p-3">
-          <p className="mb-2 text-xs font-semibold text-encre">
-            Lien personnalisé <span aria-hidden>👑</span>
+          <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-encre">
+            <Crown className="size-3.5 text-sky-500" aria-hidden /> Lien personnalisé
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs text-encre/50">/listes/</span>

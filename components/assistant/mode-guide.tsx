@@ -2,7 +2,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, RotateCcw, Star } from "lucide-react";
+import { ArrowRight, Check, RotateCcw, Star } from "lucide-react";
 import { Bouton } from "@/components/ui/bouton";
 import { Carte } from "@/components/ui/carte";
 import { Badge } from "@/components/ui/badge";
@@ -96,7 +96,13 @@ export function ModeGuide() {
             if (!r.succes && r.erreur === "non-connecte") router.push("/connexion?suite=/assistant");
             else setProfilsEnregistre(true);
           }}>
-          {profilsEnregistre ? "Profil enregistré dans ton espace ✔" : "Enregistrer ce diagnostic dans mon profil"}
+          {profilsEnregistre ? (
+            <>
+              Profil enregistré dans ton espace <Check className="size-3.5" aria-hidden />
+            </>
+          ) : (
+            "Enregistrer ce diagnostic dans mon profil"
+          )}
         </Bouton>
       </div>
     );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { ThumbsUp } from "lucide-react";
 import PopupConnexion from "@/components/auth/popup-connexion";
 
 type AvisItem = {
@@ -311,7 +312,7 @@ export default function SectionAvis({ slug }: { slug: string }) {
                     : "border-bordure bg-white text-encre hover:border-violet hover:text-sky-500"
                   } ${a.aMoi ? "cursor-default opacity-50" : ""}`}
                 >
-                  👍 Utile · {a.votes}
+                  <ThumbsUp className="size-3.5" aria-hidden /> Utile · {a.votes}
                 </button>
                 {a.aMoi && (
                   <span className="text-[11px] leading-4 text-encre/50">
