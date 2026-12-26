@@ -31,10 +31,10 @@ export function CarteSkill({ skill }: { skill: Skill }) {
   return (
     <Link
       href={`/skills/${skill.slug}`}
-      className="group flex min-w-0 flex-col overflow-hidden rounded-carte border border-bordure bg-white shadow-carte transition duration-200 hover:-translate-y-0.5 hover:border-violet/40 hover:shadow-[0_10px_30px_rgba(106,59,255,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet"
+      className="group flex min-w-0 flex-col overflow-hidden rounded-carte border border-bordure bg-white shadow-carte transition duration-200 hover:-translate-y-0.5 hover:border-sky-500/40 hover:shadow-[0_10px_30px_rgba(0,127,255,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
     >
       {/* Couverture 16:9 — dégradé de marque + <img> par-dessus */}
-      <div className="relative aspect-video w-full overflow-hidden bg-[linear-gradient(120deg,#efe9ff,#e6f7ff)]">
+      <div className="relative aspect-video w-full overflow-hidden bg-[#efe9ff]">
         {montrerImage ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -53,7 +53,7 @@ export function CarteSkill({ skill }: { skill: Skill }) {
           {skill.categorie}
         </span>
         {skill.featured && (
-          <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-[7px]  not-italic bg-violet px-2.5 py-1 text-[11px] leading-3.5 font-bold text-white shadow">
+          <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-[7px]  not-italic bg-sky-500 px-2.5 py-1 text-[11px] leading-3.5 font-bold text-white shadow">
             <Sparkles className="size-3" aria-hidden /> À la une
           </span>
         )}

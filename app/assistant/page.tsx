@@ -20,7 +20,7 @@ export default async function PageAssistant() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 lg:py-14">
       <h1 className="text-[30px] leading-9 font-semibold sm:text-h2">
-        L'assistant <span className="texte-degrade">Webgiverse</span>
+        L'assistant <span className="texte-accent">Webgiverse</span>
       </h1>
       <p className="mesure mt-2 text-encre">
         Il ne recommande que des outils présents dans l'annuaire, avec leurs vrais tarifs. Aucune invention.

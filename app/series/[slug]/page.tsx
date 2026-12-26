@@ -46,7 +46,7 @@ export default async function PageSerie({
   return (
     <>
       {/* ── Héros aux couleurs de la série ──────────────────────── */}
-      <section className={`border-b border-bordure bg-gradient-to-b ${serie.couleur.heros}`}>
+      <section className={`border-b border-bordure bg-white`}>
         <div className="mx-auto max-w-7xl px-4 py-12 lg:py-16">
           <Link
             href="/series"

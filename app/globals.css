@@ -83,7 +83,7 @@
         @apply font-titre;
     }
      ::selection {
-        background: rgba(106, 59, 255, 0.18);
+        background: rgba(0, 127, 255, 0.18);
     }
     /* Focus clavier toujours visible */
      :focus-visible {
@@ -111,19 +111,13 @@
 }
 
 @layer utilities {
-    /* Dégradé de marque pour titres (variante foncée → contraste AA) */
-    .texte-degrade {
-        background-image: linear-gradient(100deg, var(--color-sky-500) 15%, var(--color-ciel-fonce) 90%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
+    /* Accent de marque pour les titres — couleur pleine, contraste AA */
+    .texte-accent {
+        color: var(--color-ciel-fonce);
     }
-    /* Variante pour fond bleu profond */
-    .texte-degrade-clair {
-        background-image: linear-gradient(100deg, var(--color-sky-500-clair) 10%, var(--color-ciel) 90%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
+    /* Variante claire pour fond bleu profond */
+    .texte-accent-clair {
+        color: var(--color-ciel);
     }
     /* Glassmorphism — barre de navigation et hero uniquement */
     .verre {
@@ -132,7 +126,7 @@
         -webkit-backdrop-filter: blur(14px);
     }
     .hero-verre {
-        background: linear-gradient(180deg, rgba(241, 245, 255, 0.9), rgba(255, 255, 255, 0.35));
+        background: rgba(241, 245, 255, 0.9);
         backdrop-filter: blur(8px);
     }
     /* Longueur de ligne maximale ~75 caractères */
@@ -192,19 +186,10 @@
 @keyframes pulsation-douce {
     0%,
     100% {
-        box-shadow: 0 0 0 0 rgba(106, 59, 255, 0.35);
+        box-shadow: 0 0 0 0 rgba(0, 127, 255, 0.35);
     }
     50% {
-        box-shadow: 0 0 0 9px rgba(106, 59, 255, 0);
-    }
-}
-
-@keyframes briller {
-    from {
-        transform: translateX(-130%) skewX(-12deg);
-    }
-    to {
-        transform: translateX(230%) skewX(-12deg);
+        box-shadow: 0 0 0 9px rgba(0, 127, 255, 0);
     }
 }
 
@@ -358,27 +343,6 @@
         box-shadow: 0 14px 34px rgba(11, 27, 63, 0.12);
         border-color: var(--color-sky-500);
     }
-}
-
-
-/* ── Reflet lumineux qui traverse la carte au survol ───────────── */
-
-.carte-brillante {
-    position: relative;
-    overflow: hidden;
-}
-
-.carte-brillante::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.4) 50%, transparent 68%);
-    transform: translateX(-130%) skewX(-12deg);
-}
-
-.carte-brillante:hover::after {
-    animation: briller 0.9s ease;
 }
 
 

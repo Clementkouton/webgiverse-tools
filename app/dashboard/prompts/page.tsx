@@ -165,7 +165,7 @@ export default async function PageMesPrompts() {
               <div className="flex items-start justify-between gap-3">
                 <span
                   aria-hidden
-                  className="grid size-11 shrink-0 place-items-center rounded-carte bg-violet/10 text-[20px]"
+                  className="grid size-11 shrink-0 place-items-center rounded-carte bg-sky-500/10 text-[20px]"
                 >
                   {favori.prompt.emoji}
                 </span>
@@ -197,7 +197,7 @@ export default async function PageMesPrompts() {
               <div className="mt-auto flex flex-wrap items-center gap-2 pt-3">
                 <Link
                   href={`/prompts/categorie/${favori.prompt.categorie.slug}`}
-                  className="rounded-[7px]  not-italic border border-violet/30 bg-violet/5 px-2.5 py-0.5 text-[11px] leading-4 font-semibold text-sky-500 transition hover:border-violet"
+                  className="rounded-[7px]  not-italic border border-sky-500/30 bg-sky-500/5 px-2.5 py-0.5 text-[11px] leading-4 font-semibold text-sky-500 transition hover:border-sky-500"
                 >
                   {favori.prompt.categorie.nom}
                 </Link>
@@ -215,7 +215,7 @@ export default async function PageMesPrompts() {
 
       {/* ── Rappel upsell pour le plan Découverte ─────────────────── */}
       {!premium && favoris.length >= LIMITES_DECOUVERTE.prompts && (
-        <Carte className="mt-8 flex flex-wrap items-center gap-4 border-violet/30 bg-violet/5 p-5">
+        <Carte className="mt-8 flex flex-wrap items-center gap-4 border-sky-500/30 bg-sky-500/5 p-5">
           <Crown className="size-6 shrink-0 text-sky-500" aria-hidden />
           <p className="min-w-0 flex-1 text-[14px] leading-6 text-encre">
             Tu as atteint la limite de <strong className="text-bleu">{LIMITES_DECOUVERTE.prompts} prompts</strong> du

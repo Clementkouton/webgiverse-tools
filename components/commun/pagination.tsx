@@ -85,7 +85,7 @@ export function Pagination({
           <span
             key={n}
             aria-current="page"
-              className="inline-flex min-h-11 items-center rounded-[7px]  not-italic bg-[linear-gradient(100deg,#00d1ff,#6a3bff_62%)] px-4 text-[14px] leading-5 font-semibold text-white shadow-[0_2px_12px_rgba(106,59,255,0.28)]"
+              className="inline-flex min-h-11 items-center rounded-[7px]  not-italic bg-sky-500 px-4 text-[14px] leading-5 font-semibold text-white shadow-[0_2px_12px_rgba(0,127,255,0.28)]"
           >
             {n}
           </span>

@@ -95,7 +95,7 @@ export default async function PageAnnonceurs() {
         <div className="mx-auto max-w-7xl px-4 py-16 text-center lg:py-20">
           <Badge variante="source"><Megaphone aria-hidden /> Espace annonceurs</Badge>
           <h1 className="mx-auto mt-4 max-w-[860px] text-[34px] leading-[42px] font-bold tracking-tight sm:text-h1">
-            Ton outil IA, <span className="texte-degrade">devant les bonnes personnes</span>
+            Ton outil IA, <span className="texte-accent">devant les bonnes personnes</span>
           </h1>
           <p className="mesure mx-auto mt-5 text-[18px] leading-7 text-encre">
             Webgiverse aide chaque semaine des francophones à choisir leur prochain

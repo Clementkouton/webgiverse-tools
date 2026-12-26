@@ -228,7 +228,7 @@ export default async function PageSkill({ params }: { params: Params }) {
       {/* ── En-tête de la fiche ────────────────────────────────────── */}
       <header className="overflow-hidden rounded-carte border border-bordure bg-white shadow-carte">
         {/* Couverture : URL distante rendue en <img> sur fond dégradé. */}
-        <div className="aspect-video w-full bg-[linear-gradient(120deg,#efe9ff,#e6f7ff)]">
+        <div className="aspect-video w-full bg-[#efe9ff]">
           {skill.image ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -245,16 +245,16 @@ export default async function PageSkill({ params }: { params: Params }) {
 
         <div className="p-5 sm:p-7">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-[7px]  not-italic bg-violet/10 px-3 py-1 text-[12px] leading-4 font-bold text-sky-500">
+            <span className="rounded-[7px]  not-italic bg-sky-500/10 px-3 py-1 text-[12px] leading-4 font-bold text-sky-500">
               {skill.categorie}
             </span>
             {skill.featured && (
-              <span className="inline-flex items-center gap-1 rounded-[7px]  not-italic bg-violet px-3 py-1 text-[12px] leading-4 font-bold text-white shadow-[0_2px_12px_rgba(106,59,255,0.28)]">
+              <span className="inline-flex items-center gap-1 rounded-[7px]  not-italic bg-sky-500 px-3 py-1 text-[12px] leading-4 font-bold text-white shadow-[0_2px_12px_rgba(0,127,255,0.28)]">
                 <Sparkles className="size-3" aria-hidden /> À la une
               </span>
             )}
             {!premium && (
-              <span className="inline-flex items-center gap-1 rounded-[7px]  not-italic border border-violet/30 px-3 py-1 text-[12px] leading-4 font-bold text-sky-500">
+              <span className="inline-flex items-center gap-1 rounded-[7px]  not-italic border border-sky-500/30 px-3 py-1 text-[12px] leading-4 font-bold text-sky-500">
                 Premium
               </span>
             )}
@@ -366,7 +366,7 @@ export default async function PageSkill({ params }: { params: Params }) {
                   href={skill.lienSource}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-1.5 rounded-[7px]  not-italic px-4 text-[14px] leading-5 font-semibold text-sky-500 transition hover:bg-violet/10"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-[7px]  not-italic px-4 text-[14px] leading-5 font-semibold text-sky-500 transition hover:bg-sky-500/10"
                 >
                   <ExternalLink className="size-4" aria-hidden /> Fiche d&apos;origine
                 </a>
@@ -407,7 +407,7 @@ export default async function PageSkill({ params }: { params: Params }) {
                       src={image.src}
                       alt={image.alt || skill.titre}
                       loading="lazy"
-                      className="w-full bg-[linear-gradient(120deg,#efe9ff,#e6f7ff)] object-cover"
+                      className="w-full bg-[#efe9ff] object-cover"
                     />
                     {image.alt && (
                       <figcaption className="border-t border-bordure px-4 py-2 text-center text-[12px] leading-4 text-encre">
@@ -517,7 +517,7 @@ export default async function PageSkill({ params }: { params: Params }) {
                         className="size-8 shrink-0 rounded-[7px]  not-italic border border-bordure object-cover"
                       />
                     ) : (
-                        <span className="grid size-8 shrink-0 place-items-center rounded-[7px]  not-italic bg-[linear-gradient(120deg,#6a3bff,#00d1ff)] text-[12px] font-bold text-white" aria-hidden>
+                        <span className="grid size-8 shrink-0 place-items-center rounded-[7px]  not-italic bg-sky-500 text-[12px] font-bold text-white" aria-hidden>
                         {auteur.charAt(0).toUpperCase()}
                       </span>
                     )}

@@ -20,7 +20,7 @@ export default async function PageInscription({
     <main className="mx-auto flex min-h-[80vh] max-w-md flex-col justify-center px-4 py-10">
       {/* 🤝 Lot 20 — arrivée via un lien de parrainage ?ref=… */}
       {ref && (
-        <div className="mb-6 rounded-carte border border-violet/30 bg-violet/5 p-4">
+        <div className="mb-6 rounded-carte border border-sky-500/30 bg-sky-500/5 p-4">
           <p className="flex items-center gap-2 text-[13px] leading-5 font-semibold text-bleu">
             <Handshake className="size-4 shrink-0" aria-hidden />
             Tu as été invité sur Webgiverse !

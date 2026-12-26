@@ -85,7 +85,7 @@ export default function PageFavoris() {
         <p className="text-gray-400">Chargement…</p>
       ) : !connecte ? (
         <div className="rounded-xl border border-dashed border-gray-300 p-10 text-center">
-          <span className="mx-auto mb-4 grid size-16 place-items-center rounded-xl bg-violet/10">
+          <span className="mx-auto mb-4 grid size-16 place-items-center rounded-xl bg-sky-500/10">
             <Lock className="size-8 text-sky-500" aria-hidden />
           </span>
           <p className="mb-4 font-medium">Connecte-toi pour voir tes favoris.</p>

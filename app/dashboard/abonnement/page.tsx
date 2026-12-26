@@ -203,14 +203,14 @@ export default async function PageMonAbonnement() {
                 key={plan.cle}
                 className={`animate-apparition-haut survol-carte relative flex flex-col p-6 ${
                   plan.recommande
-                  ? "delai-2 border-sky-500 shadow-[0_10px_40px_rgba(106,59,255,0.18)] lg:-translate-y-1"
+                  ? "delai-2 border-sky-500 shadow-[0_10px_40px_rgba(0,127,255,0.18)] lg:-translate-y-1"
                     : index === 1
                       ? "delai-3"
                       : ""
                 }`}
               >
                 {plan.recommande && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-[7px]  not-italic bg-sky-500 px-3 py-1 text-[12px] leading-4 font-bold text-white shadow-[0_4px_14px_rgba(106,59,255,0.4)]">
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-[7px]  not-italic bg-sky-500 px-3 py-1 text-[12px] leading-4 font-bold text-white shadow-[0_4px_14px_rgba(0,127,255,0.4)]">
                     Le plus populaire
                   </span>
                 )}

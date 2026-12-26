@@ -107,13 +107,13 @@ function CadreVerrouille({
     >
       <p className="flex flex-wrap items-center gap-2.5 font-titre text-[15px] leading-5 font-bold text-bleu">
         <span
-          className="grid size-8 place-items-center rounded-lg bg-violet/10 text-sky-500"
+          className="grid size-8 place-items-center rounded-lg bg-sky-500/10 text-sky-500"
           aria-hidden
         >
           <Crown className="size-4" />
         </span>
         {titre}
-        <span className="inline-flex items-center gap-1 rounded-full bg-violet/10 px-2 py-0.5 text-[10px] leading-3.5 font-bold text-sky-500">
+        <span className="inline-flex items-center gap-1 rounded-full bg-sky-500/10 px-2 py-0.5 text-[10px] leading-3.5 font-bold text-sky-500">
           Premium
         </span>
       </p>
@@ -307,7 +307,7 @@ export default async function PageTuto({ params }: { params: Params }) {
             />
           ) : connecte && tutoPayant && !premium ? (
             // Membre connecté mais niveau Intermédiaire/Avancé sans abonnement.
-            <div className="absolute inset-0 grid place-items-center bg-[linear-gradient(100deg,#00d1ff,#6a3bff_62%)]">
+            <div className="absolute inset-0 grid place-items-center bg-sky-500">
               <div className="max-w-md px-6 py-8 text-center text-white">
                 <Lock className="mx-auto size-10" aria-hidden />
                 <h2 className="mt-4 font-titre text-[20px] leading-7 font-bold">
@@ -330,7 +330,7 @@ export default async function PageTuto({ params }: { params: Params }) {
             </div>
           ) : connecte ? (
             // Membre autorisé (Débutant) mais vidéo pas encore complétée.
-            <div className="absolute inset-0 grid place-items-center bg-[linear-gradient(100deg,#00d1ff,#6a3bff_62%)]">
+            <div className="absolute inset-0 grid place-items-center bg-sky-500">
               <div className="px-6 text-center text-white">
                 <Play className="mx-auto size-12" aria-hidden />
                 <p className="mt-4 font-titre text-[18px] leading-6 font-semibold">
@@ -343,7 +343,7 @@ export default async function PageTuto({ params }: { params: Params }) {
             </div>
           ) : (
             // Visiteur non connecté : invitation (texte selon le niveau).
-            <div className="absolute inset-0 grid place-items-center bg-[linear-gradient(100deg,#00d1ff,#6a3bff_62%)]">
+            <div className="absolute inset-0 grid place-items-center bg-sky-500">
               <div className="max-w-md px-6 py-8 text-center text-white">
                 <Lock className="mx-auto size-10" aria-hidden />
                 <h2 className="mt-4 font-titre text-[20px] leading-7 font-bold">
@@ -387,7 +387,7 @@ export default async function PageTuto({ params }: { params: Params }) {
                 <Eye className="size-3.5" aria-hidden /> {tuto.vues.toLocaleString("fr-FR")} vues
               </span>
               {tutoPayant ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-violet/30 bg-violet/10 px-3 py-1 text-[12px] leading-4 font-semibold text-sky-500">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-[12px] leading-4 font-semibold text-sky-500">
                   <Crown className="size-3.5" aria-hidden /> Premium
                 </span>
               ) : (
@@ -399,7 +399,7 @@ export default async function PageTuto({ params }: { params: Params }) {
                 <Link
                   key={o}
                   href={`/tutoriels?outil=${encodeURIComponent(o)}`}
-                  className="rounded-full border border-violet/30 bg-violet/5 px-3 py-1 text-[12px] leading-4 font-medium text-sky-500 transition hover:border-violet"
+                  className="rounded-full border border-sky-500/30 bg-sky-500/5 px-3 py-1 text-[12px] leading-4 font-medium text-sky-500 transition hover:border-sky-500"
                 >
                   #{o}
                 </Link>
@@ -469,7 +469,7 @@ export default async function PageTuto({ params }: { params: Params }) {
               <div className="overflow-hidden rounded-carte border border-bordure bg-white shadow-carte">
                 <div className="border-b border-bordure bg-gris/60 px-5 py-4">
                   <h2 className="flex items-center gap-2.5 font-titre text-[15px] leading-5 font-bold text-bleu">
-                    <span className="grid size-8 place-items-center rounded-lg bg-violet/10 text-sky-500" aria-hidden>
+                    <span className="grid size-8 place-items-center rounded-lg bg-sky-500/10 text-sky-500" aria-hidden>
                       <ClipboardList className="size-4" />
                     </span>
                     Ce tutoriel en résumé
@@ -491,10 +491,10 @@ export default async function PageTuto({ params }: { params: Params }) {
                   ))}
                 </dl>
                 {!premium && (
-                  <div className="mx-5 mb-5 rounded-carte bg-[linear-gradient(135deg,#6a3bff,#0091c2)] p-px">
+                  <div className="mx-5 mb-5 rounded-carte bg-sky-500 p-px">
                     <div className="rounded-[15px] bg-white px-4 py-4">
                       <p className="flex items-start gap-2.5 text-[13px] leading-5 text-encre">
-                        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-violet/10 text-sky-500" aria-hidden>
+                        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-sky-500/10 text-sky-500" aria-hidden>
                           <Crown className="size-4" />
                         </span>
                         <span>

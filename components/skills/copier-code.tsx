@@ -59,7 +59,7 @@ export function CopierCode({
       className={
         copie
           ? "inline-flex min-h-10 items-center gap-1.5 rounded-[7px]  not-italic bg-vert px-4 text-[13px] leading-4 font-semibold text-white transition active:scale-95"
-          : "inline-flex min-h-10 items-center gap-1.5 rounded-[7px]  not-italic border border-violet/30 bg-white px-4 text-[13px] leading-4 font-semibold text-sky-500 transition hover:bg-violet hover:text-white active:scale-95"
+          : "inline-flex min-h-10 items-center gap-1.5 rounded-[7px]  not-italic border border-sky-500/30 bg-white px-4 text-[13px] leading-4 font-semibold text-sky-500 transition hover:bg-sky-500 hover:text-white active:scale-95"
       }
     >
       {copie ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}

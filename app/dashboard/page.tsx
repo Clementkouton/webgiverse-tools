@@ -317,9 +317,7 @@ export default async function PageDashboard({
       </div>
 
       {/* Carte de bienvenue avec progression (animée) */}
-      <div className="animate-apparition-haut delai-1 relative mt-6 overflow-hidden rounded-carte bg-[linear-gradient(110deg,#0b1b3f_0%,#4326a8_55%,#6a3bff_100%)] p-6 text-white sm:p-8">
-        <div aria-hidden className="animate-flottant pointer-events-none absolute -right-16 -top-16 size-56 rounded-[7px]  not-italic bg-ciel/20 blur-3xl" />
-        <div aria-hidden className="animate-flottant-lent pointer-events-none absolute -bottom-20 -left-10 size-44 rounded-[7px]  not-italic bg-sky-500-clair/25 blur-3xl" />
+      <div className="animate-apparition-haut delai-1 relative mt-6 overflow-hidden rounded-carte bg-bleu p-6 text-white sm:p-8">
         <div className="relative flex flex-wrap items-center justify-between gap-6">
           <div className="min-w-0">
             <p className="text-legende text-white/70">Ton espace personnel Webgiverse</p>
@@ -341,7 +339,7 @@ export default async function PageDashboard({
             <div className="mt-3 w-full max-w-xs">
               <div className="h-2 overflow-hidden rounded-[7px]  not-italic bg-white/20">
                 <div
-                  className="barre-progression h-full rounded-[7px]  not-italic bg-[linear-gradient(90deg,#00d1ff,#00e5c6)]"
+                  className="barre-progression h-full rounded-[7px]  not-italic bg-sky-500"
                   style={{ width: `${progression}%` }}
                 />
               </div>
@@ -635,7 +633,7 @@ export default async function PageDashboard({
                 href={u.href}
                 className="survol-carte group flex items-start gap-3 rounded-carte border border-bordure bg-white p-5 shadow-carte"
               >
-                <span className="grid size-10 shrink-0 place-items-center rounded-champ bg-[linear-gradient(120deg,rgba(106,59,255,0.12),rgba(0,209,255,0.14))] text-sky-500 transition-transform duration-300 group-hover:scale-110">
+                <span className="grid size-10 shrink-0 place-items-center rounded-champ bg-sky-500/10 text-sky-500 transition-transform duration-300 group-hover:scale-110">
                   <u.icone className="size-5" aria-hidden />
                 </span>
                 <span className="min-w-0">
@@ -932,7 +930,7 @@ export default async function PageDashboard({
               </Bouton>
             </Carte>
           ) : (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-carte border border-violet/30 bg-violet/5 p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-carte border border-sky-500/30 bg-sky-500/5 p-5">
               <p className="min-w-0 text-[14px] leading-5 text-bleu">
                 Les <strong className="font-semibold">skills IA</strong> (agents prêts à
                 l&apos;emploi, traduits en français) sont réservées aux abonnés Premium :
@@ -958,7 +956,7 @@ export default async function PageDashboard({
                 {streak > 0 && (
                   <span
                     title={`${streak} jour${streak > 1 ? "s" : ""} consécutif${streak > 1 ? "s" : ""} d'activité`}
-                    className="inline-flex items-center gap-1 rounded-[7px]  not-italic bg-[linear-gradient(100deg,#6a3bff,#8f6bff)] px-2.5 py-0.5 text-[12px] leading-4 font-bold text-white"
+                    className="inline-flex items-center gap-1 rounded-[7px]  not-italic bg-sky-500 px-2.5 py-0.5 text-[12px] leading-4 font-bold text-white"
                   >
                     🔥 {streak} jour{streak > 1 ? "s" : ""} d'affilée
                   </span>
@@ -1072,7 +1070,7 @@ export default async function PageDashboard({
                 href={r.href}
                 className="survol-carte group flex items-start gap-3 rounded-carte border border-bordure bg-white p-5 shadow-carte"
               >
-                <span className="grid size-10 shrink-0 place-items-center rounded-champ bg-[linear-gradient(120deg,rgba(106,59,255,0.12),rgba(0,209,255,0.14))] text-sky-500 transition-transform duration-300 group-hover:scale-110">
+                <span className="grid size-10 shrink-0 place-items-center rounded-champ bg-sky-500/10 text-sky-500 transition-transform duration-300 group-hover:scale-110">
                   <r.icone className="size-5" aria-hidden />
                 </span>
                 <span className="min-w-0">
@@ -1332,7 +1330,7 @@ export default async function PageDashboard({
                 <div className="flex items-center gap-3">
                   <div
                     aria-hidden
-                    className="grid size-11 shrink-0 place-items-center rounded-champ bg-[linear-gradient(135deg,#00d1ff,#6a3bff)] font-titre text-[15px] font-bold text-white"
+                    className="grid size-11 shrink-0 place-items-center rounded-champ bg-sky-500 font-titre text-[15px] font-bold text-white"
                   >
                     {initiales}
                   </div>
@@ -1404,7 +1402,7 @@ export default async function PageDashboard({
                   <div className="flex items-start justify-between gap-2">
                     <details className="min-w-0">
                       <summary
-                        className="inline-flex min-h-9 cursor-pointer list-none items-center gap-1.5 rounded-[7px]  not-italic border border-bordure bg-white px-3 text-[13px] leading-4 font-semibold text-bleu transition hover:border-violet hover:text-sky-500 [&::-webkit-details-marker]:hidden"
+                        className="inline-flex min-h-9 cursor-pointer list-none items-center gap-1.5 rounded-[7px]  not-italic border border-bordure bg-white px-3 text-[13px] leading-4 font-semibold text-bleu transition hover:border-sky-500 hover:text-sky-500 [&::-webkit-details-marker]:hidden"
                       >
                         <Pencil className="size-3.5 text-sky-500" aria-hidden /> Renommer
                       </summary>
@@ -1445,7 +1443,7 @@ export default async function PageDashboard({
             <Carte className="col-span-full flex flex-col items-center gap-3 p-10 text-center">
               <div
                 aria-hidden
-                className="grid size-14 place-items-center rounded-carte bg-[linear-gradient(135deg,#00d1ff,#6a3bff)] text-white"
+                className="grid size-14 place-items-center rounded-carte bg-sky-500 text-white"
               >
                 <ListChecks className="size-7" aria-hidden />
               </div>
@@ -1667,14 +1665,14 @@ export default async function PageDashboard({
                 title={b.description}
                 className={`flex w-32 shrink-0 flex-col items-center gap-1.5 rounded-carte border p-3.5 text-center transition ${
                   b.obtenu
-                    ? "border-transparent bg-[linear-gradient(140deg,rgba(106,59,255,0.12),rgba(0,209,255,0.10))] shadow-[0_4px_14px_rgba(106,59,255,0.18)]"
+                    ? "border-transparent bg-sky-500/10 shadow-[0_4px_14px_rgba(0,127,255,0.18)]"
                     : "border-bordure bg-gris/60 opacity-60"
                 }`}
               >
                 <span
                   className={`grid size-10 place-items-center rounded-[7px]  not-italic text-[18px] ${
                     b.obtenu
-                      ? "bg-[linear-gradient(120deg,#6a3bff,#00d1ff)] text-white"
+                      ? "bg-sky-500 text-white"
                       : "bg-white text-encre"
                   }`}
                 >

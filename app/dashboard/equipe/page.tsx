@@ -248,7 +248,7 @@ export default async function PageMonEquipe({ searchParams }: Props) {
       {entreprisePerso ? (
         <>
           {/* ── Vue titulaire ─────────────────────────────── */}
-          <Carte className="animate-apparition-haut mt-6 border-violet/40 bg-violet/5 p-6">
+          <Carte className="animate-apparition-haut mt-6 border-sky-500/40 bg-sky-500/5 p-6">
             <p className="flex items-center gap-2 text-[15px] font-semibold text-sky-500">
               <Crown className="size-5" aria-hidden /> Équipe Entreprise
             </p>
@@ -285,7 +285,7 @@ export default async function PageMonEquipe({ searchParams }: Props) {
                 name="email"
                 required
                 placeholder="prenom@domaine.com"
-                className="min-h-11 flex-1 rounded-champ border border-bordure bg-white px-4 text-[14px] text-encre placeholder:text-encre/40 focus:border-violet focus:outline-none focus:ring-2 focus:ring-violet/30"
+                className="min-h-11 flex-1 rounded-champ border border-bordure bg-white px-4 text-[14px] text-encre placeholder:text-encre/40 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/30"
               />
               <Bouton type="submit" taille="sm">
                 <UserPlus aria-hidden /> Inviter
@@ -362,7 +362,7 @@ export default async function PageMonEquipe({ searchParams }: Props) {
       ) : siegeActif ? (
         <>
           {/* ── Vue membre invité ─────────────────────────── */}
-          <Carte className="animate-apparition-haut mt-6 border-violet/40 bg-violet/5 p-6">
+          <Carte className="animate-apparition-haut mt-6 border-sky-500/40 bg-sky-500/5 p-6">
               <p className="flex items-center gap-2 text-[15px] font-semibold text-sky-500">
               <Crown className="size-5" aria-hidden /> Tu profites de Webgiverse
               Entreprise

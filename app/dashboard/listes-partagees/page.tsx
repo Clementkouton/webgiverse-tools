@@ -79,7 +79,7 @@ const MESSAGES: Record<string, { ok: boolean; texte: string }> = {
 };
 
 const styleChamp =
-  "min-h-11 w-full rounded-champ border border-bordure bg-white px-4 text-[14px] text-encre placeholder:text-encre/40 focus:border-violet focus:outline-none focus:ring-2 focus:ring-violet/30";
+  "min-h-11 w-full rounded-champ border border-bordure bg-white px-4 text-[14px] text-encre placeholder:text-encre/40 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/30";
 const styleBoutonRouge =
   "inline-flex min-h-11 items-center gap-2 rounded-[7px]  not-italic border border-red-300 bg-white px-4 text-[14px] font-semibold text-red-700 transition hover:bg-red-50";
 
@@ -235,7 +235,7 @@ export default async function PageListesPartagees({ searchParams }: Props) {
                   <span
                     className={`ml-2 rounded-[7px]  not-italic px-2 py-0.5 text-[11px] font-bold ${
                       editeur
-                      ? "bg-violet/10 text-sky-500"
+                      ? "bg-sky-500/10 text-sky-500"
                         : "bg-encre/10 text-encre/60"
                     }`}
                   >

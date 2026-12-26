@@ -40,7 +40,7 @@ export function BoutonFavoriPrompt({ promptId, favoriInitial, connecte, hrefConn
     return (
       <Link
         href={hrefConnexion}
-        className="inline-flex min-h-9 items-center gap-1.5 rounded-[7px]  not-italic border border-bordure bg-white px-3.5 py-1 text-[12px] leading-4 font-medium text-bleu transition hover:border-violet hover:text-sky-500"
+        className="inline-flex min-h-9 items-center gap-1.5 rounded-[7px]  not-italic border border-bordure bg-white px-3.5 py-1 text-[12px] leading-4 font-medium text-bleu transition hover:border-sky-500 hover:text-sky-500"
       >
         <Heart className="size-3.5" aria-hidden /> Sauvegarder
       </Link>
@@ -86,8 +86,8 @@ export function BoutonFavoriPrompt({ promptId, favoriInitial, connecte, hrefConn
         className={cn(
           "inline-flex min-h-9 items-center gap-1.5 rounded-[7px]  not-italic border px-3.5 py-1 text-[12px] leading-4 font-semibold transition active:scale-95",
           favori
-            ? "border-violet bg-violet/10 text-sky-500"
-            : "border-bordure bg-white text-bleu hover:border-violet hover:text-sky-500",
+            ? "border-sky-500 bg-sky-500/10 text-sky-500"
+            : "border-bordure bg-white text-bleu hover:border-sky-500 hover:text-sky-500",
           enCours && "opacity-60",
         )}
       >
@@ -101,7 +101,7 @@ export function BoutonFavoriPrompt({ promptId, favoriInitial, connecte, hrefConn
           aria-live="polite"
           className={cn(
             "flex max-w-72 items-start gap-1.5 rounded-carte border p-2 text-[11px] leading-4 text-encre shadow-carte",
-            message.type === "limite" && "border-violet/30 bg-white",
+            message.type === "limite" && "border-sky-500/30 bg-white",
             message.type === "base" && "border-amber-300 bg-amber-50",
             message.type === "erreur" && "border-bordure bg-white",
           )}

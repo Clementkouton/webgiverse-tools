@@ -16,17 +16,17 @@ export function BlocVerrouSkills({ connecte }: { connecte: boolean }) {
   return (
     <section
       aria-label="Bibliothèque de skills réservée aux abonnés Premium"
-      className="relative overflow-hidden rounded-carte border border-violet/30 bg-violet/5 p-6 sm:p-8"
+      className="relative overflow-hidden rounded-carte border border-sky-500/30 bg-sky-500/5 p-6 sm:p-8"
     >
       <p className="flex flex-wrap items-center gap-2.5 font-titre text-[17px] leading-6 font-bold text-bleu">
         <span
-          className="grid size-9 place-items-center rounded-lg bg-violet/10 text-sky-500"
+          className="grid size-9 place-items-center rounded-lg bg-sky-500/10 text-sky-500"
           aria-hidden
         >
           <Crown className="size-4.5" />
         </span>
         Bibliothèque réservée aux abonnés Premium
-        <span className="inline-flex items-center gap-1 rounded-[7px]  not-italic bg-violet/10 px-2 py-0.5 text-[10px] leading-3.5 font-bold text-sky-500">
+        <span className="inline-flex items-center gap-1 rounded-[7px]  not-italic bg-sky-500/10 px-2 py-0.5 text-[10px] leading-3.5 font-bold text-sky-500">
           Premium
         </span>
       </p>

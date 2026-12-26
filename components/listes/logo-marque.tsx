@@ -19,7 +19,7 @@
 //   • http:// promu automatiquement en https:// (les pages https
 //     bloquent les images http dites « mixtes ») ;
 //   • onError : filet de sécurité après hydratation.
-//   • En cas d'échec : INITIALES de la liste sur le dégradé de marque
+//   • En cas d'échec : INITIALES de la liste sur la couleur de marque
 //     — plus jamais d'espace vide ou d'icône cassée.
 //
 // Signature inchangée : <LogoMarque nom={liste.nom} logo={liste.logoUrl} />
@@ -53,7 +53,7 @@ export default function LogoMarque({
     return (
       <div
         aria-hidden
-        className="grid size-16 shrink-0 place-items-center rounded-carte bg-[linear-gradient(135deg,#00d1ff,#6a3bff)] font-titre text-[20px] font-bold text-white shadow-carte"
+        className="grid size-16 shrink-0 place-items-center rounded-carte bg-sky-500 font-titre text-[20px] font-bold text-white shadow-carte"
       >
         {initiales}
       </div>

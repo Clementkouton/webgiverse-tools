@@ -71,11 +71,11 @@ export default async function PageSkills({ searchParams }: { searchParams: Param
       {/* ── Héros ─────────────────────────────────────────────────── */}
       <section className="hero-verre border-b border-bordure">
         <div className="mx-auto max-w-7xl px-4 pt-12 pb-12 text-center lg:pt-16 lg:pb-16">
-          <p className="inline-flex items-center gap-2 rounded-[7px]  not-italic border border-violet/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
+          <p className="inline-flex items-center gap-2 rounded-[7px]  not-italic border border-sky-500/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
             <Terminal className="size-3.5" aria-hidden /> Skills IA
           </p>
           <h1 className="mx-auto mt-4 max-w-[780px] text-[30px] leading-9 font-bold tracking-tight text-bleu sm:text-h2">
-            Des <span className="texte-degrade">skills IA</span> prêtes à l&apos;emploi, expliquées en
+            Des <span className="texte-accent">skills IA</span> prêtes à l&apos;emploi, expliquées en
             français
           </h1>
           <p className="mesure mx-auto mt-3 text-[16px] leading-7 text-encre">
@@ -84,13 +84,13 @@ export default async function PageSkills({ searchParams }: { searchParams: Param
             commande d&apos;installation copiable en un clic.
           </p>
           <ul className="mt-6 flex flex-wrap items-center justify-center gap-2">
-            <li className="rounded-[7px]  not-italic border border-violet/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
+            <li className="rounded-[7px]  not-italic border border-sky-500/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
               {stats.total} skills
             </li>
-            <li className="rounded-[7px]  not-italic border border-violet/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
+            <li className="rounded-[7px]  not-italic border border-sky-500/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
               {stats.categories} catégories
             </li>
-            <li className="rounded-[7px]  not-italic border border-violet/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
+            <li className="rounded-[7px]  not-italic border border-sky-500/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
               Nouveautés régulières
             </li>
           </ul>
@@ -103,12 +103,12 @@ export default async function PageSkills({ searchParams }: { searchParams: Param
         <div
           className={
             premium
-              ? "mb-8 flex flex-wrap items-center justify-between gap-3 rounded-carte border border-violet/30 bg-violet/5 p-4 sm:px-6"
+              ? "mb-8 flex flex-wrap items-center justify-between gap-3 rounded-carte border border-sky-500/30 bg-sky-500/5 p-4 sm:px-6"
               : "mb-8 flex flex-wrap items-center justify-between gap-3 rounded-carte border border-bordure bg-white p-4 shadow-carte sm:px-6"
           }
         >
           <div className="flex min-w-0 items-start gap-3">
-            <span className="grid size-10 shrink-0 place-items-center rounded-carte bg-violet/10">
+            <span className="grid size-10 shrink-0 place-items-center rounded-carte bg-sky-500/10">
               {premium ? (
                 <Sparkles className="size-4.5 text-sky-500" aria-hidden />
               ) : (
@@ -157,7 +157,7 @@ export default async function PageSkills({ searchParams }: { searchParams: Param
               defaultValue={q}
               placeholder="Rechercher une skill (code, data, automatisation…)"
               aria-label="Rechercher une skill"
-              className="min-h-11 w-full rounded-[7px]  not-italic border border-bordure bg-white pr-4 pl-11 text-[15px] leading-5 text-bleu placeholder:text-encre/60 focus:border-violet focus:outline-none"
+              className="min-h-11 w-full rounded-[7px]  not-italic border border-bordure bg-white pr-4 pl-11 text-[15px] leading-5 text-bleu placeholder:text-encre/60 focus:border-sky-500 focus:outline-none"
             />
           </div>
           <input type="hidden" name="categorie" value={categorie} />
@@ -173,8 +173,8 @@ export default async function PageSkills({ searchParams }: { searchParams: Param
             aria-current={!categorie ? "true" : undefined}
             className={
               !categorie
-                ? "rounded-[7px]  not-italic bg-violet px-4 py-2 text-[13px] leading-4 font-semibold text-sky-500 shadow-[0_2px_12px_rgba(106,59,255,0.28)]"
-                : "rounded-[7px]  not-italic border border-bordure bg-white px-4 py-2 text-[13px] leading-4 font-medium text-bleu transition hover:border-violet hover:text-sky-500"
+                ? "rounded-[7px]  not-italic bg-sky-500 px-4 py-2 text-[13px] leading-4 font-semibold text-sky-500 shadow-[0_2px_12px_rgba(0,127,255,0.28)]"
+                : "rounded-[7px]  not-italic border border-bordure bg-white px-4 py-2 text-[13px] leading-4 font-medium text-bleu transition hover:border-sky-500 hover:text-sky-500"
             }
           >
             Toutes
@@ -186,8 +186,8 @@ export default async function PageSkills({ searchParams }: { searchParams: Param
               aria-current={categorie === c.nom ? "true" : undefined}
               className={
                 categorie === c.nom
-                  ? "rounded-[7px]  not-italic bg-violet px-4 py-2 text-[13px] leading-4 font-semibold text-sky-500 shadow-[0_2px_12px_rgba(106,59,255,0.28)]"
-                  : "rounded-[7px]  not-italic border border-bordure bg-white px-4 py-2 text-[13px] leading-4 font-medium text-bleu transition hover:border-violet hover:text-sky-500"
+                  ? "rounded-[7px]  not-italic bg-sky-500 px-4 py-2 text-[13px] leading-4 font-semibold text-sky-500 shadow-[0_2px_12px_rgba(0,127,255,0.28)]"
+                  : "rounded-[7px]  not-italic border border-bordure bg-white px-4 py-2 text-[13px] leading-4 font-medium text-bleu transition hover:border-sky-500 hover:text-sky-500"
               }
             >
               {c.nom} ({c.total})
@@ -276,7 +276,7 @@ export default async function PageSkills({ searchParams }: { searchParams: Param
             ].map((point) => (
               <li
                 key={point}
-                className="inline-flex items-center gap-1.5 rounded-[7px]  not-italic border border-violet/30 bg-violet/5 px-3.5 py-1.5 text-[13px] leading-4 font-medium text-sky-500"
+                className="inline-flex items-center gap-1.5 rounded-[7px]  not-italic border border-sky-500/30 bg-sky-500/5 px-3.5 py-1.5 text-[13px] leading-4 font-medium text-sky-500"
               >
                 <Clock className="size-3.5" aria-hidden /> {point}
               </li>

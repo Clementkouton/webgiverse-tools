@@ -83,7 +83,7 @@ export default async function PageTutoriels({ searchParams }: { searchParams: Pa
             <Play className="size-3.5" aria-hidden /> Tutoriels IA
           </p>
           <h1 className="mx-auto mt-4 max-w-[760px] text-[30px] leading-9 font-bold tracking-tight text-bleu sm:text-h2">
-            Tutoriels <span className="texte-degrade">vidéo IA</span> : des formations pour tous les niveaux
+            Tutoriels <span className="texte-accent">vidéo IA</span> : des formations pour tous les niveaux
           </h1>
           <p className="mesure mx-auto mt-3 text-[16px] leading-7 text-encre">
             Apprends à maîtriser les meilleurs outils IA en vidéo : chaque tutoriel est

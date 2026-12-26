@@ -2,8 +2,8 @@
 // Lot 9 — même design UI que le Lot 8 (hero + chiffres réels, points
 // numérotés 01/02/03, richesses du site, méthode, parcours, contacts, CTA),
 // mais les couleurs de la charte d'origine sont rétablies : accents
-// violets (tuiles, pastilles, numéros), boutons avec le dégradé de marque
-// et mot-clé en .texte-degrade dans le titre. Polices inchangées
+// violets (tuiles, pastilles, numéros), boutons avec la couleur de marque
+// et mot-clé en .texte-accent dans le titre. Polices inchangées
 // (Space Grotesk pour les titres, Inter pour le texte).
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -155,7 +155,7 @@ export default async function PageAPropos() {
       {/* ── Hero ────────────────────────────────────────────────── */}
       <header className="mx-auto max-w-3xl text-center">
         <h1 className="text-h2 font-titre font-semibold text-bleu">
-          À propos de <span className="texte-degrade">Webgiverse</span>
+          À propos de <span className="texte-accent">Webgiverse</span>
         </h1>
         <p className="mt-3 text-[20px] leading-7 font-semibold text-sky-500">
           Donner une vision claire, fiable et utile de l&apos;écosystème IA — en français.
@@ -329,7 +329,7 @@ export default async function PageAPropos() {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/contact"
-              className="inline-flex min-h-11 items-center justify-center rounded-[7px]  not-italic bg-[linear-gradient(100deg,#00d1ff,#6a3bff_62%)] px-6 text-[15px] leading-5 font-semibold text-white shadow-[0_2px_12px_rgba(106,59,255,0.28)] transition hover:brightness-110"
+              className="inline-flex min-h-11 items-center justify-center rounded-[7px]  not-italic bg-sky-500 px-6 text-[15px] leading-5 font-semibold text-white shadow-[0_2px_12px_rgba(0,127,255,0.28)] transition hover:brightness-110"
             >
               Nous écrire
             </Link>
@@ -355,7 +355,7 @@ export default async function PageAPropos() {
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/outils"
-            className="inline-flex min-h-12 items-center justify-center rounded-[7px]  not-italic bg-[linear-gradient(100deg,#00d1ff,#6a3bff_62%)] px-8 text-[16px] leading-5 font-semibold text-white shadow-[0_2px_12px_rgba(106,59,255,0.28)] transition hover:brightness-110"
+            className="inline-flex min-h-12 items-center justify-center rounded-[7px]  not-italic bg-sky-500 px-8 text-[16px] leading-5 font-semibold text-white shadow-[0_2px_12px_rgba(0,127,255,0.28)] transition hover:brightness-110"
           >
             Explorer les outils
           </Link>

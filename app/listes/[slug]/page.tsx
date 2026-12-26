@@ -104,7 +104,7 @@ export default async function PageListePublique({ params }: Props) {
       <header className="mb-10 overflow-hidden rounded-carte border border-bordure bg-white shadow-carte">
         <div
           aria-hidden
-          className="h-1.5 w-full bg-[linear-gradient(100deg,#00d1ff,#6a3bff)]"
+          className="h-1.5 w-full bg-sky-500"
         />
         <div className="p-6 sm:p-8">
           <div className="flex items-start gap-4">

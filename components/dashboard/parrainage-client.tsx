@@ -32,7 +32,7 @@ export function FormulaireRattachement() {
             minLength={3}
             maxLength={20}
             placeholder="WG-XXXXXXXX"
-            className="min-h-11 w-48 rounded-champ border border-bordure bg-white px-3 font-mono uppercase text-[15px] text-bleu outline-none focus:border-violet"
+            className="min-h-11 w-48 rounded-champ border border-bordure bg-white px-3 font-mono uppercase text-[15px] text-bleu outline-none focus:border-sky-500"
           />
         </label>
         <Bouton type="submit" disabled={enCours}>

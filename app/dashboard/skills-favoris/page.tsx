@@ -82,7 +82,7 @@ export default async function PageMesSkills() {
       {/* ── NON PREMIUM : invitation à s'abonner ──────────────────── */}
       {!acces.peutAcceder && (
         <Carte className="mt-8 flex flex-wrap items-center gap-4 p-8">
-          <span className="grid size-14 shrink-0 place-items-center rounded-carte bg-violet/10">
+          <span className="grid size-14 shrink-0 place-items-center rounded-carte bg-sky-500/10">
             <Crown className="size-7 text-sky-500" aria-hidden />
           </span>
           <div className="min-w-0 flex-1">
@@ -135,7 +135,7 @@ export default async function PageMesSkills() {
                 {/* Couverture 16:9 (URL distante, dégradé de marque en secours) */}
                 <Link
                   href={`/skills/${favori.skill.slug}`}
-                  className="group relative block aspect-video w-full overflow-hidden bg-[linear-gradient(120deg,#00d1ff_0%,#6a3bff_70%)]"
+                  className="group relative block aspect-video w-full overflow-hidden bg-sky-500"
                 >
                   {favori.skill.image ? (
                     // eslint-disable-next-line @next/next/no-img-element

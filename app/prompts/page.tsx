@@ -57,12 +57,12 @@ function val(c: string | string[] | undefined): string {
 }
 
 const PASTILLE =
-  "inline-flex min-h-11 items-center gap-1.5 rounded-[7px]  not-italic border border-bordure bg-white px-4 text-[13px] leading-4 font-medium text-bleu transition hover:border-violet hover:text-sky-500";
+  "inline-flex min-h-11 items-center gap-1.5 rounded-[7px]  not-italic border border-bordure bg-white px-4 text-[13px] leading-4 font-medium text-bleu transition hover:border-sky-500 hover:text-sky-500";
 
 // LOT 69 — pastille/puce active : même dégradé de marque que la
 // variante « primaire » du Bouton (mesuré sur le logo « Tools »).
 const PASTILLE_ACTIVE =
-  "inline-flex min-h-11 items-center rounded-[7px]  not-italic bg-[linear-gradient(100deg,#027bfd,#0344fc_25%,#301ff8_50%,#5e06f1_72%,#a203fc)] px-4 text-[13px] leading-4 font-semibold text-white shadow-[0_2px_12px_rgba(94,6,241,0.28)]";
+  "inline-flex min-h-11 items-center rounded-[7px]  not-italic bg-sky-500 px-4 text-[13px] leading-4 font-semibold text-white shadow-[0_2px_12px_rgba(0,127,255,0.28)]";
 
 export default async function PagePrompts({ searchParams }: { searchParams: Params }) {
   const p = await searchParams;
@@ -98,24 +98,24 @@ export default async function PagePrompts({ searchParams }: { searchParams: Para
       {/* ── Héros ───────────────────────────────────────────────── */}
       <section className="hero-verre border-b border-bordure">
         <div className="mx-auto max-w-7xl px-4 py-12 text-center lg:py-16">
-          <p className="inline-flex items-center gap-2 rounded-[7px]  not-italic border border-violet/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
+          <p className="inline-flex items-center gap-2 rounded-[7px]  not-italic border border-sky-500/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
             <TerminalSquare className="size-3.5" aria-hidden /> Bibliothèque de prompts
           </p>
           <h1 className="mx-auto mt-4 max-w-[760px] text-[30px] leading-9 font-bold tracking-tight text-bleu sm:text-h2">
-            Des <span className="texte-degrade">prompts IA</span> prêts à l&apos;emploi, en français
+            Des <span className="texte-accent">prompts IA</span> prêts à l&apos;emploi, en français
           </h1>
           <p className="mesure mx-auto mt-3 text-[16px] leading-7 text-encre">
             Des prompts métiers testés sur ChatGPT, Claude, Gemini et Midjourney : choisis ta
             catégorie, copie, remplace les variables et lance-toi — sans repartir de zéro.
           </p>
           <ul className="mt-6 flex flex-wrap items-center justify-center gap-2">
-            <li className="rounded-[7px]  not-italic border border-violet/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
+            <li className="rounded-[7px]  not-italic border border-sky-500/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
               {stats.total} prompts
             </li>
-            <li className="rounded-[7px]  not-italic border border-violet/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
+            <li className="rounded-[7px]  not-italic border border-sky-500/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
               {stats.categories} catégories
             </li>
-            <li className="rounded-[7px]  not-italic border border-violet/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
+            <li className="rounded-[7px]  not-italic border border-sky-500/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
               24 métiers couverts
             </li>
           </ul>
@@ -124,9 +124,9 @@ export default async function PagePrompts({ searchParams }: { searchParams: Para
 
       <div className="mx-auto max-w-7xl px-4 py-10 lg:py-12">
         {/* ── Bandeau d'accès Premium ─────────────────────────────── */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-carte border border-violet/30 bg-violet/5 p-4 sm:px-6">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-carte border border-sky-500/30 bg-sky-500/5 p-4 sm:px-6">
           <div className="flex items-start gap-3">
-            <span className="grid size-10 shrink-0 place-items-center rounded-carte bg-violet/10">
+            <span className="grid size-10 shrink-0 place-items-center rounded-carte bg-sky-500/10">
               {premium ? (
                 <Sparkles className="size-4.5 text-sky-500" aria-hidden />
               ) : (
@@ -169,7 +169,7 @@ export default async function PagePrompts({ searchParams }: { searchParams: Para
               defaultValue={q}
               placeholder="Rechercher un prompt — un ou plusieurs mots, dans n'importe quel ordre (ex. : email vente)"
               aria-label="Rechercher un prompt"
-              className="min-h-11 w-full rounded-[7px]  not-italic border border-bordure bg-white pr-4 pl-11 text-[15px] leading-5 text-bleu placeholder:text-encre/60 focus:border-violet focus:outline-none"
+              className="min-h-11 w-full rounded-[7px]  not-italic border border-bordure bg-white pr-4 pl-11 text-[15px] leading-5 text-bleu placeholder:text-encre/60 focus:border-sky-500 focus:outline-none"
             />
           </div>
           <input type="hidden" name="categorie" value={categorie} />
@@ -202,7 +202,7 @@ export default async function PagePrompts({ searchParams }: { searchParams: Para
                 className={
                   !categorie
                     ? PASTILLE_ACTIVE
-                    : `${PASTILLE} border-violet bg-violet/5 text-sky-500`
+                    : `${PASTILLE} border-sky-500 bg-sky-500/5 text-sky-500`
                 }
               >
                 Toutes
@@ -235,7 +235,7 @@ export default async function PagePrompts({ searchParams }: { searchParams: Para
                   <span
                     key={r.slug}
                     aria-current="true"
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-[7px]  not-italic border border-violet bg-violet/10 px-4 text-[13px] leading-4 font-semibold text-sky-500"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-[7px]  not-italic border border-sky-500 bg-sky-500/10 px-4 text-[13px] leading-4 font-semibold text-sky-500"
                   >
                     {nomRole(r.slug)} <span className="opacity-70">{r.total}</span>
                   </span>

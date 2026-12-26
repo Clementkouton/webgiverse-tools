@@ -72,7 +72,7 @@ export default async function PageCategoriePrompts({
       <section className="hero-verre mt-4 border-b border-bordure">
         <div className="mx-auto max-w-7xl px-4 py-10 text-center lg:py-12">
           <h1 className="mx-auto max-w-[720px] text-[28px] leading-9 font-bold tracking-tight text-bleu sm:text-h2">
-            Prompts <span className="texte-degrade">{categorie.nom}</span>
+            Prompts <span className="texte-accent">{categorie.nom}</span>
           </h1>
           <p className="mesure mx-auto mt-3 text-[15px] leading-7 text-encre">
             {total} prompt{total > 1 ? "s" : ""} dans cette catégorie — testés sur ChatGPT, Claude,

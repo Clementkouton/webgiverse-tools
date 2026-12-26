@@ -176,7 +176,7 @@ export function FormulaireRetourSkill({
           minLength={20}
           maxLength={2000}
           placeholder="Ex. : rédaction des comptes rendus de réunion de mon équipe…"
-          className="mt-1 w-full resize-y rounded-carte border border-bordure bg-white p-2.5 text-[13px] leading-5 text-bleu placeholder:text-encre/50 focus:border-violet focus:outline-none"
+          className="mt-1 w-full resize-y rounded-carte border border-bordure bg-white p-2.5 text-[13px] leading-5 text-bleu placeholder:text-encre/50 focus:border-sky-500 focus:outline-none"
         />
       </div>
 
@@ -196,7 +196,7 @@ export function FormulaireRetourSkill({
           minLength={20}
           maxLength={2000}
           placeholder="Ex. : un compte rendu prêt à envoyer en 2 minutes au lieu de 15…"
-          className="mt-1 w-full resize-y rounded-carte border border-bordure bg-white p-2.5 text-[13px] leading-5 text-bleu placeholder:text-encre/50 focus:border-violet focus:outline-none"
+          className="mt-1 w-full resize-y rounded-carte border border-bordure bg-white p-2.5 text-[13px] leading-5 text-bleu placeholder:text-encre/50 focus:border-sky-500 focus:outline-none"
         />
       </div>
 

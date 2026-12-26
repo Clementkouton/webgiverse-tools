@@ -511,7 +511,7 @@ export function FormulaireArticle({
             <legend className="sr-only">Série du blog</legend>
             <label
               className={`flex cursor-pointer items-start gap-2.5 rounded-carte border p-3 transition ${
-                serieSlug === "" ? "border-primaire bg-primaire/5" : "border-bordure bg-white hover:border-violet"
+                serieSlug === "" ? "border-primaire bg-primaire/5" : "border-bordure bg-white hover:border-sky-500"
               }`}
             >
               <input
@@ -531,7 +531,7 @@ export function FormulaireArticle({
               <label
                 key={s.slug}
                 className={`flex cursor-pointer items-start gap-2.5 rounded-carte border p-3 transition ${
-                  serieSlug === s.slug ? "border-primaire bg-primaire/5" : "border-bordure bg-white hover:border-violet"
+                  serieSlug === s.slug ? "border-primaire bg-primaire/5" : "border-bordure bg-white hover:border-sky-500"
                 }`}
               >
                 <input

@@ -172,7 +172,7 @@ export default async function Accueil() {
         />
         <div className="mx-auto max-w-7xl px-4 py-14 text-center lg:py-20">
           <h1 className="mx-auto max-w-215 text-[34px] leading-[42px] font-bold tracking-tight sm:text-h1">
-            Trouve le <span className="texte-degrade">bon outil IA</span> pour ton projet
+            Trouve le <span className="texte-accent">bon outil IA</span> pour ton projet
           </h1>
           <p className="mesure mx-auto mt-5 text-center text-[18px] leading-7 text-encre">
             L'annuaire francophone des outils IA, testés et expliqués simplement. Apprendre · Créer · Réussir.
@@ -217,13 +217,13 @@ export default async function Accueil() {
             ))}
           </dl>
           <ul className="mt-6 flex flex-wrap justify-center gap-2">
-            <li className="inline-flex items-center gap-1.5 rounded-[7px]  not-italic border border-violet/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
+            <li className="inline-flex items-center gap-1.5 rounded-[7px]  not-italic border border-sky-500/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
               Sélection 100 % manuelle
             </li>
-            <li className="inline-flex items-center gap-1.5 rounded-[7px]  not-italic border border-violet/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
+            <li className="inline-flex items-center gap-1.5 rounded-[7px]  not-italic border border-sky-500/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
               Fiches mises à jour en continu
             </li>
-            <li className="inline-flex items-center gap-1.5 rounded-[7px]  not-italic border border-violet/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
+            <li className="inline-flex items-center gap-1.5 rounded-[7px]  not-italic border border-sky-500/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
               100 % expliqué en français
             </li>
           </ul>
@@ -251,7 +251,7 @@ export default async function Accueil() {
             {categories.map((c) => (
               <li key={c.slug}>
                 <Link href={`/categorie/${c.slug}`}
-                  className="inline-flex min-h-9 items-center gap-2 rounded-[7px]  not-italic border border-bordure bg-white px-4 text-[14px] leading-4 font-medium text-bleu transition hover:border-violet hover:text-sky-500">
+                  className="inline-flex min-h-9 items-center gap-2 rounded-[7px]  not-italic border border-bordure bg-white px-4 text-[14px] leading-4 font-medium text-bleu transition hover:border-sky-500 hover:text-sky-500">
                   {c.nom}
                   <span className="text-[12px] leading-4 font-semibold text-encre">{c._count.outils}</span>
                 </Link>
@@ -297,7 +297,7 @@ export default async function Accueil() {
 
       {/* ── Tutoriels vidéo IA (Lot 14) ──────────────────────────── */}
       {/* Vitrine sombre qui fait ressortir les vignettes vidéo : panneau
-          bleu nuit + halos dégradés de la charte, 4 tutos les plus vus,
+          bleu nuit, 4 tutos les plus vus,
           et deux portes d'entrée vers /tutoriels (lien « Voir tout » et
           bouton « Commencer à apprendre »).
           Lot 15 : section masquée si la base n'a pas répondu. */}
@@ -305,8 +305,6 @@ export default async function Accueil() {
       <section className="py-14 lg:py-18">
         <div className="mx-auto max-w-7xl px-4">
           <div className="relative overflow-hidden rounded-carte bg-bleu p-6 shadow-carte sm:p-10">
-              <div aria-hidden className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-[7px]  not-italic bg-violet/30 blur-3xl" />
-              <div aria-hidden className="pointer-events-none absolute -bottom-24 -left-24 size-72 rounded-[7px]  not-italic bg-ciel/20 blur-3xl" />
             <div className="relative">
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
@@ -314,7 +312,7 @@ export default async function Accueil() {
                     <Play className="size-3.5" aria-hidden /> Tutoriels vidéo IA
                   </p>
                   <h2 className="mt-4 text-[26px] leading-8 font-semibold text-white sm:text-h2">
-                    Apprends les outils IA <span className="texte-degrade-clair">en vidéo</span>
+                    Apprends les outils IA <span className="texte-accent-clair">en vidéo</span>
                   </h2>
                   <p className="mesure mt-2 max-w-2xl text-[15px] leading-6 text-white/70">
                     Des formations gratuites sélectionnées à la main : tu regardes le tutoriel
@@ -443,7 +441,7 @@ export default async function Accueil() {
                   </div>
                   <p className="mt-3 flex-1 text-[15px] leading-6 text-encre">« {t.texte} »</p>
                   <div className="mt-4 flex items-center gap-3">
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-[7px]  not-italic bg-violet/10 font-titre text-[14px] font-bold text-sky-500">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-[7px]  not-italic bg-sky-500/10 font-titre text-[14px] font-bold text-sky-500">
                       {initiales}
                     </div>
                     <div className="min-w-0">
@@ -539,7 +537,7 @@ export default async function Accueil() {
       <section className="bg-bleu py-16 text-center lg:py-20">
         <div className="mx-auto max-w-3xl px-4">
           <h2 className="text-[28px] leading-9 font-semibold text-white sm:text-h2">
-            Ton prochain outil IA est déjà <span className="texte-degrade-clair">dans l&apos;annuaire</span>
+            Ton prochain outil IA est déjà <span className="texte-accent-clair">dans l&apos;annuaire</span>
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-[16px] leading-6 text-white/70">
             Webgiverse t'accompagne pour apprendre, créer et réussir avec l'IA — en français, sans jargon.

@@ -231,7 +231,7 @@ export default async function PageTarifs() {
             <Carte
               key={plan.cle}
               className={`relative flex flex-col p-6 ${
-                plan.recommande ? "border-sky-500 shadow-[0_10px_40px_rgba(106,59,255,0.18)]" : ""
+                plan.recommande ? "border-sky-500 shadow-[0_10px_40px_rgba(0,127,255,0.18)]" : ""
               }`}
             >
               {/* Lot 7 : le badge marketing ne s'affiche que pour les prospects —
@@ -306,7 +306,7 @@ export default async function PageTarifs() {
       {/* ── Tableau comparatif des 3 plans ───────────────────────── */}
       <section className="mt-14" aria-labelledby="titre-comparatif">
         <h2 id="titre-comparatif" className="text-h3 font-titre font-semibold text-center">
-          Compare les plans <span className="texte-degrade">en détail</span>
+          Compare les plans <span className="texte-accent">en détail</span>
         </h2>
         <p className="mesure mx-auto mt-2 text-center text-encre">
           Tout ce que chaque plan contient, ligne par ligne. Aucun frais caché : ce tableau
@@ -353,7 +353,7 @@ export default async function PageTarifs() {
       {/* ── 3 cartes de réassurance ──────────────────────────────── */}
       <section className="mt-14" aria-labelledby="titre-reassurance">
         <h2 id="titre-reassurance" className="text-h3 font-titre font-semibold text-center">
-          Souscris <span className="texte-degrade">l&apos;esprit tranquille</span>
+          Souscris <span className="texte-accent">l&apos;esprit tranquille</span>
         </h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
           <Carte className="p-5">
@@ -392,7 +392,7 @@ export default async function PageTarifs() {
       {/* ── FAQ tarifs (avec extraits enrichis Google) ───────────── */}
       <section className="mx-auto mt-14 max-w-3xl" aria-labelledby="titre-faq-tarifs">
         <h2 id="titre-faq-tarifs" className="text-h3 font-titre font-semibold text-center">
-          Questions sur <span className="texte-degrade">les tarifs</span>
+          Questions sur <span className="texte-accent">les tarifs</span>
         </h2>
         <p className="mesure mx-auto mt-2 text-center text-encre">
           Les réponses courtes. Une autre question ?{" "}

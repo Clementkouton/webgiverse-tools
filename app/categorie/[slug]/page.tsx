@@ -49,25 +49,25 @@ export default async function PageCategorie({ params }: { params: Promise<{ slug
       {/* ── Héros de catégorie (style Aixploria) ───────────────── */}
       <section className="hero-verre border-b border-bordure">
         <div className="mx-auto max-w-7xl px-4 py-12 text-center lg:py-16">
-          <p className="inline-flex items-center gap-2 rounded-[7px]  not-italic border border-violet/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
+          <p className="inline-flex items-center gap-2 rounded-[7px]  not-italic border border-sky-500/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
             <IconeCategorie nom={categorie.icone} className="size-4" />
             Catégorie Webgiverse
           </p>
           <h1 className="mx-auto mt-4 max-w-[760px] text-[30px] leading-9 font-bold tracking-tight text-bleu sm:text-h2">
-            Les meilleurs outils <span className="texte-degrade">{categorie.nom}</span>
+            Les meilleurs outils <span className="texte-accent">{categorie.nom}</span>
           </h1>
           <p className="mesure mx-auto mt-3 text-[16px] leading-7 text-encre">
             Une sélection testée à la main : chaque fiche {categorie.nom.toLowerCase()} est vérifiée
             (tarifs, liens, fonctionnalités) avant d&apos;entrer dans l&apos;annuaire.
           </p>
           <ul className="mt-6 flex flex-wrap items-center justify-center gap-2">
-            <li className="rounded-[7px]  not-italic border border-violet/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
+            <li className="rounded-[7px]  not-italic border border-sky-500/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
               {total} outil{total > 1 ? "s" : ""} testé{total > 1 ? "s" : ""}
             </li>
-            <li className="rounded-[7px]  not-italic border border-violet/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
+            <li className="rounded-[7px]  not-italic border border-sky-500/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
               Fiches vérifiées manuellement
             </li>
-            <li className="rounded-[7px]  not-italic border border-violet/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
+            <li className="rounded-[7px]  not-italic border border-sky-500/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
               100 % en français
             </li>
           </ul>
@@ -89,8 +89,8 @@ export default async function PageCategorie({ params }: { params: Promise<{ slug
                   aria-current={c.slug === slug ? "page" : undefined}
                   className={
                     c.slug === slug
-                      ? "inline-flex min-h-9 items-center gap-2 rounded-[7px]  not-italic border border-violet bg-violet px-4 text-[14px] leading-4 font-semibold text-white"
-                      : "inline-flex min-h-9 items-center gap-2 rounded-[7px]  not-italic border border-bordure bg-white px-4 text-[14px] leading-4 font-medium text-bleu transition hover:border-violet hover:text-sky-500"
+                      ? "inline-flex min-h-9 items-center gap-2 rounded-[7px]  not-italic border border-sky-500 bg-sky-500 px-4 text-[14px] leading-4 font-semibold text-white"
+                      : "inline-flex min-h-9 items-center gap-2 rounded-[7px]  not-italic border border-bordure bg-white px-4 text-[14px] leading-4 font-medium text-bleu transition hover:border-sky-500 hover:text-sky-500"
                   }
                 >
                   {c.nom}
@@ -136,7 +136,7 @@ export default async function PageCategorie({ params }: { params: Promise<{ slug
         <section className="mt-12 rounded-carte border border-bordure bg-white p-6 shadow-carte sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-start gap-3">
-              <span className="grid size-11 shrink-0 place-items-center rounded-carte bg-violet/10">
+              <span className="grid size-11 shrink-0 place-items-center rounded-carte bg-sky-500/10">
 
               </span>
               <div>

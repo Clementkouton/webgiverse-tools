@@ -37,7 +37,7 @@ export function BoutonCopierLien({ lien }: { lien: string }) {
         value={lien}
         onFocus={(e) => e.currentTarget.select()}
         aria-label="Ton lien de parrainage"
-        className="min-h-11 w-full flex-1 rounded-champ border border-bordure bg-gris px-3 text-[14px] leading-5 text-bleu focus:border-violet focus:outline-none"
+        className="min-h-11 w-full flex-1 rounded-champ border border-bordure bg-gris px-3 text-[14px] leading-5 text-bleu focus:border-sky-500 focus:outline-none"
       />
       <Bouton type="button" onClick={copier} className="shrink-0">
         {copie ? (

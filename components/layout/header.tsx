@@ -108,8 +108,8 @@ export function Header() {
   const classeLien = (actif: boolean) =>
     `rounded-[7px]  not-italic px-4 py-2.5 text-[15px] leading-5 font-medium whitespace-nowrap transition hover:bg-gris hover:text-sky-500 ${
       actif
-        ? "bg-violet/10 text-sky-500/80 hover:bg-violet/20 hover:text-sky-500"
-        : "text-bleu hover:bg-violet/10 hover:text-sky-500 "
+        ? "bg-sky-500/10 text-sky-500/80 hover:bg-sky-500/20 hover:text-sky-500"
+        : "text-bleu hover:bg-sky-500/10 hover:text-sky-500 "
     }`;
 
     
@@ -134,8 +134,8 @@ export function Header() {
               aria-haspopup="true"
               className={`flex min-h-11 cursor-pointer items-center gap-1 rounded-[7px]  not-italic px-4 text-[15px] leading-5 font-medium whitespace-nowrap transition hover:bg-gris hover:text-sky-500 ${
                 annuaireActif
-                ? "bg-violet/10 text-bleu hover:bg-violet/10 hover:text-sky-500"
-                : "text-bleu hover:bg-violet/10 hover:text-sky-500"
+                ? "bg-sky-500/10 text-bleu hover:bg-sky-500/10 hover:text-sky-500"
+                : "text-bleu hover:bg-sky-500/10 hover:text-sky-500"
               }`}
             >
               Annuaire
@@ -149,7 +149,7 @@ export function Header() {
                 {LIENS_ANNUAIRE.map((l) => (
                   <Link key={l.href} href={l.href}
                     onClick={() => setAnnuaireOuvert(false)}
-                    className="rounded-champ px-3 py-2 text-[15px] leading-5 text-bleu hover:bg-gris hover:text-sky-500 hover:bg-violet/10">
+                    className="rounded-champ px-3 py-2 text-[15px] leading-5 text-bleu hover:bg-gris hover:text-sky-500 hover:bg-sky-500/10">
                     {l.label}
                   </Link>
                 ))}
@@ -166,15 +166,15 @@ export function Header() {
           <Link href="/skills" aria-current={skillsActif ? "page" : undefined}
             className={
               skillsActif
-                ? "inline-flex items-center gap-1.5 rounded-[7px]  not-italic  px-4 py-2.5 text-[15px] leading-5 font-semibold whitespace-nowrap text-bleu  hover:bg-violet/10 hover:text-sky-500"
-                : "inline-flex items-center gap-1.5 rounded-[7px]  not-italic px-4 py-2.5 text-[15px] leading-5 font-semibold whitespace-nowrap text-blue transition hover:bg-violet/10 hover:text-sky-500"
+                ? "inline-flex items-center gap-1.5 rounded-[7px]  not-italic  px-4 py-2.5 text-[15px] leading-5 font-semibold whitespace-nowrap text-bleu  hover:bg-sky-500/10 hover:text-sky-500"
+                : "inline-flex items-center gap-1.5 rounded-[7px]  not-italic px-4 py-2.5 text-[15px] leading-5 font-semibold whitespace-nowrap text-blue transition hover:bg-sky-500/10 hover:text-sky-500"
             }> Skills
           </Link>
           <Link href="/tarifs" aria-current={premiumActif ? "page" : undefined}
             className={
               premiumActif
-                ? "inline-flex items-center gap-1.5 rounded-[7px]  not-italic bg-violet px-4 py-2.5 text-[15px] leading-5 font-semibold whitespace-nowrap  hover:bg-violet/90 hover:text-sky-500 hover:shadow-[0_2px_12px_rgba(106,59,255,0.28)]"
-                : "inline-flex items-center gap-1.5 rounded-[7px]  not-italic bg-violet/10 px-4 py-2.5 text-[15px] leading-5 font-semibold whitespace-nowrap text-sky-500 transition hover:bg-violet/10 hover:text-sky-500 hover:shadow-[0_2px_12px_rgba(106,59,255,0.28)]"
+                ? "inline-flex items-center gap-1.5 rounded-[7px]  not-italic bg-sky-500 px-4 py-2.5 text-[15px] leading-5 font-semibold whitespace-nowrap  hover:bg-sky-500/90 hover:text-sky-500 hover:shadow-[0_2px_12px_rgba(0,127,255,0.28)]"
+                : "inline-flex items-center gap-1.5 rounded-[7px]  not-italic bg-sky-500/10 px-4 py-2.5 text-[15px] leading-5 font-semibold whitespace-nowrap text-sky-500 transition hover:bg-sky-500/10 hover:text-sky-500 hover:shadow-[0_2px_12px_rgba(0,127,255,0.28)]"
             }>
             <Sparkles className="size-4" aria-hidden /> Premium
           </Link>
@@ -184,7 +184,7 @@ export function Header() {
           <Bouton taille="sm" asChild>
             <Link href={hrefEspace}>{libelleEspace}</Link>
           </Bouton>
-          <button className="grid size-11 place-items-center rounded-[7px]  not-italic text-bleu hover:bg-violet/10 lg:hidden"
+          <button className="grid size-11 place-items-center rounded-[7px]  not-italic text-bleu hover:bg-sky-500/10 lg:hidden"
             aria-expanded={menuOuvert} aria-label={menuOuvert ? "Fermer le menu" : "Ouvrir le menu"}
             onClick={() => setMenuOuvert((v) => !v)}>
             {menuOuvert ? <X className="size-5" /> : <Menu className="size-5" />}
@@ -197,39 +197,39 @@ export function Header() {
           Tutoriels, Skills) et Premium. */}
       {menuOuvert && (
         <nav className="border-t border-bordure bg-white px-4 py-4 lg:hidden" aria-label="Navigation mobile">
-          <p className="px-3 pb-1 text-[12px] leading-4 font-semibold tracking-wide text-encre uppercase hover:bg-violet/10" >
+          <p className="px-3 pb-1 text-[12px] leading-4 font-semibold tracking-wide text-encre uppercase hover:bg-sky-500/10" >
             Annuaire
           </p>
           <ul className="grid gap-1">
             {LIENS_ANNUAIRE.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} onClick={() => setMenuOuvert(false)}
-                  className="block rounded-champ px-3 py-2.5 text-[16px] leading-6 font-medium text-bleu hover:bg-gris hover:text-sky-500 hover:bg-violet/10">{l.label}</Link>
+                  className="block rounded-champ px-3 py-2.5 text-[16px] leading-6 font-medium text-bleu hover:bg-gris hover:text-sky-500 hover:bg-sky-500/10">{l.label}</Link>
               </li>
             ))}
             <li aria-hidden className="my-2 border-t border-bordure hover:bg-gris " />
             <li>
               <Link href="/prompts" onClick={() => setMenuOuvert(false)}
-                className="block rounded-champ px-3 py-2.5 text-[16px] leading-6 font-semibold text-bleu hover:bg-gris hover:text-sky-500 hover:bg-violet/10 ">
+                className="block rounded-champ px-3 py-2.5 text-[16px] leading-6 font-semibold text-bleu hover:bg-gris hover:text-sky-500 hover:bg-sky-500/10 ">
                 Prompts IA
               </Link>
             </li>
             <li>
               <Link href="/tutoriels" onClick={() => setMenuOuvert(false)}
-                className="block rounded-champ px-3 py-2.5 text-[16px] leading-6 font-medium text-bleu hover:bg-gris hover:text-sky-500 hover:bg-violet/10">
+                className="block rounded-champ px-3 py-2.5 text-[16px] leading-6 font-medium text-bleu hover:bg-gris hover:text-sky-500 hover:bg-sky-500/10">
                 Tutoriels
               </Link>
             </li>
             <li>
               <Link href="/skills" onClick={() => setMenuOuvert(false)}
-                className="flex items-center gap-2 rounded-champ px-3 py-2.5 text-[16px] leading-6 font-semibold text-bleu hover:bg-gris hover:text-sky-500 hover:bg-violet/10 ">
+                className="flex items-center gap-2 rounded-champ px-3 py-2.5 text-[16px] leading-6 font-semibold text-bleu hover:bg-gris hover:text-sky-500 hover:bg-sky-500/10 ">
                 <Sparkles className="size-4" aria-hidden /> Skills
-                <span className="rounded-[7px]  not-italic bg-violet/10 px-2 py-0.5 text-[11px] leading-4 font-bold ">Premium</span>
+                <span className="rounded-[7px]  not-italic bg-sky-500/10 px-2 py-0.5 text-[11px] leading-4 font-bold ">Premium</span>
               </Link>
             </li>
             <li>
               <Link href="/tarifs" onClick={() => setMenuOuvert(false)}
-                className="flex items-center gap-2 rounded-champ px-3 py-2.5 text-[16px] leading-6 font-semibold text-bleu hover:bg-gris hover:text-sky-500 hover:bg-violet/10">
+                className="flex items-center gap-2 rounded-champ px-3 py-2.5 text-[16px] leading-6 font-semibold text-bleu hover:bg-gris hover:text-sky-500 hover:bg-sky-500/10">
                 <Sparkles className="size-4" aria-hidden /> Passer Premium
               </Link>
             </li>

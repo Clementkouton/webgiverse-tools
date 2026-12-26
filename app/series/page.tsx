@@ -33,7 +33,7 @@ export default async function PageSeries() {
             Webgiverse
           </p>
           <h1 className="mx-auto mt-2 max-w-3xl text-balance text-h2 font-titre font-semibold sm:text-h1">
-            Les <span className="texte-degrade">séries</span> Webgiverse
+            Les <span className="texte-accent">séries</span> Webgiverse
           </h1>
           <p className="mx-auto mt-3 max-w-2xl text-pretty text-[16px] leading-6 text-encre">
             Quatre collections thématiques, mises à jour à chaque nouvel article :

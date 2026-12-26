@@ -61,7 +61,7 @@ export function ChecklistOnboarding({ onboarding }: { onboarding: ResultatOnboar
       {/* Barre de progression pleine largeur */}
       <div className="mt-4 h-2 overflow-hidden rounded-[7px]  not-italic bg-gris">
         <div
-          className="barre-progression h-full rounded-[7px]  not-italic bg-[linear-gradient(90deg,#00d1ff,#6a3bff)]"
+          className="barre-progression h-full rounded-[7px]  not-italic bg-sky-500"
           style={{ width: `${pourcentage}%` }}
         />
       </div>
@@ -75,7 +75,7 @@ export function ChecklistOnboarding({ onboarding }: { onboarding: ResultatOnboar
               className={`flex items-center gap-2.5 rounded-champ border px-3 py-2.5 transition ${
                 item.fait
                   ? "border-emerald-200 bg-emerald-50/60"
-                  : "border-bordure bg-white hover:border-violet"
+                  : "border-bordure bg-white hover:border-sky-500"
               }`}
             >
               {item.fait ? (

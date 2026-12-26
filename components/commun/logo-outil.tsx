@@ -9,7 +9,7 @@ export function LogoOutil({ nom, logo }: { nom: string; logo?: string | null }) 
 
   if (!logo || echec) {
     return (
-      <div aria-hidden className="grid size-11 shrink-0 place-items-center rounded-champ bg-[linear-gradient(135deg,#00d1ff,#6a3bff)] font-titre text-[15px] font-bold text-white">
+      <div aria-hidden className="grid size-11 shrink-0 place-items-center rounded-champ bg-sky-500 font-titre text-[15px] font-bold text-white">
         {initiales}
       </div>
     );

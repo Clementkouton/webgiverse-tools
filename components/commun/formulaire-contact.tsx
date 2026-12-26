@@ -7,7 +7,7 @@
 // FormulaireNewsletter.
 // Lot 9 — couleurs de la charte d'origine rétablies : champs à focus
 // violet (focus:border-sky-500, comme partout sur le site) et bouton
-// d'envoi avec le dégradé de marque via le composant Bouton (primaire).
+// d'envoi avec la couleur de marque via le composant Bouton (primaire).
 // Design UI inchangé, polices inchangées.
 
 import { useActionState } from "react";

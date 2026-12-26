@@ -65,7 +65,7 @@ export default function PageMentionsLegales() {
           </div>
 
           <h1 className="text-[30px] leading-9 font-bold tracking-tight sm:text-h1">
-            Mentions <span className="texte-degrade">légales</span>
+            Mentions <span className="texte-accent">légales</span>
           </h1>
 
           <p className="mesure mx-auto mt-4 text-encre">
@@ -515,7 +515,7 @@ export default function PageMentionsLegales() {
 
               <Link
                 href="/contact"
-                className="inline-flex w-fit items-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-violet-600 px-5 py-3 font-medium text-white transition hover:opacity-90"
+                className="inline-flex w-fit items-center gap-2 rounded-xl bg-sky-500 px-5 py-3 font-medium text-white transition hover:opacity-90"
               >
                 <MessageCircle className="size-4" />
                 Contacter Webgiverse Tools

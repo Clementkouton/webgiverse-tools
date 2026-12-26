@@ -235,9 +235,7 @@ export default async function PageAdmin() {
       </div>
 
       {/* ── Bannière d'activité (dégradé TailwindAdmin) ───────────── */}
-      <div className="animate-apparition-haut delai-1 relative mt-5 overflow-hidden rounded-carte bg-[linear-gradient(115deg,#5d87ff_0%,#49beff_100%)] p-6 text-white sm:p-7">
-        <span aria-hidden className="pointer-events-none absolute -top-16 -right-10 size-56 rounded-[7px]  not-italic bg-white/15 blur-2xl" />
-        <span aria-hidden className="pointer-events-none absolute -bottom-24 right-40 size-44 rounded-[7px]  not-italic bg-white/10 blur-2xl" />
+      <div className="animate-apparition-haut delai-1 relative mt-5 overflow-hidden rounded-carte bg-primaire-fonce p-6 text-white sm:p-7">
         <Sparkles
           aria-hidden
           className="pointer-events-none absolute -right-4 -bottom-6 size-32 text-white/20"

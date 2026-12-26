@@ -33,7 +33,7 @@ export function BoutonProgression({ tutoId, statutInitial, connecte, premium, hr
     return (
       <Link
         href={hrefConnexion}
-        className="inline-flex min-h-9 items-center gap-1.5 rounded-[7px]  not-italic border border-bordure bg-white px-3.5 py-1 text-[12px] leading-4 font-medium text-bleu transition hover:border-violet hover:text-sky-500"
+        className="inline-flex min-h-9 items-center gap-1.5 rounded-[7px]  not-italic border border-bordure bg-white px-3.5 py-1 text-[12px] leading-4 font-medium text-bleu transition hover:border-sky-500 hover:text-sky-500"
       >
         <CircleDashed className="size-3.5" aria-hidden /> Suivre ma progression
       </Link>
@@ -46,7 +46,7 @@ export function BoutonProgression({ tutoId, statutInitial, connecte, premium, hr
     return (
       <Link
         href="/tarifs"
-        className="inline-flex min-h-9 items-center gap-1.5 rounded-[7px]  not-italic border border-violet/30 bg-violet/10 px-3.5 py-1 text-[12px] leading-4 font-semibold text-sky-500 transition hover:border-violet"
+        className="inline-flex min-h-9 items-center gap-1.5 rounded-[7px]  not-italic border border-sky-500/30 bg-sky-500/10 px-3.5 py-1 text-[12px] leading-4 font-semibold text-sky-500 transition hover:border-sky-500"
       >
         <Crown className="size-3.5" aria-hidden /> Progression Premium
       </Link>
@@ -106,7 +106,7 @@ export function BoutonProgression({ tutoId, statutInitial, connecte, premium, hr
           className={cn(
             "inline-flex min-h-8 items-center gap-1.5 rounded-[7px]  not-italic px-3 text-[12px] leading-4 font-semibold transition active:scale-95",
             statut === "EN_COURS"
-              ? "bg-[linear-gradient(100deg,#6a3bff,#8f6bff)] text-white shadow-[0_2px_10px_rgba(106,59,255,0.35)]"
+              ? "bg-sky-500 text-white shadow-[0_2px_10px_rgba(0,127,255,0.35)]"
               : "text-bleu hover:bg-gris",
             enCours && "opacity-60",
           )}
@@ -126,7 +126,7 @@ export function BoutonProgression({ tutoId, statutInitial, connecte, premium, hr
           className={cn(
             "inline-flex min-h-8 items-center gap-1.5 rounded-[7px]  not-italic px-3 text-[12px] leading-4 font-semibold transition active:scale-95",
             statut === "TERMINE"
-              ? "bg-[linear-gradient(100deg,#6a3bff,#8f6bff)] text-white shadow-[0_2px_10px_rgba(106,59,255,0.35)]"
+              ? "bg-sky-500 text-white shadow-[0_2px_10px_rgba(0,127,255,0.35)]"
               : "text-bleu hover:bg-gris",
             enCours && "opacity-60",
           )}

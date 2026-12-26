@@ -32,7 +32,7 @@ export function CarteTuto({ tuto }: { tuto: Tuto }) {
           />
         ) : (
           // Pas encore d'ID YouTube : placeholder au dégradé de marque.
-          <span className="grid size-full place-items-center bg-[linear-gradient(100deg,#00d1ff,#6a3bff_62%)]">
+          <span className="grid size-full place-items-center bg-sky-500">
             <Play className="size-10 text-white" aria-hidden />
           </span>
         )}
@@ -51,7 +51,7 @@ export function CarteTuto({ tuto }: { tuto: Tuto }) {
         <span className="flex flex-wrap items-center gap-1.5">
           <Badge variante={niveau.variante}>{niveau.libelle}</Badge>
           {tutoPayant && (
-            <span className="inline-flex items-center gap-1 rounded-[7px]  not-italic border border-violet/30 bg-violet/10 px-2 py-0.5 text-[10px] leading-3.5 font-bold text-sky-500">
+            <span className="inline-flex items-center gap-1 rounded-[7px]  not-italic border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 text-[10px] leading-3.5 font-bold text-sky-500">
               <Crown className="size-3" aria-hidden /> Premium
             </span>
           )}

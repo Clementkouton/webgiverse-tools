@@ -123,7 +123,7 @@ npx prisma generate</pre>
                 {n.lien ? (
                   <Link
                     href={n.lien}
-                    className="flex items-start gap-3 rounded-carte border border-bordure bg-white px-4 py-3.5 shadow-carte transition hover:border-violet"
+                    className="flex items-start gap-3 rounded-carte border border-bordure bg-white px-4 py-3.5 shadow-carte transition hover:border-sky-500"
                   >
                     {corps}
                   </Link>

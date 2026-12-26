@@ -102,7 +102,7 @@ export default async function PagePrompt({ params }: { params: Params }) {
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <Link
               href={`/prompts/categorie/${prompt.categorie.slug}`}
-              className="rounded-[7px]  not-italic border border-violet/30 bg-violet/5 px-3 py-1 text-[12px] leading-4 font-semibold text-sky-500 transition hover:border-violet"
+              className="rounded-[7px]  not-italic border border-sky-500/30 bg-sky-500/5 px-3 py-1 text-[12px] leading-4 font-semibold text-sky-500 transition hover:border-sky-500"
             >
               {prompt.categorie.nom}
             </Link>
@@ -117,7 +117,7 @@ export default async function PagePrompt({ params }: { params: Params }) {
               <Link
                 key={r}
                 href={`/prompts/roles/${encodeURIComponent(r)}`}
-                className="rounded-[7px]  not-italic border border-bordure bg-white px-3 py-1 text-[12px] leading-4 font-medium text-bleu transition hover:border-violet hover:text-sky-500"
+                className="rounded-[7px]  not-italic border border-bordure bg-white px-3 py-1 text-[12px] leading-4 font-medium text-bleu transition hover:border-sky-500 hover:text-sky-500"
               >
                 {nomRole(r)}
               </Link>
@@ -184,7 +184,7 @@ export default async function PagePrompt({ params }: { params: Params }) {
               </div>
             </dl>
             {!premium && (
-              <div className="mt-4 rounded-carte border border-violet/30 bg-violet/5 p-3">
+              <div className="mt-4 rounded-carte border border-sky-500/30 bg-sky-500/5 p-3">
                 <p className="flex items-start gap-2 text-[13px] leading-5 text-encre">
                     <Crown className="mt-0.5 size-4 shrink-0 text-sky-500" aria-hidden />
                   <span>

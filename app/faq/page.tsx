@@ -60,7 +60,7 @@ export default function PageFaq() {
       <section className="hero-verre border-b border-bordure">
         <div className="mx-auto max-w-3xl px-4 py-14 text-center lg:py-18">
           <h1 className="text-[30px] leading-9 font-bold tracking-tight sm:text-h1">
-            Questions <span className="texte-degrade">fréquentes</span>
+            Questions <span className="texte-accent">fréquentes</span>
           </h1>
           <p className="mesure mx-auto mt-4 text-encre">
             Tout ce qu&apos;il faut savoir sur Webgiverse et sur le choix d&apos;un outil IA.

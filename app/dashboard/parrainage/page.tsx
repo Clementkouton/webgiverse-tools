@@ -56,11 +56,7 @@ export default async function PageParrainage() {
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6">
       {/* ── Héros parrainage ─────────────────────────────────────── */}
-      <div className="relative overflow-hidden rounded-carte bg-[linear-gradient(110deg,#0b1b3f_0%,#4326a8_55%,#6a3bff_100%)] p-6 text-white sm:p-10">
-        <div
-          aria-hidden
-          className="animate-flottant-lent pointer-events-none absolute -right-10 -top-10 size-40 rounded-[7px]  not-italic bg-ciel/25 blur-3xl"
-        />
+      <div className="relative overflow-hidden rounded-carte bg-bleu p-6 text-white sm:p-10">
         <p className="relative inline-flex items-center gap-2 rounded-[7px]  not-italic border border-white/25 bg-white/10 px-4 py-1.5 text-[13px] leading-4 font-semibold">
           <Gift className="size-4 text-ciel" aria-hidden /> Parrainage Webgiverse
         </p>
@@ -79,7 +75,7 @@ export default async function PageParrainage() {
           {/* Code + lien */}
           <Carte className="p-5">
             <h2 className="font-titre text-[16px] font-semibold">Ton code d&apos;invitation</h2>
-            <p className="mt-3 rounded-champ border border-violet/30 bg-violet/5 px-4 py-3 text-center font-mono text-[24px] font-bold tracking-wider text-sky-500">
+            <p className="mt-3 rounded-champ border border-sky-500/30 bg-sky-500/5 px-4 py-3 text-center font-mono text-[24px] font-bold tracking-wider text-sky-500">
               {code}
             </p>
             <div className="mt-4">

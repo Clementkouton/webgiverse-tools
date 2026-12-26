@@ -225,7 +225,7 @@ export default function SectionAvis({ slug }: { slug: string }) {
             placeholder="Qu'as-tu pensé de cet outil ? Points forts, points faibles, ton expérience..."
             rows={4}
             maxLength={2000}
-            className="w-full rounded-champ border border-bordure bg-gris px-3 py-2 text-sm text-encre outline-none transition focus:border-violet focus:bg-white"
+            className="w-full rounded-champ border border-bordure bg-gris px-3 py-2 text-sm text-encre outline-none transition focus:border-sky-500 focus:bg-white"
           />
           {erreur && (
             <p className="mt-2 rounded-champ bg-red-50 px-3 py-2 text-sm text-red-600">
@@ -271,7 +271,7 @@ export default function SectionAvis({ slug }: { slug: string }) {
                     className="h-9 w-9 rounded-[7px]  not-italic object-cover"
                   />
                 ) : (
-                    <div className="flex h-9 w-9 items-center justify-center rounded-[7px]  not-italic bg-violet/10 font-titre text-sm font-bold text-sky-500">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-[7px]  not-italic bg-sky-500/10 font-titre text-sm font-bold text-sky-500">
                     {a.nom.charAt(0).toUpperCase()}
                   </div>
                 )}
@@ -279,7 +279,7 @@ export default function SectionAvis({ slug }: { slug: string }) {
                   <p className="text-sm font-semibold text-encre">
                     {a.nom}
                     {a.aMoi && (
-                      <span className="ml-2 rounded-[7px]  not-italic bg-violet/10 px-2 py-0.5 text-xs font-medium text-sky-500">
+                      <span className="ml-2 rounded-[7px]  not-italic bg-sky-500/10 px-2 py-0.5 text-xs font-medium text-sky-500">
                         Votre avis
                       </span>
                     )}
@@ -308,8 +308,8 @@ export default function SectionAvis({ slug }: { slug: string }) {
                   aria-pressed={a.monVote}
                   className={`inline-flex min-h-8 items-center gap-1.5 rounded-[7px]  not-italic border px-3 text-[12px] leading-4 font-semibold transition ${
                     a.monVote
-                    ? "border-violet bg-violet/10 text-sky-500"
-                    : "border-bordure bg-white text-encre hover:border-violet hover:text-sky-500"
+                    ? "border-sky-500 bg-sky-500/10 text-sky-500"
+                    : "border-bordure bg-white text-encre hover:border-sky-500 hover:text-sky-500"
                   } ${a.aMoi ? "cursor-default opacity-50" : ""}`}
                 >
                   <ThumbsUp className="size-3.5" aria-hidden /> Utile · {a.votes}

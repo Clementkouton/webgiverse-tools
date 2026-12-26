@@ -160,7 +160,7 @@ export default async function PageMesTutoriels() {
                 type="submit"
                 title="Reprendre / marquer en cours"
                 aria-label={`Marquer ${t.titre} comme en cours`}
-                className="grid size-9 place-items-center rounded-[7px]  not-italic border border-bordure bg-white text-encre transition hover:border-violet hover:text-sky-500 active:scale-95"
+                className="grid size-9 place-items-center rounded-[7px]  not-italic border border-bordure bg-white text-encre transition hover:border-sky-500 hover:text-sky-500 active:scale-95"
               >
                 <CircleDashed className="size-4" aria-hidden />
               </button>
@@ -201,7 +201,7 @@ export default async function PageMesTutoriels() {
       </div>
 
       {/* ── Résumé de progression (carte dégradée de marque) ──────── */}
-      <Carte className="mt-6 overflow-hidden border-0 bg-[linear-gradient(110deg,#0b1b3f_0%,#4326a8_55%,#6a3bff_100%)] p-6 text-white">
+      <Carte className="mt-6 overflow-hidden border-0 bg-bleu p-6 text-white">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="min-w-0 flex-1">
             <p className="text-[13px] leading-4 font-semibold text-white/70">
@@ -222,7 +222,7 @@ export default async function PageMesTutoriels() {
         </div>
         <div className="mt-4 h-2 overflow-hidden rounded-[7px]  not-italic bg-white/20">
           <div
-            className="barre-progression h-full rounded-[7px]  not-italic bg-[linear-gradient(90deg,#00d1ff,#00e5c6)]"
+            className="barre-progression h-full rounded-[7px]  not-italic bg-sky-500"
             style={{ width: `${pourcentage}%` }}
           />
         </div>

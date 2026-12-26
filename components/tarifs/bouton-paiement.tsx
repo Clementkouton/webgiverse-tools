@@ -197,7 +197,7 @@ export function BoutonPaiement({
 
           {etape === "telephone" && (
             <div>
-              <p className="inline-flex items-center gap-1.5 rounded-[7px]  not-italic border border-violet/30 bg-violet/5 px-3 py-1 text-[12px] leading-4 font-semibold text-sky-500">
+              <p className="inline-flex items-center gap-1.5 rounded-[7px]  not-italic border border-sky-500/30 bg-sky-500/5 px-3 py-1 text-[12px] leading-4 font-semibold text-sky-500">
                 <ShieldCheck className="size-3.5" aria-hidden /> Paiement sécurisé — Chariow
               </p>
               <h2 className="mt-3 text-h3 font-semibold">Dernière étape avant le paiement</h2>
@@ -211,7 +211,7 @@ export function BoutonPaiement({
                 <select
                   value={codePays}
                   onChange={(e) => setCodePays(e.target.value)}
-                  className="mt-1.5 w-full rounded-champ border border-bordure bg-white px-3 py-2.5 text-[15px] text-bleu outline-none focus:border-violet"
+                  className="mt-1.5 w-full rounded-champ border border-bordure bg-white px-3 py-2.5 text-[15px] text-bleu outline-none focus:border-sky-500"
                 >
                   {PAYS.map((p) => (
                     <option key={p.code} value={p.code}>
@@ -229,7 +229,7 @@ export function BoutonPaiement({
                   value={numero}
                   onChange={(e) => setNumero(e.target.value.replace(/[^0-9\s]/g, ""))}
                   placeholder="ex. 97000000"
-                  className="mt-1.5 w-full rounded-champ border border-bordure bg-white px-3 py-2.5 text-[15px] text-bleu outline-none focus:border-violet"
+                  className="mt-1.5 w-full rounded-champ border border-bordure bg-white px-3 py-2.5 text-[15px] text-bleu outline-none focus:border-sky-500"
                 />
               </label>
 
@@ -243,7 +243,7 @@ export function BoutonPaiement({
                 type="button"
                 onClick={lancerPaiement}
                 disabled={occupe || numero.replace(/\s/g, "").length < 6}
-                className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[7px]  not-italic bg-[linear-gradient(100deg,#00d1ff,#6a3bff_62%)] px-6 text-[16px] leading-5 font-semibold text-white shadow-[0_2px_12px_rgba(106,59,255,0.28)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+                className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[7px]  not-italic bg-sky-500 px-6 text-[16px] leading-5 font-semibold text-white shadow-[0_2px_12px_rgba(0,127,255,0.28)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {occupe ? (
                   <>
@@ -291,7 +291,7 @@ export function BoutonPaiement({
               onglet séparé, puis bouton « J'ai payé ». */}
           {etape === "exterieur" && checkoutUrl && (
             <div>
-              <p className="inline-flex items-center gap-1.5 rounded-[7px]  not-italic border border-violet/30 bg-violet/5 px-3 py-1 text-[12px] leading-4 font-semibold text-sky-500">
+              <p className="inline-flex items-center gap-1.5 rounded-[7px]  not-italic border border-sky-500/30 bg-sky-500/5 px-3 py-1 text-[12px] leading-4 font-semibold text-sky-500">
                 <ShieldCheck className="size-3.5" aria-hidden /> Paiement sécurisé — Chariow
               </p>
               <h2 className="mt-3 text-h3 font-semibold">
@@ -308,7 +308,7 @@ export function BoutonPaiement({
                 <button
                   type="button"
                   onClick={ouvrirOngletPaiement}
-                  className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[7px]  not-italic bg-[linear-gradient(100deg,#00d1ff,#6a3bff_62%)] px-6 text-[16px] leading-5 font-semibold text-white shadow-[0_2px_12px_rgba(106,59,255,0.28)] transition hover:brightness-110"
+                  className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[7px]  not-italic bg-sky-500 px-6 text-[16px] leading-5 font-semibold text-white shadow-[0_2px_12px_rgba(0,127,255,0.28)] transition hover:brightness-110"
                 >
                   Ouvrir le paiement <ExternalLink className="size-4" aria-hidden />
                 </button>
@@ -325,7 +325,7 @@ export function BoutonPaiement({
                   <button
                     type="button"
                     onClick={verifierAbonnement}
-                      className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[7px]  not-italic bg-violet px-6 text-[16px] leading-5 font-semibold text-white transition hover:bg-violet-clair"
+                      className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[7px]  not-italic bg-sky-500 px-6 text-[16px] leading-5 font-semibold text-white transition hover:bg-ciel-fonce"
                   >
                     <CheckCircle2 className="size-5" aria-hidden /> J&apos;ai payé — activer mon
                     Premium

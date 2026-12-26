@@ -51,8 +51,8 @@ export function BoutonEpingleSkill({
   if (!connecte) {
     const classes =
       variante === "carte"
-        ? "absolute right-3 top-3 z-20 grid size-9 place-items-center rounded-[7px]  not-italic border border-bordure bg-white/95 text-bleu shadow-sm transition hover:border-violet hover:text-sky-500"
-        : "inline-flex min-h-10 items-center gap-2 rounded-[7px]  not-italic border border-bordure bg-white px-4 text-[13px] leading-5 font-semibold text-bleu transition hover:border-violet hover:text-sky-500";
+        ? "absolute right-3 top-3 z-20 grid size-9 place-items-center rounded-[7px]  not-italic border border-bordure bg-white/95 text-bleu shadow-sm transition hover:border-sky-500 hover:text-sky-500"
+        : "inline-flex min-h-10 items-center gap-2 rounded-[7px]  not-italic border border-bordure bg-white px-4 text-[13px] leading-5 font-semibold text-bleu transition hover:border-sky-500 hover:text-sky-500";
     return (
       <Link href={hrefConnexion} aria-label="Se connecter pour épingler cette skill" className={classes}>
         <Pin className="size-4" aria-hidden />
@@ -65,8 +65,8 @@ export function BoutonEpingleSkill({
   if (!premium) {
     const classes =
       variante === "carte"
-        ? "absolute right-3 top-3 z-20 grid size-9 place-items-center rounded-[7px]  not-italic border border-violet/30 bg-white/95 text-sky-500 shadow-sm transition hover:border-violet"
-        : "inline-flex min-h-10 items-center gap-2 rounded-[7px]  not-italic border border-violet/30 bg-violet/5 px-4 text-[13px] leading-5 font-semibold text-sky-500 transition hover:border-violet";
+        ? "absolute right-3 top-3 z-20 grid size-9 place-items-center rounded-[7px]  not-italic border border-sky-500/30 bg-white/95 text-sky-500 shadow-sm transition hover:border-sky-500"
+        : "inline-flex min-h-10 items-center gap-2 rounded-[7px]  not-italic border border-sky-500/30 bg-sky-500/5 px-4 text-[13px] leading-5 font-semibold text-sky-500 transition hover:border-sky-500";
     return (
       <Link href="/tarifs" aria-label="Épingler les skills est réservé aux abonnés" className={classes}>
         <Crown className="size-4" aria-hidden />
@@ -107,8 +107,8 @@ export function BoutonEpingleSkill({
         className={cn(
           "absolute right-3 top-3 z-20 grid size-9 place-items-center rounded-[7px]  not-italic border shadow-sm transition active:scale-90",
           epingle
-            ? "border-violet bg-violet text-white"
-            : "border-bordure bg-white/95 text-bleu hover:border-violet hover:text-sky-500",
+            ? "border-sky-500 bg-sky-500 text-white"
+            : "border-bordure bg-white/95 text-bleu hover:border-sky-500 hover:text-sky-500",
           (enCours || enAttente) && "opacity-60",
         )}
       >
@@ -127,8 +127,8 @@ export function BoutonEpingleSkill({
         className={cn(
           "inline-flex min-h-10 items-center gap-2 rounded-[7px]  not-italic border px-4 text-[13px] leading-5 font-semibold transition active:scale-95",
           epingle
-            ? "border-violet bg-violet/10 text-sky-500"
-            : "border-bordure bg-white text-bleu hover:border-violet hover:text-sky-500",
+            ? "border-sky-500 bg-sky-500/10 text-sky-500"
+            : "border-bordure bg-white text-bleu hover:border-sky-500 hover:text-sky-500",
           enCours && "opacity-60",
         )}
       >
@@ -141,7 +141,7 @@ export function BoutonEpingleSkill({
           aria-live="polite"
           className={cn(
             "flex max-w-80 items-start gap-1.5 rounded-carte border p-2 text-[11.5px] leading-4 text-encre shadow-carte",
-            message.type === "premium" && "border-violet/30 bg-white",
+            message.type === "premium" && "border-sky-500/30 bg-white",
             message.type === "base" && "border-amber-300 bg-amber-50",
             message.type === "erreur" && "border-bordure bg-white",
           )}

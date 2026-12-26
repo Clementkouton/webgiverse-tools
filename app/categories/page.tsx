@@ -32,7 +32,7 @@ export default async function PageCategories() {
             Annuaire Webgiverse
           </p>
           <h1 className="mx-auto mt-4 max-w-[760px] text-[30px] leading-9 font-bold tracking-tight text-bleu sm:text-h2">
-            Toutes les catégories d&apos;<span className="texte-degrade">outils IA</span>
+            Toutes les catégories d&apos;<span className="texte-accent">outils IA</span>
           </h1>
           <p className="mesure mx-auto mt-3 text-[16px] leading-7 text-encre">
             Explore l&apos;annuaire par famille d&apos;outils : chaque catégorie ne regroupe que

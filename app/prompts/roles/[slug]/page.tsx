@@ -74,7 +74,7 @@ export default async function PageRolePrompts({
       <section className="hero-verre mt-4 border-b border-bordure">
         <div className="mx-auto max-w-7xl px-4 py-10 text-center lg:py-12">
           <h1 className="mx-auto max-w-180 text-[28px] leading-9 font-bold tracking-tight text-bleu sm:text-h2">
-            Prompts pour <span className="texte-degrade">{role.nom.toLowerCase()}</span>
+            Prompts pour <span className="texte-accent">{role.nom.toLowerCase()}</span>
           </h1>
           <p className="mesure mx-auto mt-3 text-[15px] leading-7 text-encre">
             {total} prompt{total > 1 ? "s" : ""} choisis pour les {role.nom.toLowerCase()} :

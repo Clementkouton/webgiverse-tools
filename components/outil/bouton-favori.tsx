@@ -74,7 +74,7 @@ function BulleLimite({ onFermer }: { onFermer: () => void }) {
           </p>
           <a
             href="/tarifs"
-            className="mt-2.5 inline-flex items-center rounded-champ bg-[linear-gradient(100deg,#00d1ff,#6a3bff_62%)] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:opacity-90"
+            className="mt-2.5 inline-flex items-center rounded-champ bg-sky-500 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:opacity-90"
           >
             Découvrir les plans
           </a>

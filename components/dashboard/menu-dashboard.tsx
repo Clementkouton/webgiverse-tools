@@ -200,7 +200,7 @@ export default function MenuDashboard({ prenom, image, premium, pied, children }
       className="size-10 shrink-0 rounded-[7px]  not-italic border-2 border-sky-500/30 object-cover"
     />
   ) : (
-      <span className="grid size-10 shrink-0 place-items-center rounded-[7px]  not-italic bg-[linear-gradient(120deg,#6a3bff,#00d1ff)] font-titre text-[15px] font-bold text-white">
+      <span className="grid size-10 shrink-0 place-items-center rounded-[7px]  not-italic bg-sky-500 font-titre text-[15px] font-bold text-white">
       {initiale}
     </span>
   );
@@ -240,7 +240,7 @@ export default function MenuDashboard({ prenom, image, premium, pied, children }
           className={cn(
             "group relative flex items-center gap-3 rounded-champ px-3.5 py-2.5 text-[14px] leading-5 font-semibold transition-all duration-200",
             actif
-              ? "bg-[linear-gradient(100deg,#6a3bff,#8f6bff)] text-white shadow-[0_4px_14px_rgba(106,59,255,0.35)]"
+              ? "bg-sky-500 text-white shadow-[0_4px_14px_rgba(0,127,255,0.35)]"
               : "text-bleu hover:bg-gris hover:text-sky-500 active:scale-[0.98]",
           )}
         >
@@ -267,11 +267,7 @@ export default function MenuDashboard({ prenom, image, premium, pied, children }
 
   /** Carte « passe Premium » (ou remerciement) en bas du menu. */
   const cartePlan = premium ? (
-    <div className="relative overflow-hidden rounded-carte bg-[linear-gradient(110deg,#0b1b3f_0%,#4326a8_55%,#6a3bff_100%)] p-4 text-white">
-      <div
-        aria-hidden
-        className="animate-flottant-lent pointer-events-none absolute -right-8 -top-8 size-24 rounded-[7px]  not-italic bg-ciel/25 blur-2xl"
-      />
+    <div className="relative overflow-hidden rounded-carte bg-bleu p-4 text-white">
       <p className="relative flex items-center gap-1.5 text-[13px] leading-4 font-bold">
         <Crown className="size-4 text-ciel" aria-hidden /> Premium actif
       </p>
@@ -286,11 +282,7 @@ export default function MenuDashboard({ prenom, image, premium, pied, children }
       </Link>
     </div>
   ) : (
-    <div className="relative overflow-hidden rounded-carte bg-[linear-gradient(110deg,#0b1b3f_0%,#4326a8_55%,#6a3bff_100%)] p-4 text-white">
-      <div
-        aria-hidden
-          className="animate-flottant pointer-events-none absolute -right-8 -top-8 size-24 rounded-[7px]  not-italic bg-ciel/25 blur-2xl"
-      />
+    <div className="relative overflow-hidden rounded-carte bg-bleu p-4 text-white">
       <p className="relative flex items-center gap-1.5 text-[13px] leading-4 font-bold">
         <Sparkles className="size-4 text-ciel" aria-hidden /> Passe Premium
       </p>

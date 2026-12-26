@@ -40,7 +40,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           flexDirection: "column",
           justifyContent: "space-between",
           backgroundColor: "#0b1b3f",
-          background: "linear-gradient(135deg, #0b1b3f 0%, #171a52 70%, #2c1f6e 100%)",
+          background: "#0b1b3f",
           padding: 72,
           color: "#ffffff",
           fontFamily: "sans-serif",
@@ -53,7 +53,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
               width: 56,
               height: 56,
               borderRadius: 28,
-              background: "linear-gradient(100deg, #00d1ff, #6a3bff 62%)",
+              background: "#007FFF",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -104,7 +104,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
               width: 160,
               height: 8,
               borderRadius: 4,
-              background: "linear-gradient(100deg, #00d1ff, #6a3bff 62%)",
+              background: "#007FFF",
               display: "flex",
             }}
           />

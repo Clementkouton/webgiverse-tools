@@ -10,7 +10,7 @@ const boutonVariants = cva(
     variants: {
       variante: {
         primaire:
-          "bg-[linear-gradient(100deg,#027bfd,#0344fc_25%,#301ff8_50%,#5e06f1_72%,#a203fc)] text-white shadow-[0_2px_12px_rgba(94,6,241,0.28)] hover:brightness-110 hover:shadow-[0_4px_18px_rgba(94,6,241,0.38)] active:brightness-95",
+          "bg-sky-500 text-white shadow-[0_2px_12px_rgba(0,127,255,0.28)] hover:brightness-110 hover:shadow-[0_4px_18px_rgba(0,127,255,0.38)] active:brightness-95",
         secondaire:
           "border border-sky-500 bg-white text-bleu hover:border-sky-500-clair hover:bg-gris",
         fantome: "text-bleu hover:bg-white/70",

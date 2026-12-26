@@ -299,7 +299,7 @@ export default async function PageSkillsAdmin({
         {tri !== "editorial" && <input type="hidden" name="tri" value={tri} />}
         <button
           type="submit"
-          className="h-11 rounded-[7px]  not-italic border border-violet bg-white px-5 text-[14px] leading-5 font-semibold text-bleu transition hover:border-violet-clair hover:bg-gris"
+          className="h-11 rounded-[7px]  not-italic border border-sky-500 bg-white px-5 text-[14px] leading-5 font-semibold text-bleu transition hover:border-ciel-fonce hover:bg-gris"
         >
           Rechercher
         </button>

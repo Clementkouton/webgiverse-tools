@@ -33,7 +33,7 @@ export default async function PageRoles() {
       <section className="hero-verre mt-4 border-b border-bordure">
         <div className="mx-auto max-w-7xl px-4 py-10 text-center lg:py-12">
           <h1 className="mx-auto max-w-[720px] text-[28px] leading-9 font-bold tracking-tight text-bleu sm:text-h2">
-            Prompts par <span className="texte-degrade">métier</span>
+            Prompts par <span className="texte-accent">métier</span>
           </h1>
           <p className="mesure mx-auto mt-3 text-[15px] leading-7 text-encre">
             24 métiers, des prompts testés pour chacun : choisis le tien et gagne des heures

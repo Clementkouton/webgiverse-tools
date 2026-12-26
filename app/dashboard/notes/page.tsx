@@ -126,7 +126,7 @@ export default async function PageMesNotes() {
       </div>
 
       {/* ── Résumé (carte dégradée de marque) ─────────────────────── */}
-      <Carte className="mt-6 overflow-hidden border-0 bg-[linear-gradient(110deg,#0b1b3f_0%,#4326a8_55%,#6a3bff_100%)] p-6 text-white">
+      <Carte className="mt-6 overflow-hidden border-0 bg-bleu p-6 text-white">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="min-w-0 flex-1">
             <p className="text-[13px] leading-4 font-semibold text-white/70">

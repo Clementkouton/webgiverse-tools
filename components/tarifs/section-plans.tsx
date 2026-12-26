@@ -94,7 +94,7 @@ export async function SectionPlans() {
               <Carte
                 key={plan.cle}
                 className={`relative flex flex-col p-6 ${
-                  plan.recommande ? "border-sky-500 shadow-[0_10px_40px_rgba(106,59,255,0.18)]" : ""
+                  plan.recommande ? "border-sky-500 shadow-[0_10px_40px_rgba(0,127,255,0.18)]" : ""
                 }`}
               >
                 {plan.recommande && (
@@ -127,7 +127,7 @@ export async function SectionPlans() {
                 {!connecte ? (
                   <Link
                     href="/connexion?suite=%2Ftarifs"
-                    className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-[7px]  not-italic bg-[linear-gradient(100deg,#00d1ff,#6a3bff_62%)] px-6 text-[16px] leading-5 font-semibold text-white shadow-[0_2px_12px_rgba(106,59,255,0.28)] transition hover:brightness-110"
+                    className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-[7px]  not-italic bg-sky-500 px-6 text-[16px] leading-5 font-semibold text-white shadow-[0_2px_12px_rgba(0,127,255,0.28)] transition hover:brightness-110"
                   >
                     Choisir {plan.nom} <ArrowRight className="size-4" aria-hidden />
                   </Link>
@@ -136,7 +136,7 @@ export async function SectionPlans() {
                   <BoutonPaiement
                     clePlan={plan.cle}
                     libelle={`Choisir ${plan.nom}`}
-                      className="mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[7px]  not-italic bg-[linear-gradient(100deg,#00d1ff,#6a3bff_62%)] px-6 text-[16px] leading-5 font-semibold text-white shadow-[0_2px_12px_rgba(106,59,255,0.28)] transition hover:brightness-110"
+                      className="mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[7px]  not-italic bg-sky-500 px-6 text-[16px] leading-5 font-semibold text-white shadow-[0_2px_12px_rgba(0,127,255,0.28)] transition hover:brightness-110"
                   />
                 ) : (
                   /* 3) Connecté mais paiement intégré pas configuré → lien de secours */
@@ -144,7 +144,7 @@ export async function SectionPlans() {
                     href={urlChariow ?? "/tarifs"}
                     target={urlChariow ? "_blank" : undefined}
                     rel={urlChariow ? "noopener noreferrer" : undefined}
-                        className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-[7px]  not-italic bg-[linear-gradient(100deg,#00d1ff,#6a3bff_62%)] px-6 text-[16px] leading-5 font-semibold text-white shadow-[0_2px_12px_rgba(106,59,255,0.28)] transition hover:brightness-110"
+                        className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-[7px]  not-italic bg-sky-500 px-6 text-[16px] leading-5 font-semibold text-white shadow-[0_2px_12px_rgba(0,127,255,0.28)] transition hover:brightness-110"
                   >
                     Choisir {plan.nom} <ArrowRight className="size-4" aria-hidden />
                   </a>

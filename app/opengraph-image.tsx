@@ -18,7 +18,7 @@ export default function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           backgroundColor: "#0b1b3f",
-          background: "linear-gradient(135deg, #0b1b3f 0%, #171a52 70%, #2c1f6e 100%)",
+          background: "#0b1b3f",
           padding: 80,
           color: "#ffffff",
           fontFamily: "sans-serif",
@@ -31,7 +31,7 @@ export default function Image() {
               width: 64,
               height: 64,
               borderRadius: 32,
-              background: "linear-gradient(100deg, #00d1ff, #6a3bff 62%)",
+              background: "#007FFF",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -63,7 +63,7 @@ export default function Image() {
               width: 160,
               height: 8,
               borderRadius: 4,
-              background: "linear-gradient(100deg, #00d1ff, #6a3bff 62%)",
+              background: "#007FFF",
               display: "flex",
             }}
           />

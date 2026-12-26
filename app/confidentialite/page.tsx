@@ -99,7 +99,7 @@ export default function PageConfidentialite() {
         <div className="mx-auto max-w-6xl px-4 py-14 text-center lg:py-18">
           <h1 className="text-[30px] leading-9 font-bold tracking-tight sm:text-h1">
             Politique de{" "}
-            <span className="texte-degrade">confidentialité</span>
+            <span className="texte-accent">confidentialité</span>
           </h1>
 
           <p className="mesure mx-auto mt-4 text-encre">

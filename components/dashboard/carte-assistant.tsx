@@ -6,12 +6,8 @@ export function CarteAssistant() {
   return (
     <Link
       href="/assistant"
-      className="group relative block overflow-hidden rounded-2xl bg-linear-to-r from-indigo-600 via-sky-500 to-fuchsia-600 p-6 text-white shadow-lg transition hover:shadow-xl"
+      className="group relative block overflow-hidden rounded-2xl bg-sky-500 p-6 text-white shadow-lg transition hover:shadow-xl"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-[7px]  not-italic bg-white/10 blur-2xl transition group-hover:bg-white/20"
-      />
       <div className="flex items-center justify-between gap-4">
         <div>
           <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-white/80">

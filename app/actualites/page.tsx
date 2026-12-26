@@ -32,7 +32,7 @@ export default async function PageActualites() {
       <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {actualites.map((a) => (
           <Link key={a.id} href={`/articles/${a.slug}`} className="group">
-            <Carte className="h-full overflow-hidden transition group-hover:border-sky-500 group-hover:shadow-[0_4px_18px_rgba(106,59,255,0.15)]">
+            <Carte className="h-full overflow-hidden transition group-hover:border-sky-500 group-hover:shadow-[0_4px_18px_rgba(0,127,255,0.15)]">
               {a.image && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={a.image} alt="" className="h-40 w-full object-cover" />

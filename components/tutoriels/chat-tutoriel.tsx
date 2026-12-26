@@ -115,13 +115,13 @@ export function ChatTutoriel({
         aria-expanded={ouvert}
         className="flex w-full flex-wrap items-center gap-2.5 text-left *:focus-visible:outline-none"
       >
-        <span className="grid size-8 place-items-center rounded-lg bg-violet/10 text-sky-500" aria-hidden>
+        <span className="grid size-8 place-items-center rounded-lg bg-sky-500/10 text-sky-500" aria-hidden>
           <Sparkles className="size-4" />
         </span>
         <span className="font-titre text-[15px] leading-5 font-bold text-bleu">
           Assistant IA du tutoriel
         </span>
-        <span className="inline-flex items-center gap-1 rounded-[7px]  not-italic bg-violet/10 px-2 py-0.5 text-[10px] leading-3.5 font-bold text-sky-500">
+        <span className="inline-flex items-center gap-1 rounded-[7px]  not-italic bg-sky-500/10 px-2 py-0.5 text-[10px] leading-3.5 font-bold text-sky-500">
           Premium
         </span>
         <ChevronDown
@@ -144,7 +144,7 @@ export function ChatTutoriel({
                 m.role === "user" ? (
                   <p
                     key={i}
-                    className="ml-auto w-fit min-w-0 max-w-[85%] rounded-2xl rounded-br-sm bg-[linear-gradient(100deg,#00d1ff,#6a3bff_62%)] px-3.5 py-2 text-[13px] leading-5 text-white break-words"
+                    className="ml-auto w-fit min-w-0 max-w-[85%] rounded-2xl rounded-br-sm bg-sky-500 px-3.5 py-2 text-[13px] leading-5 text-white break-words"
                   >
                     {m.contenu}
                   </p>

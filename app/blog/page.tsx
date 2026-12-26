@@ -52,7 +52,7 @@ export default async function PageBlog() {
             Webgiverse
           </p>
           <h1 className="mx-auto mt-2 max-w-3xl text-balance text-h2 font-titre font-semibold sm:text-h1">
-            Le blog <span className="texte-degrade">Webgiverse</span>
+            Le blog <span className="texte-accent">Webgiverse</span>
           </h1>
           <p className="mx-auto mt-3 max-w-2xl text-pretty text-[16px] leading-6 text-encre">
             Guides, comparatifs et conseils pour choisir et maîtriser les meilleurs
@@ -75,7 +75,7 @@ export default async function PageBlog() {
             </div>
             <Link
               href="/series"
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-[7px] border border-bordure bg-white px-4 text-[14px] font-medium text-bleu transition hover:border-violet hover:text-sky-500"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-[7px] border border-bordure bg-white px-4 text-[14px] font-medium text-bleu transition hover:border-sky-500 hover:text-sky-500"
             >
               Voir toutes les séries
               <ArrowUpRight className="size-4" aria-hidden />

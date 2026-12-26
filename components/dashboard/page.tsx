@@ -53,8 +53,7 @@ export default async function PageParrainage() {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8 lg:py-10">
       {/* ── En-tête ─────────────────────────────────────────────── */}
-      <div className="relative overflow-hidden rounded-carte bg-[linear-gradient(110deg,#0b1b3f_0%,#4326a8_55%,#6a3bff_100%)] p-6 text-white sm:p-8">
-        <div aria-hidden className="animate-flottant pointer-events-none absolute -right-12 -top-12 size-44 rounded-[7px]  not-italic bg-ciel/20 blur-3xl" />
+      <div className="relative overflow-hidden rounded-carte bg-bleu p-6 text-white sm:p-8">
         <p className="relative flex items-center gap-2 text-legende text-white/70">
           <Handshake className="size-4 text-ciel" aria-hidden /> Programme de parrainage
         </p>
@@ -111,7 +110,7 @@ export default async function PageParrainage() {
             "Boom 🎉 : ton accès est prolongé de 30 jours, sans rien faire, et tu reçois une notification.",
           ].map((etape, i) => (
             <li key={i} className="flex items-start gap-2.5">
-              <span className="grid size-5 shrink-0 place-items-center rounded-[7px]  not-italic bg-[linear-gradient(120deg,#6a3bff,#00d1ff)] text-[11px] font-bold text-white">
+              <span className="grid size-5 shrink-0 place-items-center rounded-[7px]  not-italic bg-sky-500 text-[11px] font-bold text-white">
                 {i + 1}
               </span>
               <span>{etape}</span>

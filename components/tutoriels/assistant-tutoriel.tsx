@@ -45,7 +45,7 @@ export function AssistantTutoriel({ conversation, enChargement }: Props) {
         <h3 className="flex items-center gap-2 text-[15px] font-semibold text-bleu">
           <Sparkles className="size-4" aria-hidden /> Assistant IA du tutoriel
         </h3>
-        <span className="rounded-[7px]  not-italic bg-violet/10 px-2.5 py-0.5 text-[11px] font-bold text-sky-500">
+        <span className="rounded-[7px]  not-italic bg-sky-500/10 px-2.5 py-0.5 text-[11px] font-bold text-sky-500">
           Premium
         </span>
       </div>
@@ -62,7 +62,7 @@ export function AssistantTutoriel({ conversation, enChargement }: Props) {
             <div
               className={`max-w-[95%] rounded-2xl p-3.5 text-[14px] break-words overflow-hidden ${
                 msg.role === "user"
-                  ? "bg-violet text-white rounded-br-none"
+                  ? "bg-sky-500 text-white rounded-br-none"
                   : "bg-gris/60 border border-bordure text-bleu rounded-bl-none w-full"
               }`}
             >

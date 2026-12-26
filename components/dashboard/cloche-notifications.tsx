@@ -149,7 +149,7 @@ export default function ClocheNotifications() {
       >
         <Bell className="size-5" aria-hidden />
         {nonLues > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 grid h-4 min-w-4 place-items-center rounded-[7px]  not-italic bg-violet px-1 text-[10px] leading-none font-bold text-white shadow-sm">
+          <span className="absolute -top-0.5 -right-0.5 grid h-4 min-w-4 place-items-center rounded-[7px]  not-italic bg-sky-500 px-1 text-[10px] leading-none font-bold text-white shadow-sm">
             {nonLues > 9 ? "9+" : nonLues}
           </span>
         )}
@@ -199,7 +199,7 @@ export default function ClocheNotifications() {
                   <span
                     aria-hidden
                     className={`mt-1.5 size-2 shrink-0 rounded-[7px]  not-italic ${
-                      item.lue ? "bg-bordure" : "bg-violet"
+                      item.lue ? "bg-bordure" : "bg-sky-500"
                     }`}
                   />
                   <span className="min-w-0 flex-1">

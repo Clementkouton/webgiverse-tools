@@ -98,7 +98,7 @@ export default function PageCgu() {
         <div className="mx-auto max-w-6xl px-4 py-14 text-center lg:py-18">
           <h1 className="text-[30px] leading-9 font-bold tracking-tight sm:text-h1">
             Conditions générales{" "}
-            <span className="texte-degrade">d&apos;utilisation</span>
+            <span className="texte-accent">d&apos;utilisation</span>
           </h1>
 
           <p className="mesure mx-auto mt-4 text-encre">
