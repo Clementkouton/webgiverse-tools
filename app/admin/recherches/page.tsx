@@ -168,7 +168,7 @@ export default async function PageRecherchesAdmin() {
                     className="min-w-0 truncate text-[13.5px] font-medium text-adm-sombre hover:text-primaire-texte hover:underline"
                     title={`Voir la recherche « ${t.terme} » comme un visiteur`}
                   >
-                    <span className="mr-1.5 inline-block w-5 text-right text-[11px] font-bold text-adm-gris-clair">
+                    <span className="mr-1.5 inline-block w-5 text-right text-[11px] font-bold text-adm-gris">
                       {i + 1}.
                     </span>
                     {t.terme}

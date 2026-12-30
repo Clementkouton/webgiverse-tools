@@ -157,7 +157,7 @@ function Etoiles({ note }: { note: number }) {
         <Star
           key={v}
           className={
-            v <= note ? "size-3.5 fill-amber-400 text-amber-400" : "size-3.5 text-encre/25"
+            v <= note ? "size-3.5 fill-amber-400 text-amber-400" : "size-3.5 text-encre/40"
           }
           aria-hidden
         />

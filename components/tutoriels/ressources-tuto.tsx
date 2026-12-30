@@ -77,7 +77,7 @@ export function RessourcesTuto({ description }: Props) {
                 key={`${r.url}-${i}`}
                 className="flex min-w-0 items-baseline gap-2 text-[13px] leading-5"
               >
-                <BookOpen className="mt-0.5 size-3.5 shrink-0 text-encre/50" aria-hidden />
+                <BookOpen className="mt-0.5 size-3.5 shrink-0 text-encre" aria-hidden />
                 <a
                   href={r.url}
                   target="_blank"
@@ -87,7 +87,7 @@ export function RessourcesTuto({ description }: Props) {
                   {r.label ?? domaineDe(r.url)}
                 </a>
                 {!r.label && (
-                  <span className="hidden min-w-0 truncate text-encre/60 sm:inline">
+                  <span className="hidden min-w-0 truncate text-encre sm:inline">
                     — {r.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
                   </span>
                 )}

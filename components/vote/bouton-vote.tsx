@@ -152,7 +152,7 @@ function BoutonVote({ slug, compact = false }: { slug: string; compact?: boolean
           className={`inline-flex h-9 items-center gap-1.5 rounded-[7px] -skew-x-[18deg] not-italic border px-3 text-sm font-medium transition disabled:opacity-60 ${
             vote
             ? "border-sky-500 bg-sky-500/10 text-sky-500"
-            : "border-bordure bg-white text-encre/70 hover:border-sky-500 hover:text-sky-500"
+            : "border-bordure bg-white text-encre hover:border-sky-500 hover:text-sky-500"
           }`}
         >
           <Pouce actif={vote} className="h-4 w-4" />
@@ -173,7 +173,7 @@ function BoutonVote({ slug, compact = false }: { slug: string; compact?: boolean
         >
           <Pouce actif={vote} className="h-4 w-4" />
           {vote ? "Recommandé" : "Je recommande"}
-          {nombre > 0 && <span className="text-encre/50">({nombre})</span>}
+          {nombre > 0 && <span className="text-encre">({nombre})</span>}
         </button>
       )}
 

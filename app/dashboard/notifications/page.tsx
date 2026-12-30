@@ -105,7 +105,7 @@ npx prisma generate</pre>
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-[14px] leading-5 font-semibold text-bleu">{n.titre}</span>
-                    <span className="text-[11px] leading-4 text-encre/60">
+                    <span className="text-[11px] leading-4 text-encre">
                       {dateCourte(new Date(n.creeLe))}
                     </span>
                   </span>

@@ -118,7 +118,7 @@ export default function FormulaireConnexion({ suite, apresConnexion }: Props) {
 
       <div className="flex items-center gap-3">
         <span className="h-px flex-1 bg-bordure" />
-        <span className="text-xs text-encre/60">ou</span>
+        <span className="text-xs text-encre">ou</span>
         <span className="h-px flex-1 bg-bordure" />
       </div>
 
@@ -149,7 +149,7 @@ export default function FormulaireConnexion({ suite, apresConnexion }: Props) {
         Continuer avec Google
       </button>
 
-      <p className="text-center text-sm text-encre/70">
+      <p className="text-center text-sm text-encre">
         Pas encore de compte ?{" "}
         <Link
           href={`/inscription?suite=${encodeURIComponent(destination)}`}

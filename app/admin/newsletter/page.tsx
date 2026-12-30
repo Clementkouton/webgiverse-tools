@@ -383,7 +383,7 @@ async function supprimerAbonne(formData: FormData) {
 
 const styleLabel = "block text-sm font-medium text-slate-700 mb-1";
 const styleInput =
-  "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200";
+  "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-600 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200";
 const styleBoutonPrimaire =
   "inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700";
 const styleBoutonSecondaire =
@@ -484,7 +484,7 @@ export default async function PageAdminNewsletter({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-slate-900">Newsletter</h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-600">
             {campagnes.length} campagne{campagnes.length > 1 ? "s" : ""} ·{" "}
             {actifs.length} abonné{actifs.length > 1 ? "s" : ""} actif
             {actifs.length > 1 ? "s" : ""} · {abonnes.length - actifs.length}{" "}
@@ -536,16 +536,16 @@ export default async function PageAdminNewsletter({
       {/* ── Statistiques ─────────────────────────────────────────── */}
       <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <p className="text-xs uppercase tracking-wide text-slate-500">Campagnes</p>
+          <p className="text-xs uppercase tracking-wide text-slate-600">Campagnes</p>
           <p className="mt-1 text-2xl font-bold text-slate-900">{campagnes.length}</p>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <p className="text-xs uppercase tracking-wide text-slate-500">Abonnés actifs</p>
+          <p className="text-xs uppercase tracking-wide text-slate-600">Abonnés actifs</p>
           <p className="mt-1 text-2xl font-bold text-emerald-600">{actifs.length}</p>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <p className="text-xs uppercase tracking-wide text-slate-500">Désabonnés</p>
-          <p className="mt-1 text-2xl font-bold text-slate-400">
+          <p className="text-xs uppercase tracking-wide text-slate-600">Désabonnés</p>
+          <p className="mt-1 text-2xl font-bold text-slate-600">
             {abonnes.length - actifs.length}
           </p>
         </div>
@@ -616,7 +616,7 @@ export default async function PageAdminNewsletter({
             />
           </div>
           <div className="md:col-span-2">
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-600">
               Variables remplacées automatiquement pour chaque abonné :{" "}
               <code>{"{{prénom}}"}</code>, <code>{"{{nom}}"}</code>,{" "}
               <code>{"{{email}}"}</code>, <code>{"{{nom_entreprise}}"}</code>,{" "}
@@ -641,7 +641,7 @@ export default async function PageAdminNewsletter({
         </h2>
 
         {campagnes.length === 0 ? (
-          <p className="mt-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-sm text-slate-500">
+          <p className="mt-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-sm text-slate-600">
             Aucune campagne pour l&apos;instant. Utilise le formulaire
             ci-dessus pour en créer une.
           </p>
@@ -655,7 +655,7 @@ export default async function PageAdminNewsletter({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <p className="font-medium text-slate-900">{campagne.titre}</p>
-                    <p className="text-xs text-slate-400">{campagne.objet}</p>
+                    <p className="text-xs text-slate-600">{campagne.objet}</p>
                   </div>
                   <span
                     className={
@@ -671,10 +671,10 @@ export default async function PageAdminNewsletter({
                   </span>
                 </div>
 
-                <p className="mt-2 line-clamp-2 whitespace-pre-wrap text-sm text-slate-500">
+                <p className="mt-2 line-clamp-2 whitespace-pre-wrap text-sm text-slate-600">
                   {campagne.contenu.slice(0, 300)}
                 </p>
-                <p className="mt-2 text-xs text-slate-400">
+                <p className="mt-2 text-xs text-slate-600">
                   Créée le {formateurDate.format(new Date(campagne.creeLe))}
                   {campagne.envoyeLe
                     ? ` · Envoyée le ${formateurDate.format(new Date(campagne.envoyeLe))}`
@@ -774,7 +774,7 @@ export default async function PageAdminNewsletter({
             )}
 
             <div className="mt-4 rounded-xl border border-slate-200 bg-white p-4">
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-slate-600">
                 Objet : <strong className="text-slate-900">{objetRendu}</strong>
               </p>
               <hr className="my-3 border-slate-100" />
@@ -783,7 +783,7 @@ export default async function PageAdminNewsletter({
               </div>
             </div>
 
-            <div className="mt-3 text-xs text-slate-500">
+            <div className="mt-3 text-xs text-slate-600">
               <p className="break-all">
                 Lien désabonnement :{" "}
                 <span className="font-mono text-indigo-600">
@@ -849,7 +849,7 @@ export default async function PageAdminNewsletter({
               />
             </div>
             <div className="flex items-center justify-between gap-4 md:col-span-4">
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-600">
                 Les visiteurs s&apos;inscrivent eux-mêmes via le formulaire de
                 newsletter de la page d&apos;accueil.
               </p>
@@ -861,14 +861,14 @@ export default async function PageAdminNewsletter({
         </section>
 
         {abonnes.length === 0 ? (
-          <p className="mt-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-sm text-slate-500">
+          <p className="mt-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-sm text-slate-600">
             Aucun abonné pour l&apos;instant. Les inscriptions de la page
             d&apos;accueil apparaîtront ici automatiquement.
           </p>
         ) : (
           <div className="mt-4 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
             <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+              <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-600">
                 <tr>
                   <th className="px-4 py-3">E-mail</th>
                   <th className="px-4 py-3">Prénom</th>
@@ -884,8 +884,8 @@ export default async function PageAdminNewsletter({
                     <td className="px-4 py-3 font-medium text-slate-900">
                       {abonne.email}
                     </td>
-                    <td className="px-4 py-3 text-slate-500">{abonne.prenom || "—"}</td>
-                    <td className="px-4 py-3 text-slate-500">{abonne.nom || "—"}</td>
+                    <td className="px-4 py-3 text-slate-600">{abonne.prenom || "—"}</td>
+                    <td className="px-4 py-3 text-slate-600">{abonne.nom || "—"}</td>
                     <td className="px-4 py-3">
                       <form action={basculerAbonne}>
                         <input type="hidden" name="id" value={abonne.id} />
@@ -901,7 +901,7 @@ export default async function PageAdminNewsletter({
                         </button>
                       </form>
                     </td>
-                    <td className="px-4 py-3 text-slate-500">
+                    <td className="px-4 py-3 text-slate-600">
                       {formateurDate.format(new Date(abonne.creeLe))}
                     </td>
                     <td className="px-4 py-3">

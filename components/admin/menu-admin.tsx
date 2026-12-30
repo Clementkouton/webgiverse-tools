@@ -229,7 +229,7 @@ export default function MenuAdmin({
         {replie ? (
           <div className="mx-3 my-2 border-t border-adm-bordure" aria-hidden />
         ) : (
-          <p className="px-3.5 pb-1.5 text-[11px] leading-4 font-bold uppercase tracking-[0.14em] text-adm-gris-clair">
+          <p className="px-3.5 pb-1.5 text-[11px] leading-4 font-bold uppercase tracking-[0.14em] text-adm-gris">
             {section.titre}
           </p>
         )}
@@ -410,7 +410,7 @@ export default function MenuAdmin({
             {/* Recherche d'outils */}
             <form action="/admin/outils" method="get" className="relative min-w-0 flex-1 sm:max-w-md">
               <Search
-                className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-adm-gris-clair"
+                className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-adm-gris"
                 aria-hidden
               />
               <input
@@ -418,7 +418,7 @@ export default function MenuAdmin({
                 name="q"
                 placeholder="Rechercher un outil…"
                 aria-label="Rechercher un outil"
-                className="h-10 w-full rounded-[7px]  not-italic border border-adm-bordure bg-adm-fond pl-10 pr-4 text-[14px] text-adm-sombre placeholder:text-adm-gris-clair focus:border-primaire focus:bg-white focus:outline-none"
+                className="h-10 w-full rounded-[7px]  not-italic border border-adm-bordure bg-adm-fond pl-10 pr-4 text-[14px] text-adm-sombre placeholder:text-adm-gris focus:border-primaire focus:bg-white focus:outline-none"
               />
             </form>
 

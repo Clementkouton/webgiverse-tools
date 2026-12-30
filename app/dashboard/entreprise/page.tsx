@@ -143,7 +143,7 @@ const MESSAGES: Record<string, { ok: boolean; texte: string }> = {
 };
 
 const styleChamp =
-  "min-h-11 w-full rounded-champ border border-bordure bg-white px-4 text-[14px] text-encre placeholder:text-encre/40 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/30";
+  "min-h-11 w-full rounded-champ border border-bordure bg-white px-4 text-[14px] text-encre placeholder:text-encre/80 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/30";
 const styleBoutonRouge =
   "inline-flex min-h-11 items-center gap-2 rounded-[7px]  not-italic border border-red-300 bg-white px-4 text-[14px] font-semibold text-red-700 transition hover:bg-red-50";
 
@@ -299,7 +299,7 @@ export default async function PageEspaceEntreprise({ searchParams }: Props) {
             <Building2 className="size-5 text-sky-500" aria-hidden /> L&apos;Espace
             Entreprise est réservé au plan Entreprise
           </p>
-          <p className="mx-auto mt-2 max-w-xl text-[14px] leading-5 text-encre/70">
+          <p className="mx-auto mt-2 max-w-xl text-[14px] leading-5 text-encre">
             Listes d&apos;équipe, modèles de listes à cloner, widget à intégrer
             sur ton site et API de lecture : tout le Niveau 3 se trouve ici,
             avec l&apos;abonnement Entreprise ($7,99/mois).
@@ -319,7 +319,7 @@ export default async function PageEspaceEntreprise({ searchParams }: Props) {
         <Building2 className="size-7 text-sky-500" aria-hidden /> Espace
         Entreprise
       </h1>
-      <p className="mt-1 text-[14px] leading-5 text-encre/70">
+      <p className="mt-1 text-[14px] leading-5 text-encre">
         Les fonctionnalités avancées de ton plan : collaboration sur les
         listes, modèles publics, widget pour ton site et API de lecture.
       </p>
@@ -374,7 +374,7 @@ export default async function PageEspaceEntreprise({ searchParams }: Props) {
           <Users className="size-5 text-sky-500" aria-hidden /> Collaborateurs
           de tes listes
         </p>
-        <p className="mt-1 text-[13px] leading-5 text-encre/70">
+        <p className="mt-1 text-[13px] leading-5 text-encre">
           Invite un compte Webgiverse existant sur une de tes listes :
           <strong> LECTEUR</strong> la consulte dans son dashboard,
           <strong> EDITEUR</strong> peut en plus ajouter et retirer des outils
@@ -382,7 +382,7 @@ export default async function PageEspaceEntreprise({ searchParams }: Props) {
           {collaborations.length > 1 ? "s" : ""} en cours).
         </p>
         {mesListes.length === 0 ? (
-          <p className="mt-3 text-[14px] leading-5 text-encre/70">
+          <p className="mt-3 text-[14px] leading-5 text-encre">
             Tu n&apos;as pas encore de liste : crée ta première liste depuis
             le dashboard, puis reviens ici pour inviter ton équipe.
           </p>
@@ -429,7 +429,7 @@ export default async function PageEspaceEntreprise({ searchParams }: Props) {
                       {collab.role === "EDITEUR" ? "ÉDITEUR" : "LECTEUR"}
                     </span>
                   </p>
-                  <p className="truncate text-[13px] text-encre/60">
+                  <p className="truncate text-[13px] text-encre">
                     liste « {collab.nomListe} » ·{" "}
                     {collab.nom ? `${collab.email} · ` : ""}depuis le{" "}
                     {formatteurDate.format(collab.depuis)}
@@ -462,7 +462,7 @@ export default async function PageEspaceEntreprise({ searchParams }: Props) {
           <BookMarked className="size-5 text-sky-500" aria-hidden /> Modèles de
           listes
         </p>
-        <p className="mt-1 text-[13px] leading-5 text-encre/70">
+        <p className="mt-1 text-[13px] leading-5 text-encre">
           Propose une liste <strong>publique</strong> comme modèle : les
           abonnés Entreprise peuvent la cloner en un clic depuis{" "}
           <Link href="/modeles" className="font-semibold text-sky-500 underline">
@@ -471,7 +471,7 @@ export default async function PageEspaceEntreprise({ searchParams }: Props) {
           — ta liste originale reste intacte.
         </p>
         {mesListes.length === 0 ? (
-          <p className="mt-3 text-[14px] leading-5 text-encre/70">
+          <p className="mt-3 text-[14px] leading-5 text-encre">
             Aucune liste pour le moment.
           </p>
         ) : (
@@ -492,7 +492,7 @@ export default async function PageEspaceEntreprise({ searchParams }: Props) {
                         </span>
                       )}
                     </p>
-                    <p className="truncate text-[13px] text-encre/60">
+                    <p className="truncate text-[13px] text-encre">
                       {liste.estPublique
                         ? "partagée publiquement — éligible comme modèle"
                         : "privée — partage-la publiquement d'abord"}
@@ -530,13 +530,13 @@ export default async function PageEspaceEntreprise({ searchParams }: Props) {
           <Code2 className="size-5 text-sky-500" aria-hidden /> Widget pour ton
           site
         </p>
-        <p className="mt-1 text-[13px] leading-5 text-encre/70">
+        <p className="mt-1 text-[13px] leading-5 text-encre">
           Intègre une de tes listes publiques sur n&apos;importe quel site
           avec une simple balise. Copie le code, colle-le dans ta page : le
           widget se met à jour tout seul quand tu modifies la liste.
         </p>
         {listesPubliques.length === 0 ? (
-          <p className="mt-3 text-[14px] leading-5 text-encre/70">
+          <p className="mt-3 text-[14px] leading-5 text-encre">
             Aucune liste publique : partage d&apos;abord une liste (bloc
             « Partager cette liste » du dashboard) pour obtenir son widget.
           </p>
@@ -554,7 +554,7 @@ export default async function PageEspaceEntreprise({ searchParams }: Props) {
                     {liste.nom}
                   </p>
                   <div className="mt-2 flex flex-wrap items-center gap-2">
-                    <code className="min-w-0 flex-1 break-all rounded-champ border border-bordure bg-white px-3 py-2 font-mono text-[12px] text-encre/80">
+                    <code className="min-w-0 flex-1 break-all rounded-champ border border-bordure bg-white px-3 py-2 font-mono text-[12px] text-encre">
                       {code}
                     </code>
                     <BoutonCopierTexte texte={code} label="Copier le code" />
@@ -572,7 +572,7 @@ export default async function PageEspaceEntreprise({ searchParams }: Props) {
           <KeyRound className="size-5 text-sky-500" aria-hidden /> Clés d&apos;API
           de lecture ({clesActives.length}/5 actives)
         </p>
-        <p className="mt-1 text-[13px] leading-5 text-encre/70">
+        <p className="mt-1 text-[13px] leading-5 text-encre">
           Permet à un site ou un outil externe de lire tes listes publiques
           (30 appels/minute). La clé n&apos;est jamais stockée en clair :
           note-la juste après sa création.
@@ -605,12 +605,12 @@ export default async function PageEspaceEntreprise({ searchParams }: Props) {
                   <p className="truncate text-[14px] font-semibold text-encre">
                     {cle.nom}
                     {cle.revoqueeLe && (
-                      <span className="ml-2 rounded-[7px]  not-italic bg-encre/10 px-2 py-0.5 text-[11px] font-bold text-encre/60">
+                      <span className="ml-2 rounded-[7px]  not-italic bg-encre/10 px-2 py-0.5 text-[11px] font-bold text-encre">
                         RÉVOQUÉE
                       </span>
                     )}
                   </p>
-                  <p className="truncate font-mono text-[12px] text-encre/60">
+                  <p className="truncate font-mono text-[12px] text-encre">
                     {cle.prefixe}… · créée le {formatteurDate.format(cle.creeLe)}
                     {!cle.revoqueeLe && (
                       <>
@@ -644,7 +644,7 @@ export default async function PageEspaceEntreprise({ searchParams }: Props) {
           Exemple d&apos;appel
         </p>
         <div className="mt-2 flex flex-wrap items-center gap-2">
-          <code className="min-w-0 flex-1 break-all rounded-champ border border-bordure bg-gris px-3 py-2 font-mono text-[12px] text-encre/80">
+          <code className="min-w-0 flex-1 break-all rounded-champ border border-bordure bg-gris px-3 py-2 font-mono text-[12px] text-encre">
             {exempleCurl}
           </code>
           <BoutonCopierTexte texte={exempleCurl} label="Copier" />

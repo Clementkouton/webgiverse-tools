@@ -265,7 +265,7 @@ export default async function PageAdmin() {
 
       {/* ── Lot 26 — Pilotage du jour (KPI temps réel) ────────────── */}
       <section aria-label="Pilotage du jour" className="animate-apparition-haut delai-1 mt-5">
-        <h2 className="mb-2.5 px-1 text-[11px] leading-4 font-bold uppercase tracking-[0.14em] text-adm-gris-clair">
+        <h2 className="mb-2.5 px-1 text-[11px] leading-4 font-bold uppercase tracking-[0.14em] text-adm-gris">
           Pilotage du jour
         </h2>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -306,7 +306,7 @@ export default async function PageAdmin() {
 
       {/* ── 4 cartes statistiques avec tendance + sparkline ───────── */}
       <section aria-label="Statistiques essentielles" className="animate-apparition-haut delai-2 mt-6">
-        <h2 className="mb-2.5 px-1 text-[11px] leading-4 font-bold uppercase tracking-[0.14em] text-adm-gris-clair">
+        <h2 className="mb-2.5 px-1 text-[11px] leading-4 font-bold uppercase tracking-[0.14em] text-adm-gris">
           Ce mois-ci
         </h2>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -360,7 +360,7 @@ export default async function PageAdmin() {
       {/* ── Lot 45 — Bibliothèque de skills (vues, favoris, retours) ── */}
       <section aria-label="Bibliothèque de skills" className="animate-apparition-haut delai-2 mt-6">
         <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 px-1">
-          <h2 className="text-[11px] leading-4 font-bold uppercase tracking-[0.14em] text-adm-gris-clair">
+          <h2 className="text-[11px] leading-4 font-bold uppercase tracking-[0.14em] text-adm-gris">
             Bibliothèque de skills
           </h2>
           <Link
@@ -454,7 +454,7 @@ export default async function PageAdmin() {
                         {libelleCodeLien(outil.statutLien)}
                       </span>
                       {outil.lienVerifieLe && (
-                        <span className="text-[11px] text-adm-gris-clair">
+                        <span className="text-[11px] text-adm-gris">
                           {formateurDate.format(new Date(outil.lienVerifieLe))}
                         </span>
                       )}
@@ -585,7 +585,7 @@ export default async function PageAdmin() {
                   <span className="block text-[14px] font-semibold text-adm-sombre group-hover:text-primaire-texte">{r.libelle}</span>
                   <span className="block truncate text-[12px] text-encre">{r.texte}</span>
                 </span>
-                <ArrowRight className="size-4 shrink-0 text-adm-gris-clair transition group-hover:translate-x-0.5 group-hover:text-primaire" aria-hidden />
+                <ArrowRight className="size-4 shrink-0 text-adm-gris transition group-hover:translate-x-0.5 group-hover:text-primaire" aria-hidden />
               </Link>
             ))}
           </div>

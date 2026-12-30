@@ -159,7 +159,7 @@ export default async function PageUtilisateursAdmin({
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-slate-900">Utilisateurs</h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-slate-600">
           {total} compte{total > 1 ? "s" : ""} au total — tous les mots de la recherche doivent
           correspondre au nom ou à l'e-mail.
         </p>
@@ -200,7 +200,7 @@ export default async function PageUtilisateursAdmin({
           {qBrut ? (
             <Link
               href={lienOnglet(statutFiltre)}
-              className="text-xs text-slate-500 underline hover:text-slate-700"
+              className="text-xs text-slate-600 underline hover:text-slate-700"
             >
               Effacer
             </Link>
@@ -225,7 +225,7 @@ export default async function PageUtilisateursAdmin({
 
       <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
         <table className="w-full min-w-[960px] text-left text-sm">
-          <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+          <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wide text-slate-600">
             <tr>
               <th className="px-4 py-3 font-medium">Utilisateur</th>
               <th className="px-4 py-3 font-medium">Statut</th>
@@ -246,10 +246,10 @@ export default async function PageUtilisateursAdmin({
                       <p className="flex items-center gap-2 font-medium text-slate-900">
                         <span className="truncate">{u.name ?? "Sans nom"}</span>
                         {u.id === monId && (
-                          <span className="shrink-0 text-xs text-slate-400">C'est ton compte 👋</span>
+                          <span className="shrink-0 text-xs text-slate-600">C'est ton compte 👋</span>
                         )}
                       </p>
-                      <p className="truncate text-xs text-slate-500">{u.email}</p>
+                      <p className="truncate text-xs text-slate-600">{u.email}</p>
                     </div>
                   </div>
                 </td>
@@ -284,14 +284,14 @@ export default async function PageUtilisateursAdmin({
                       {u.abonnement.plan ?? "Abonnement"}
                     </span>
                   ) : (
-                    <span className="text-slate-400">—</span>
+                    <span className="text-slate-600">—</span>
                   )}
                 </td>
 
                 <td className="px-4 py-3 text-slate-600">{dateFr(u.createdAt)}</td>
 
                 <td className="px-4 py-3">
-                  <div className="flex flex-wrap gap-1.5 text-xs text-slate-500">
+                  <div className="flex flex-wrap gap-1.5 text-xs text-slate-600">
                     <span className="rounded bg-slate-100 px-1.5 py-0.5">{u._count.favorites} favoris</span>
                     <span className="rounded bg-slate-100 px-1.5 py-0.5">{u._count.avis} avis</span>
                     <span className="rounded bg-slate-100 px-1.5 py-0.5">{u._count.lists} listes</span>
@@ -376,7 +376,7 @@ export default async function PageUtilisateursAdmin({
 
             {utilisateurs.length === 0 && (
               <tr>
-                <td colSpan={7} className="px-4 py-10 text-center text-sm text-slate-500">
+                <td colSpan={7} className="px-4 py-10 text-center text-sm text-slate-600">
                   Aucun utilisateur ne correspond à ces critères.
                 </td>
               </tr>

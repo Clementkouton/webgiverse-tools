@@ -1,0 +1,28 @@
+name: Publication du lot courant
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/publie-lot.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publie-lot
+  cancel-in-progress: true
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Applique les transformations du lot et pousse
+        run: |
+          if [ ! -f scripts/publie-lot.py ]; then
+            echo "scripts/publie-lot.py absent (lot déjà publié ou nettoyé) — rien à faire."
+            exit 0
+          fi
+          python3 scripts/publie-lot.py . --publie

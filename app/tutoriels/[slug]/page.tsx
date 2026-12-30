@@ -483,7 +483,7 @@ export default async function PageTuto({ params }: { params: Params }) {
                     { icone: CalendarDays, label: "Ajouté le", contenu: <span className="font-titre text-[13px] leading-5 font-bold text-bleu">{ajouteLeCourt}</span> },
                   ].map(({ icone: Icone, label, contenu }) => (
                     <div key={label} className="min-w-0 rounded-champ border border-bordure bg-gris/50 p-3">
-                      <dt className="flex items-center gap-1.5 text-[10.5px] leading-3.5 font-bold uppercase tracking-wider text-encre/70">
+                      <dt className="flex items-center gap-1.5 text-[10.5px] leading-3.5 font-bold uppercase tracking-wider text-encre">
                         <Icone className="size-3.5 text-sky-500" aria-hidden /> {label}
                       </dt>
                       <dd className="mt-1.5">{contenu}</dd>

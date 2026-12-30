@@ -69,7 +69,7 @@ export default function PopupConnexion({
           type="button"
           onClick={onFermer}
           aria-label="Fermer"
-          className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-[7px]  not-italic text-encre/50 transition hover:bg-gris hover:text-encre"
+          className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-[7px]  not-italic text-encre transition hover:bg-gris hover:text-encre"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -104,7 +104,7 @@ export default function PopupConnexion({
           <h2 className="font-titre text-h3 text-encre">
             Connectez-vous pour continuer
           </h2>
-          <p className="mt-1 text-sm text-encre/70">
+          <p className="mt-1 text-sm text-encre">
             {message ??
               "Cet espace est réservé aux membres. Connectez-vous ou créez un compte gratuit pour continuer."}
           </p>

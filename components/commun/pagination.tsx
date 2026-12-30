@@ -78,7 +78,7 @@ export function Pagination({
 
       {plage(page, pages).map((n, i) =>
         n === "…" ? (
-          <span key={`points-${i}`} className="px-1 text-[14px] font-medium text-encre/60" aria-hidden="true">
+          <span key={`points-${i}`} className="px-1 text-[14px] font-medium text-encre" aria-hidden="true">
             …
           </span>
         ) : n === page ? (

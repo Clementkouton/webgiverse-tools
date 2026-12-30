@@ -169,7 +169,7 @@ export default async function PagePrompts({ searchParams }: { searchParams: Para
               defaultValue={q}
               placeholder="Rechercher un prompt — un ou plusieurs mots, dans n'importe quel ordre (ex. : email vente)"
               aria-label="Rechercher un prompt"
-              className="min-h-11 w-full rounded-[7px]  not-italic border border-bordure bg-white pr-4 pl-11 text-[15px] leading-5 text-bleu placeholder:text-encre/60 focus:border-sky-500 focus:outline-none"
+              className="min-h-11 w-full rounded-[7px]  not-italic border border-bordure bg-white pr-4 pl-11 text-[15px] leading-5 text-bleu placeholder:text-encre/80 focus:border-sky-500 focus:outline-none"
             />
           </div>
           <input type="hidden" name="categorie" value={categorie} />
@@ -222,7 +222,7 @@ export default async function PagePrompts({ searchParams }: { searchParams: Para
                     href={`/prompts?categorie=${encodeURIComponent(c.slug)}`}
                     className={PASTILLE}
                   >
-                    {c.nom} <span className="text-encre/60">{c._count.prompts}</span>
+                    {c.nom} <span className="text-encre">{c._count.prompts}</span>
                   </Link>
                 ),
               )}
@@ -245,7 +245,7 @@ export default async function PagePrompts({ searchParams }: { searchParams: Para
                     href={`/prompts/roles/${encodeURIComponent(r.slug)}`}
                     className={PASTILLE}
                   >
-                    {nomRole(r.slug)} <span className="text-encre/60">{r.total}</span>
+                    {nomRole(r.slug)} <span className="text-encre">{r.total}</span>
                   </Link>
                 ),
               )}

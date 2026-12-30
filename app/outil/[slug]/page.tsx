@@ -134,7 +134,7 @@ export default async function PageOutil({ params }: { params: Promise<{ slug: st
                 <p className="mt-2 flex items-center gap-2 text-[14px] leading-5 text-encre" aria-label={`Note moyenne ${moyenne} sur 5, d'après ${nombreAvis} avis`}>
                   <span className="flex items-center gap-0.5" aria-hidden>
                     {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className={i < Math.round(moyenne) ? "size-4 fill-amber-400 text-amber-400" : "size-4 text-encre/30"} />
+                      <Star key={i} className={i < Math.round(moyenne) ? "size-4 fill-amber-400 text-amber-400" : "size-4 text-encre/50"} />
                     ))}
                   </span>
                   <span className="font-semibold text-encre">{moyenne.toLocaleString("fr-FR")}/5</span>

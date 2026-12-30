@@ -151,7 +151,7 @@ async function supprimerCodePromo(formData: FormData) {
 
 const styleLabel = "block text-sm font-medium text-slate-700 mb-1";
 const styleInput =
-  "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200";
+  "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-600 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200";
 const styleBoutonPrimaire =
   "inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700";
 
@@ -196,7 +196,7 @@ export default async function PageCodesPromoAdmin() {
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
       <h1 className="text-2xl font-bold text-slate-900">Codes promo</h1>
-      <p className="mt-1 text-sm text-slate-500">
+      <p className="mt-1 text-sm text-slate-600">
         {codes.length} code{codes.length > 1 ? "s" : ""} promo
       </p>
 
@@ -205,7 +205,7 @@ export default async function PageCodesPromoAdmin() {
         <h2 className="text-lg font-semibold text-slate-900">
           Créer un code promo
         </h2>
-        <p className="mt-1 text-xs text-slate-400">
+        <p className="mt-1 text-xs text-slate-600">
           Le code saisi devient l&apos;identifiant unique du code promo. Il
           est mis en majuscules automatiquement.
         </p>
@@ -309,14 +309,14 @@ export default async function PageCodesPromoAdmin() {
           Liste des codes promo
         </h2>
         {codes.length === 0 ? (
-          <p className="mt-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-sm text-slate-500">
+          <p className="mt-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-sm text-slate-600">
             Aucun code promo pour l&apos;instant. Utilise le formulaire
             ci-dessus pour en créer un.
           </p>
         ) : (
           <div className="mt-4 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
             <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+              <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-600">
                 <tr>
                   <th className="px-4 py-3">Code</th>
                   <th className="px-4 py-3">Remise</th>
@@ -338,14 +338,14 @@ export default async function PageCodesPromoAdmin() {
                     <td className="px-4 py-3 font-medium text-slate-900">
                       {remiseAffichee(codePromo)}
                     </td>
-                    <td className="max-w-48 truncate px-4 py-3 text-slate-500">
+                    <td className="max-w-48 truncate px-4 py-3 text-slate-600">
                       {codePromo.description ?? "—"}
                     </td>
-                    <td className="px-4 py-3 text-slate-500">
+                    <td className="px-4 py-3 text-slate-600">
                       {formaterDateOuTiret(codePromo.dateDebut)} →{" "}
                       {formaterDateOuTiret(codePromo.dateFin)}
                     </td>
-                    <td className="px-4 py-3 text-slate-500">
+                    <td className="px-4 py-3 text-slate-600">
                       {codePromo._count?.conversions ?? 0}
                     </td>
                     <td className="px-4 py-3">

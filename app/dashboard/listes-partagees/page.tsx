@@ -79,7 +79,7 @@ const MESSAGES: Record<string, { ok: boolean; texte: string }> = {
 };
 
 const styleChamp =
-  "min-h-11 w-full rounded-champ border border-bordure bg-white px-4 text-[14px] text-encre placeholder:text-encre/40 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/30";
+  "min-h-11 w-full rounded-champ border border-bordure bg-white px-4 text-[14px] text-encre placeholder:text-encre/80 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/30";
 const styleBoutonRouge =
   "inline-flex min-h-11 items-center gap-2 rounded-[7px]  not-italic border border-red-300 bg-white px-4 text-[14px] font-semibold text-red-700 transition hover:bg-red-50";
 
@@ -172,7 +172,7 @@ export default async function PageListesPartagees({ searchParams }: Props) {
         <ListChecks className="size-7 text-sky-500" aria-hidden /> Listes
         partagées avec moi
       </h1>
-      <p className="mt-1 text-[14px] leading-5 text-encre/70">
+      <p className="mt-1 text-[14px] leading-5 text-encre">
         Les listes sur lesquelles un titulaire Entreprise t&apos;a invité. En
         lecture seule (LECTEUR) ou avec droits d&apos;édition (EDITEUR).
       </p>
@@ -210,7 +210,7 @@ export default async function PageListesPartagees({ searchParams }: Props) {
           <p className="text-[15px] font-semibold text-encre">
             Aucune liste partagée avec toi pour le moment
           </p>
-          <p className="mx-auto mt-2 max-w-xl text-[14px] leading-5 text-encre/70">
+          <p className="mx-auto mt-2 max-w-xl text-[14px] leading-5 text-encre">
             Quand un abonné Entreprise t&apos;invitera sur une de ses listes
             (par ton adresse e-mail), elle apparaîtra ici automatiquement.
           </p>
@@ -236,13 +236,13 @@ export default async function PageListesPartagees({ searchParams }: Props) {
                     className={`ml-2 rounded-[7px]  not-italic px-2 py-0.5 text-[11px] font-bold ${
                       editeur
                       ? "bg-sky-500/10 text-sky-500"
-                        : "bg-encre/10 text-encre/60"
+                        : "bg-encre/10 text-encre"
                     }`}
                   >
                     {editeur ? "ÉDITEUR" : "LECTEUR"}
                   </span>
                 </p>
-                <p className="truncate text-[13px] text-encre/60">
+                <p className="truncate text-[13px] text-encre">
                   partagée par {nomProprietaire} · depuis le{" "}
                   {collaboration ? formatteurDate.format(collaboration.depuis) : "—"}{" "}
                   · {liste.items.length} outil
@@ -289,7 +289,7 @@ export default async function PageListesPartagees({ searchParams }: Props) {
                       <p className="truncate text-[14px] font-semibold text-encre">
                         {item.tool.nom}
                       </p>
-                      <p className="truncate text-[13px] text-encre/60">
+                      <p className="truncate text-[13px] text-encre">
                         {item.tool.tarif}
                       </p>
                     </div>
@@ -309,7 +309,7 @@ export default async function PageListesPartagees({ searchParams }: Props) {
                 ))}
               </ul>
             ) : (
-              <p className="mt-3 text-[14px] leading-5 text-encre/70">
+              <p className="mt-3 text-[14px] leading-5 text-encre">
                 Cette liste est vide pour le moment.
               </p>
             )}

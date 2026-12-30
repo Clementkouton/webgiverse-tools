@@ -198,7 +198,7 @@ export default async function PagePrompt({ params }: { params: Params }) {
               </div>
             )}
             {!premium && (
-              <p className="mt-3 flex items-start gap-2 text-[12px] leading-5 text-encre/80">
+              <p className="mt-3 flex items-start gap-2 text-[12px] leading-5 text-encre">
                 <Lock className="mt-0.5 size-3.5 shrink-0" aria-hidden />
                 <span>Les variables {"{{entre accolades}}"} se remplacent avec tes propres informations.</span>
               </p>

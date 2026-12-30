@@ -77,21 +77,21 @@ export default async function PagePreferences({
         <h1 className="text-xl font-bold text-gray-900">Vos préférences newsletter</h1>
 
         {!client.abonneNewsletter ? (
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-gray-600">
             La newsletter n'est pas encore configurée sur ce site (modèle AbonneNewsletter
             manquant : exécutez « npx prisma db push »).
           </p>
         ) : !abonne ? (
           <>
-            <p className="text-sm text-gray-500">Ce lien est invalide ou n&apos;existe plus.</p>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-gray-600">Ce lien est invalide ou n&apos;existe plus.</p>
+            <p className="text-sm text-gray-600">
               Pour vous réinscrire, utilisez le formulaire de newsletter de la
               page d&apos;accueil.
             </p>
           </>
         ) : (
           <>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-gray-600">
               E-mail : <strong className="text-gray-900">{abonne.email}</strong>
             </p>
 

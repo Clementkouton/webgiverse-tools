@@ -18,7 +18,7 @@ const styleAction =
   "inline-flex items-center rounded-[7px]  not-italic bg-sky-500 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-sky-600 disabled:opacity-60";
 
 const styleChamp =
-  "w-full rounded-champ border border-bordure bg-white px-3 py-2 text-sm text-encre placeholder:text-encre/40 focus:border-sky-500 focus:outline-none";
+  "w-full rounded-champ border border-bordure bg-white px-3 py-2 text-sm text-encre placeholder:text-encre/80 focus:border-sky-500 focus:outline-none";
 
 export function LienPartage({ url, texte }: { url: string; texte: string }) {
   const [copie, setCopie] = useState(false);
@@ -252,7 +252,7 @@ export default function BoutonPartageListe({ listeId }: { listeId: string }) {
       {publique && slug && lienPublic && (
         <>
           <div className="mt-2 rounded-champ border border-bordure bg-gris p-3">
-            <p className="mb-2 break-all text-xs text-encre/60">
+            <p className="mb-2 break-all text-xs text-encre">
               Lien public : {lienPublic}
             </p>
             <LienPartage
@@ -274,7 +274,7 @@ export default function BoutonPartageListe({ listeId }: { listeId: string }) {
             </div>
           )}
 
-          <p className="mt-2 text-xs text-encre/60">
+          <p className="mt-2 text-xs text-encre">
             Cette liste a été vue {vues} fois.
           </p>
         </>
@@ -286,7 +286,7 @@ export default function BoutonPartageListe({ listeId }: { listeId: string }) {
             <Crown className="size-3.5 text-sky-500" aria-hidden /> Lien personnalisé
           </p>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs text-encre/50">/listes/</span>
+            <span className="text-xs text-encre">/listes/</span>
             <input
               type="text"
               value={slugPerso}
@@ -305,7 +305,7 @@ export default function BoutonPartageListe({ listeId }: { listeId: string }) {
               {slugEnCours ? "Enregistrement…" : "Enregistrer"}
             </button>
           </div>
-          <p className="mt-1 text-[11px] text-encre/50">
+          <p className="mt-1 text-[11px] text-encre">
             3 à 40 caractères : minuscules, chiffres et tirets.
           </p>
           {messageSlug && (

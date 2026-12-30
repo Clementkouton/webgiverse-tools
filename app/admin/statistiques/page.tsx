@@ -118,7 +118,7 @@ export default async function PageStatistiquesAdmin() {
             <div key={item.slug} className="min-w-0">
               <div className="flex items-baseline justify-between gap-2">
                 <Link href={`${hrefBase}/${item.slug}`} className="min-w-0 truncate text-[13.5px] font-medium text-adm-sombre hover:text-primaire-texte hover:underline">
-                  <span className="mr-1.5 inline-block w-4 text-right text-[11px] font-bold text-adm-gris-clair">{i + 1}.</span>
+                  <span className="mr-1.5 inline-block w-4 text-right text-[11px] font-bold text-adm-gris">{i + 1}.</span>
                   {item.nom}
                 </Link>
                 <span className="shrink-0 text-[12px] font-semibold text-adm-gris">{item.vues.toLocaleString("fr-FR")}</span>

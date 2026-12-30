@@ -100,7 +100,7 @@ export default function VuRecemment({
         <button
           type="button"
           onClick={effacer}
-          className="text-sm text-encre/50 transition hover:text-encre"
+          className="text-sm text-encre transition hover:text-encre"
         >
           Effacer l&apos;historique
         </button>
@@ -127,7 +127,7 @@ export default function VuRecemment({
             )}
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold text-encre">{o.nom}</p>
-              <p className="text-xs text-encre/60">
+              <p className="text-xs text-encre">
                 {o.gratuit ? "Gratuit" : o.tarif || "Voir le site"}
               </p>
             </div>

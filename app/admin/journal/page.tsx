@@ -132,7 +132,7 @@ export default async function PageJournalAdmin({
                 <tr key={t.id} className="border-t border-bordure align-top hover:bg-adm-fond/70">
                   <td className="whitespace-nowrap px-4 py-3 text-[13px] text-encre">
                     {formatteDate(t.creeLe)}
-                    <span className="block text-[11px] text-adm-gris-clair">
+                    <span className="block text-[11px] text-adm-gris">
                       {t.creeLe.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}
                     </span>
                   </td>

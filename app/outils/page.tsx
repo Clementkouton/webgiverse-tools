@@ -171,7 +171,7 @@ export default async function PageOutils({ searchParams }: { searchParams: Param
   const classeChamp =
     "mt-1 w-full rounded-champ border border-bordure bg-gris px-3 py-2 text-sm text-encre outline-none transition focus:border-sky-500 focus:bg-white";
   const classeEtiquette =
-    "text-xs font-semibold uppercase tracking-wide text-gray-500";
+    "text-xs font-semibold uppercase tracking-wide text-gray-600";
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-10 lg:py-14">
@@ -180,7 +180,7 @@ export default async function PageOutils({ searchParams }: { searchParams: Param
         <h1 className="font-titre text-[28px] font-semibold text-encre sm:text-h2">
           Tous les outils IA
         </h1>
-        <p className="mesure mt-3 text-[17px] leading-7 text-encre/70">
+        <p className="mesure mt-3 text-[17px] leading-7 text-encre">
           Explore le catalogue complet d’outils et d’agents IA sélectionnés par Webgiverse.
           Filtre par type, prix ou licence, puis enregistre tes coups de cœur dans tes favoris.
         </p>
@@ -299,7 +299,7 @@ export default async function PageOutils({ searchParams }: { searchParams: Param
           <p className="font-titre text-lg font-semibold text-encre">
             Aucun outil ne correspond à ta recherche
           </p>
-          <p className="mt-2 text-sm text-encre/70">
+          <p className="mt-2 text-sm text-encre">
             Essaie d’élargir tes filtres ou réinitialise-les pour voir tout le catalogue.
           </p>
           <Link

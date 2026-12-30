@@ -100,7 +100,7 @@ function CelluleComparatifVue({
         valeur ? (
           <Check className="mx-auto size-4 text-sky-500" aria-label="Inclus" />
         ) : (
-          <Minus className="mx-auto size-4 text-bleu/40" aria-label="Non inclus" />
+          <Minus className="mx-auto size-4 text-bleu/60" aria-label="Non inclus" />
         )
       ) : (
         <span className="font-medium text-bleu">{valeur}</span>

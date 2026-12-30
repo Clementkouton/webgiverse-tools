@@ -284,7 +284,7 @@ export default async function PageSkillsAdmin({
       <form action="/admin/skills" method="get" role="search" className="mt-4 flex flex-wrap items-center gap-2">
         <div className="relative min-w-56 flex-1 max-w-md">
           <Search
-            className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-adm-gris-clair"
+            className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-adm-gris"
             aria-hidden
           />
           <input
@@ -293,7 +293,7 @@ export default async function PageSkillsAdmin({
             type="search"
             defaultValue={q}
             placeholder="Rechercher par titre, catégorie, tag, auteur…"
-            className="h-11 w-full rounded-[7px]  not-italic border border-adm-bordure bg-white pl-10 pr-4 text-[14px] text-adm-sombre placeholder:text-adm-gris-clair focus:border-primaire focus:outline-none focus:ring-2 focus:ring-primaire/20"
+            className="h-11 w-full rounded-[7px]  not-italic border border-adm-bordure bg-white pl-10 pr-4 text-[14px] text-adm-sombre placeholder:text-adm-gris focus:border-primaire focus:outline-none focus:ring-2 focus:ring-primaire/20"
           />
         </div>
         {tri !== "editorial" && <input type="hidden" name="tri" value={tri} />}
@@ -355,7 +355,7 @@ export default async function PageSkillsAdmin({
       <div className="animate-apparition-haut delai-2 mt-4">
         {skills.length === 0 ? (
           <Carte className="p-8 text-center">
-            <Sparkles className="mx-auto size-8 text-adm-gris-clair" aria-hidden />
+            <Sparkles className="mx-auto size-8 text-adm-gris" aria-hidden />
             <p className="mt-3 text-[14px] leading-6 text-encre">
               Aucune skill dans la base. Importe le catalogue avec
               <code className="mx-1 rounded bg-adm-fond px-1.5 py-0.5 text-[13px]">node scripts/importer-skills-csv.mjs</code>
@@ -366,7 +366,7 @@ export default async function PageSkillsAdmin({
           <Carte className="overflow-x-auto p-2">
             <table className="w-full min-w-[980px] text-[13.5px] leading-5">
               <thead>
-                <tr className="text-left text-[11px] uppercase tracking-[0.12em] text-adm-gris-clair">
+                <tr className="text-left text-[11px] uppercase tracking-[0.12em] text-adm-gris">
                   <th className="p-3 font-bold">N°</th>
                   <th className="p-3 font-bold">Skill</th>
                   <th className="p-3 font-bold">Catégorie</th>
@@ -409,7 +409,7 @@ export default async function PageSkillsAdmin({
                               </span>
                             )}
                           </Link>
-                          <span className="block max-w-64 truncate text-[12px] text-adm-gris-clair">
+                          <span className="block max-w-64 truncate text-[12px] text-adm-gris">
                             /skills/{s.slug}
                           </span>
                         </span>
@@ -423,19 +423,19 @@ export default async function PageSkillsAdmin({
                     <td className="p-3 text-adm-sombre">{s.popularite.toLocaleString("fr-FR")}</td>
                     <td className="p-3">
                       <span className="inline-flex items-center gap-1 text-adm-sombre">
-                        <Eye className="size-3.5 text-adm-gris-clair" aria-hidden />
+                        <Eye className="size-3.5 text-adm-gris" aria-hidden />
                         {s.vues.toLocaleString("fr-FR")}
                       </span>
                     </td>
                     <td className="p-3">
                       <span className="inline-flex items-center gap-1 text-adm-sombre">
-                        <Pin className="size-3.5 text-adm-gris-clair" aria-hidden />
+                        <Pin className="size-3.5 text-adm-gris" aria-hidden />
                         {(favorisParSkill.get(s.id) ?? 0).toLocaleString("fr-FR")}
                       </span>
                     </td>
                     <td className="p-3">
                       <span className="inline-flex items-center gap-1 text-adm-sombre">
-                        <ThumbsUp className="size-3.5 text-adm-gris-clair" aria-hidden />
+                        <ThumbsUp className="size-3.5 text-adm-gris" aria-hidden />
                         {(retoursParSkill.get(s.id) ?? 0).toLocaleString("fr-FR")}
                       </span>
                     </td>
@@ -454,7 +454,7 @@ export default async function PageSkillsAdmin({
                           <Star
                             className={cn(
                               "size-4",
-                              s.featured ? "fill-amber-400 text-amber-500" : "text-adm-gris-clair",
+                              s.featured ? "fill-amber-400 text-amber-500" : "text-adm-gris",
                             )}
                             aria-hidden
                           />

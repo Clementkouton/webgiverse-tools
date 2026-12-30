@@ -240,7 +240,7 @@ export default async function ModelesListesPage({
             </div>
             {catalogue.length === 0 ? (
               <div className="mt-4 rounded-champ border border-bordure bg-gris/40 p-6 text-center">
-                <Sparkles className="mx-auto size-8 text-encre/40" aria-hidden />
+                <Sparkles className="mx-auto size-8 text-encre/60" aria-hidden />
                 <p className="mt-2 text-[14px] leading-6 text-encre">
                   Le catalogue est encore vide : publie ta première liste
                   publique comme modèle avec la section ci-dessous.

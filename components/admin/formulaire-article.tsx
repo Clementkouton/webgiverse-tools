@@ -440,7 +440,7 @@ export function FormulaireArticle({
               className="aspect-video w-full rounded-champ border border-bordure object-cover"
             />
           ) : (
-            <div className="grid aspect-video w-full place-items-center rounded-champ border border-dashed border-adm-bordure bg-adm-fond/60 text-adm-gris-clair">
+            <div className="grid aspect-video w-full place-items-center rounded-champ border border-dashed border-adm-bordure bg-adm-fond/60 text-adm-gris">
               {imageCasse ? (
                 <span className="flex items-center gap-1.5 text-[13px] text-[#c94f35]">
                   <ImageOff className="size-4" aria-hidden /> Image introuvable à cette adresse

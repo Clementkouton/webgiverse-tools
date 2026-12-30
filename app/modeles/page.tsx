@@ -109,7 +109,7 @@ export default async function PageModeles({ searchParams }: Props) {
           <BookMarked className="size-7 text-sky-500" aria-hidden /> Modèles de
           listes
         </h1>
-        <p className="mt-2 text-[15px] leading-6 text-encre/70">
+        <p className="mt-2 text-[15px] leading-6 text-encre">
           Des sélections d&apos;outils IA construites par la communauté
           Entreprise, prêtes à cloner dans ton dashboard : tu récupères la
           liste complète chez toi, tu la modifies librement.
@@ -138,7 +138,7 @@ export default async function PageModeles({ searchParams }: Props) {
           <p className="text-[15px] font-semibold text-encre">
             Les modèles arrivent bientôt
           </p>
-          <p className="mx-auto mt-2 max-w-xl text-[14px] leading-5 text-encre/70">
+          <p className="mx-auto mt-2 max-w-xl text-[14px] leading-5 text-encre">
             Cette section s&apos;activera dès que la migration du lot 57 sera
             exécutée sur la base (prisma/migration-niveau3.sql dans le SQL
             Editor de Neon).
@@ -151,7 +151,7 @@ export default async function PageModeles({ searchParams }: Props) {
           <p className="text-[15px] font-semibold text-encre">
             Aucun modèle pour le moment
           </p>
-          <p className="mx-auto mt-2 max-w-xl text-[14px] leading-5 text-encre/70">
+          <p className="mx-auto mt-2 max-w-xl text-[14px] leading-5 text-encre">
             Les abonnés Entreprise peuvent proposer leurs listes publiques
             comme modèles depuis l&apos;Espace Entreprise. Reviens bientôt !
           </p>
@@ -168,11 +168,11 @@ export default async function PageModeles({ searchParams }: Props) {
               <p className="text-[15px] font-semibold text-encre">
                 {modele.nom}
               </p>
-              <p className="mt-1 flex items-center gap-1.5 text-[13px] text-encre/60">
+              <p className="mt-1 flex items-center gap-1.5 text-[13px] text-encre">
                 <Users className="size-3.5" aria-hidden /> par{" "}
                 {modele.proprietaire ?? "un abonné Entreprise"}
               </p>
-              <p className="mt-1 flex items-center gap-1.5 text-[13px] text-encre/60">
+              <p className="mt-1 flex items-center gap-1.5 text-[13px] text-encre">
                 <Eye className="size-3.5" aria-hidden /> {modele.nbOutils} outil
                 {modele.nbOutils > 1 ? "s" : ""} dans la liste
               </p>
@@ -210,7 +210,7 @@ export default async function PageModeles({ searchParams }: Props) {
         <p className="text-[15px] font-semibold text-encre">
           Tu veux proposer TES listes comme modèles ?
         </p>
-        <p className="mx-auto mt-2 max-w-xl text-[14px] leading-5 text-encre/70">
+        <p className="mx-auto mt-2 max-w-xl text-[14px] leading-5 text-encre">
           Partage une liste publiquement, puis marque-la comme modèle depuis
           l&apos;Espace Entreprise : elle apparaîtra ici et pourra être clonée
           par les abonnés Entreprise.

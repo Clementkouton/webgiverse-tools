@@ -192,7 +192,7 @@ export default async function Accueil() {
               minLength={2}
               placeholder="Recherche un outil, un agent, un usage…"
               aria-label="Rechercher un outil IA"
-              className="min-h-11 w-full min-w-0 flex-1 bg-transparent text-[15px] text-bleu outline-none placeholder:text-encre/60"
+              className="min-h-11 w-full min-w-0 flex-1 bg-transparent text-[15px] text-bleu outline-none placeholder:text-encre/80"
             />
             <Bouton type="submit">Rechercher</Bouton>
           </form>

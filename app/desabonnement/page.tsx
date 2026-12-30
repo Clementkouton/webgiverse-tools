@@ -101,7 +101,7 @@ async function majPreferences(formData: FormData) {
 
 const styleLabel = "block text-sm font-medium text-slate-700 mb-1";
 const styleInput =
-  "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200";
+  "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-600 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200";
 
 /* ── Page ─────────────────────────────────────────────────────── */
 
@@ -138,7 +138,7 @@ export default async function PageDesabonnement({
           <h1 className="text-xl font-bold text-slate-900">
             Lien invalide
           </h1>
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="mt-2 text-sm text-slate-600">
             Ce lien de désabonnement est incomplet. Utilise le lien exact
             figurant en bas de l&apos;e-mail que tu as reçu.
           </p>
@@ -161,7 +161,7 @@ export default async function PageDesabonnement({
           <h1 className="text-xl font-bold text-slate-900">
             Lien invalide
           </h1>
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="mt-2 text-sm text-slate-600">
             Cet abonnement n&apos;existe pas ou a été supprimé.
           </p>
         </div>
@@ -179,7 +179,7 @@ export default async function PageDesabonnement({
         <h1 className="text-2xl font-bold text-slate-900">
           Gestion de ton abonnement
         </h1>
-        <p className="mt-2 text-sm text-slate-500">
+        <p className="mt-2 text-sm text-slate-600">
           Abonnement lié à l&apos;adresse{" "}
           <strong className="text-slate-800">{abonne.email}</strong>
         </p>
@@ -205,7 +205,7 @@ export default async function PageDesabonnement({
             >
               Se désabonner
             </button>
-            <p className="mt-2 text-center text-xs text-slate-400">
+            <p className="mt-2 text-center text-xs text-slate-600">
               Tu ne recevras plus aucun e-mail de la newsletter.
             </p>
           </form>
@@ -218,7 +218,7 @@ export default async function PageDesabonnement({
             >
               Se réabonner
             </button>
-            <p className="mt-2 text-center text-xs text-slate-400">
+            <p className="mt-2 text-center text-xs text-slate-600">
               Tu recevras à nouveau les e-mails de la newsletter.
             </p>
           </form>
@@ -252,7 +252,7 @@ export default async function PageDesabonnement({
           </form>
         </div>
 
-        <p className="mt-8 text-center text-xs text-slate-400">
+        <p className="mt-8 text-center text-xs text-slate-600">
           Ce lien est personnel et confidentiel : il est réservé à ton
           abonnement.
         </p>

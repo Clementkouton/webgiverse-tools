@@ -54,7 +54,7 @@ function EtoilesNote({
             className={
               n <= valeur
                 ? "size-6 fill-amber-400 text-amber-400"
-                : "size-6 text-encre/30"
+                : "size-6 text-encre/50"
             }
             aria-hidden
           />
@@ -93,7 +93,7 @@ export function FormulaireRetour({ skillId }: { skillId: string }) {
           minLength={20}
           maxLength={2000}
           placeholder="Ex. : je l'utilise pour réviser les pull requests de mon équipe avant chaque merge…"
-          className="mt-1.5 w-full resize-y rounded-carte border border-bordure bg-white p-3 text-[14px] leading-6 text-bleu placeholder:text-encre/50 focus:border-sky-500 focus:outline-none"
+          className="mt-1.5 w-full resize-y rounded-carte border border-bordure bg-white p-3 text-[14px] leading-6 text-bleu placeholder:text-encre/80 focus:border-sky-500 focus:outline-none"
         />
       </div>
 
@@ -113,7 +113,7 @@ export function FormulaireRetour({ skillId }: { skillId: string }) {
           minLength={20}
           maxLength={2000}
           placeholder="Ex. : le temps de relecture a été divisé par deux et les retours sont plus cohérents…"
-          className="mt-1.5 w-full resize-y rounded-carte border border-bordure bg-white p-3 text-[14px] leading-6 text-bleu placeholder:text-encre/50 focus:border-sky-500 focus:outline-none"
+          className="mt-1.5 w-full resize-y rounded-carte border border-bordure bg-white p-3 text-[14px] leading-6 text-bleu placeholder:text-encre/80 focus:border-sky-500 focus:outline-none"
         />
       </div>
 

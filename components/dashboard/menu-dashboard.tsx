@@ -302,7 +302,7 @@ export default function MenuDashboard({ prenom, image, premium, pied, children }
     <nav aria-label="Menu de l'espace personnel" className="flex-1 overflow-y-auto px-3">
       {SECTIONS.map((section) => (
         <div key={section.titre} className="mt-4 first:mt-2">
-          <p className="px-3.5 pb-1.5 text-[11px] leading-4 font-bold uppercase tracking-[0.12em] text-encre/70">
+          <p className="px-3.5 pb-1.5 text-[11px] leading-4 font-bold uppercase tracking-[0.12em] text-encre">
             {section.titre}
           </p>
           <div className="grid gap-0.5">{liensDeSection(section, () => setMenuOuvert(false))}</div>
@@ -395,7 +395,7 @@ export default function MenuDashboard({ prenom, image, premium, pied, children }
                   type="search"
                   placeholder="Rechercher un outil…"
                   aria-label="Rechercher dans l'annuaire"
-                  className="min-h-10 w-full rounded-[7px]  not-italic border border-bordure bg-white pr-4 pl-10 text-[14px] leading-5 text-bleu placeholder:text-encre/60 focus:border-sky-500 focus:outline-none"
+                  className="min-h-10 w-full rounded-[7px]  not-italic border border-bordure bg-white pr-4 pl-10 text-[14px] leading-5 text-bleu placeholder:text-encre/80 focus:border-sky-500 focus:outline-none"
                 />
               </div>
             </form>

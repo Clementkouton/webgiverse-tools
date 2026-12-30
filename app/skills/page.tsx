@@ -157,7 +157,7 @@ export default async function PageSkills({ searchParams }: { searchParams: Param
               defaultValue={q}
               placeholder="Rechercher une skill (code, data, automatisation…)"
               aria-label="Rechercher une skill"
-              className="min-h-11 w-full rounded-[7px]  not-italic border border-bordure bg-white pr-4 pl-11 text-[15px] leading-5 text-bleu placeholder:text-encre/60 focus:border-sky-500 focus:outline-none"
+              className="min-h-11 w-full rounded-[7px]  not-italic border border-bordure bg-white pr-4 pl-11 text-[15px] leading-5 text-bleu placeholder:text-encre/80 focus:border-sky-500 focus:outline-none"
             />
           </div>
           <input type="hidden" name="categorie" value={categorie} />

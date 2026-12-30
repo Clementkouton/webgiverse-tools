@@ -167,7 +167,7 @@ export default async function PageModerationAdmin() {
                     <div className="flex flex-wrap items-center gap-2">
                       <h3 className="font-titre text-[16px] leading-6 font-semibold">{p.nom}</h3>
                       {p.category && <Badge variante="source">{p.category.nom}</Badge>}
-                      <span className="text-[12px] text-adm-gris-clair">{formatteDate(p.createdAt)}</span>
+                      <span className="text-[12px] text-adm-gris">{formatteDate(p.createdAt)}</span>
                     </div>
                     <a
                       href={p.url}
@@ -223,7 +223,7 @@ export default async function PageModerationAdmin() {
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <h3 className="font-titre text-[16px] leading-6 font-semibold">{m.sujet}</h3>
-                      <span className="text-[12px] text-adm-gris-clair">{formatteDate(m.creeLe)}</span>
+                      <span className="text-[12px] text-adm-gris">{formatteDate(m.creeLe)}</span>
                     </div>
                     <p className="mt-0.5 text-[13px] text-encre">
                       <span className="font-semibold">{m.nom}</span> · <a href={`mailto:${m.email}`} className="text-primaire-texte hover:underline">{m.email}</a>
@@ -302,7 +302,7 @@ export default async function PageModerationAdmin() {
                     </div>
                     <p className="shrink-0 text-[12px] text-adm-gris">
                       {formatteDate(t.creeLe)}
-                      <span className="block text-[11px] text-adm-gris-clair">
+                      <span className="block text-[11px] text-adm-gris">
                         {t.adminNom ?? "Admin"} ·{" "}
                         {t.creeLe.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}
                       </span>

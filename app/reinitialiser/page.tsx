@@ -65,7 +65,7 @@ export default function PageReinitialiser() {
       <div className="mx-auto w-full max-w-md px-4 py-16">
         <div className="rounded-carte border border-bordure bg-white p-6 text-center shadow-carte sm:p-8">
           <h1 className="font-titre text-h2 text-encre">Lien invalide</h1>
-          <p className="mt-2 text-sm text-encre/70">
+          <p className="mt-2 text-sm text-encre">
             Ce lien de réinitialisation est incomplet ou invalide.
           </p>
           <Link
@@ -101,7 +101,7 @@ export default function PageReinitialiser() {
             <h1 className="font-titre text-h2 text-encre">
               Mot de passe modifié
             </h1>
-            <p className="text-sm text-encre/70">
+            <p className="text-sm text-encre">
               Votre mot de passe a été réinitialisé avec succès. Vous pouvez
               maintenant vous connecter avec votre nouveau mot de passe.
             </p>
@@ -118,7 +118,7 @@ export default function PageReinitialiser() {
               <h1 className="font-titre text-h2 text-encre">
                 Nouveau mot de passe
               </h1>
-              <p className="mt-2 text-sm text-encre/70">
+              <p className="mt-2 text-sm text-encre">
                 Choisissez un nouveau mot de passe pour votre compte.
               </p>
             </div>

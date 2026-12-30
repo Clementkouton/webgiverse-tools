@@ -26,7 +26,7 @@ export default function BadgeNote({ slug }: { slug: string }) {
 
   return (
     <span
-      className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-medium text-encre/70"
+      className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-medium text-encre"
       title={`Note moyenne de ${moyenne}/5 sur ${nombre} avis`}
     >
       <svg
@@ -42,7 +42,7 @@ export default function BadgeNote({ slug }: { slug: string }) {
         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
       </svg>
       {moyenne.toFixed(1)}
-      <span className="text-encre/50">({nombre})</span>
+      <span className="text-encre">({nombre})</span>
     </span>
   );
 }

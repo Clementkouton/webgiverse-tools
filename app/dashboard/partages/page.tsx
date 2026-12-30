@@ -328,7 +328,7 @@ export default async function PartagesPage({
             </div>
             {partages.length === 0 ? (
               <div className="mt-4 rounded-champ border border-bordure bg-gris/40 p-6 text-center">
-                <Inbox className="mx-auto size-8 text-encre/40" aria-hidden />
+                <Inbox className="mx-auto size-8 text-encre/60" aria-hidden />
                 <p className="mt-2 text-[14px] leading-6 text-encre">
                   Aucune liste partagée pour l&apos;instant. Invite ton premier
                   collaborateur avec le formulaire ci-dessus.

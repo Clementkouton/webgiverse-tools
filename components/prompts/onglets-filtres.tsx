@@ -22,7 +22,7 @@ const BASE_ONGLET =
 /** Badge du nombre, teinté selon l'état de l'onglet. */
 const badge = (actif: boolean) =>
   `rounded-[7px]  not-italic px-2 py-0.5 text-[12px] leading-4 ${
-    actif ? "bg-white/20 text-white" : "bg-gris text-encre/60"
+    actif ? "bg-white/20 text-white" : "bg-gris text-encre"
   }`;
 
 export function OngletsFiltres({

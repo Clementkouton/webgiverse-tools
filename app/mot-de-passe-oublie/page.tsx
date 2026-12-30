@@ -61,7 +61,7 @@ export default function PageMotDePasseOublie() {
             </svg>
           </div>
           <h1 className="font-titre text-h2 text-encre">Mot de passe oublié</h1>
-          <p className="mt-2 text-sm text-encre/70">
+          <p className="mt-2 text-sm text-encre">
             Entrez votre adresse email et nous vous permettrons de définir un
             nouveau mot de passe.
           </p>
@@ -75,7 +75,7 @@ export default function PageMotDePasseOublie() {
 
             {lien && (
               <div className="rounded-champ border border-bordure bg-gris p-4">
-                <p className="mb-2 text-xs text-encre/60">
+                <p className="mb-2 text-xs text-encre">
                   Mode développement : en production, ce lien serait envoyé par
                   email. Pour l'instant, cliquez directement :
                 </p>
@@ -130,7 +130,7 @@ export default function PageMotDePasseOublie() {
               {charge ? "Envoi en cours..." : "Réinitialiser mon mot de passe"}
             </button>
 
-            <p className="text-center text-sm text-encre/70">
+            <p className="text-center text-sm text-encre">
               <Link
                 href="/connexion"
                   className="font-medium text-sky-500 hover:underline"

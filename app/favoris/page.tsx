@@ -66,7 +66,7 @@ export default function PageFavoris() {
       <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="mb-2 text-3xl font-bold">Mes favoris</h1>
-          <p className="text-gray-500">
+          <p className="text-gray-600">
             Les outils IA que tu as suivis, en un seul endroit.
           </p>
         </div>
@@ -82,7 +82,7 @@ export default function PageFavoris() {
       </div>
 
       {chargement ? (
-        <p className="text-gray-400">Chargement…</p>
+        <p className="text-gray-600">Chargement…</p>
       ) : !connecte ? (
         <div className="rounded-xl border border-dashed border-gray-300 p-10 text-center">
           <span className="mx-auto mb-4 grid size-16 place-items-center rounded-xl bg-sky-500/10">
@@ -98,9 +98,9 @@ export default function PageFavoris() {
         </div>
       ) : favoris.length === 0 ? (
         <div className="rounded-xl border border-dashed border-gray-300 p-10 text-center">
-          <Star className="mx-auto mb-2 size-10 text-gray-300" aria-hidden />
+          <Star className="mx-auto mb-2 size-10 text-gray-500" aria-hidden />
           <p className="font-medium">Aucun favori pour l'instant.</p>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-gray-600">
             Clique sur l'étoile d'un outil pour l'enregistrer ici.
           </p>
         </div>
@@ -138,16 +138,16 @@ export default function PageFavoris() {
                       {LIBELLES[f.statut] ?? f.statut}
                     </span>
                   </div>
-                  <p className="line-clamp-3 text-sm text-gray-500">
+                  <p className="line-clamp-3 text-sm text-gray-600">
                     {outil.description ?? ""}
                   </p>
                   {f.note ? (
-                    <p className="mt-2 flex items-center gap-1 text-xs italic text-gray-400">
+                    <p className="mt-2 flex items-center gap-1 text-xs italic text-gray-600">
                       <NotebookPen className="size-3.5 shrink-0" aria-hidden /> {f.note}
                     </p>
                   ) : null}
                   {outil.tarif ? (
-                    <p className="mt-2 flex items-center gap-1 text-xs font-medium text-gray-400">
+                    <p className="mt-2 flex items-center gap-1 text-xs font-medium text-gray-600">
                       <Coins className="size-3.5 shrink-0" aria-hidden /> {outil.tarif}
                     </p>
                   ) : null}

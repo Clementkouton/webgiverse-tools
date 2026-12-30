@@ -121,7 +121,7 @@ export default async function PageListePublique({ params }: Props) {
                 )}
               </div>
               <h1 className="font-titre text-h2 text-encre">{liste.nom}</h1>
-              <p className="mt-1 text-xs font-medium text-encre/50">
+              <p className="mt-1 text-xs font-medium text-encre">
                 {cartes.length} outil{cartes.length > 1 ? "s" : ""} ·{" "}
                 {(liste.vues ?? 0).toLocaleString("fr-FR")} vue
                 {(liste.vues ?? 0) > 1 ? "s" : ""}
@@ -130,11 +130,11 @@ export default async function PageListePublique({ params }: Props) {
           </div>
 
           {liste.descriptionPartage ? (
-            <p className="mt-4 text-sm text-encre/70">
+            <p className="mt-4 text-sm text-encre">
               {liste.descriptionPartage}
             </p>
           ) : (
-            <p className="mt-4 text-sm text-encre/70">
+            <p className="mt-4 text-sm text-encre">
               Une sélection de {cartes.length} outil{cartes.length > 1 ? "s" : ""} IA
               {proprietaire?.name ? ` par ${proprietaire.name}` : ""}.
             </p>
@@ -170,7 +170,7 @@ export default async function PageListePublique({ params }: Props) {
       </header>
 
       {cartes.length === 0 ? (
-        <p className="rounded-carte border border-bordure bg-white p-8 text-center text-encre/60 shadow-carte">
+        <p className="rounded-carte border border-bordure bg-white p-8 text-center text-encre shadow-carte">
           Cette liste ne contient pas encore d&apos;outil publié.
         </p>
       ) : (
@@ -185,7 +185,7 @@ export default async function PageListePublique({ params }: Props) {
         /* Lot 55 — idée 16 : signature sobre pour les pages Entreprise
            (la bannière d'inscription est remplacée). */
         <div className="mt-12 rounded-carte border border-bordure bg-gris p-6 text-center shadow-carte sm:p-8">
-          <p className="text-sm text-encre/70">
+          <p className="text-sm text-encre">
             Propulsé par{" "}
             <Link
               href="/"
@@ -200,7 +200,7 @@ export default async function PageListePublique({ params }: Props) {
           <h2 className="font-titre text-h3 text-encre">
             Crée ta propre sélection d&apos;outils IA
           </h2>
-          <p className="mx-auto mt-2 max-w-xl text-sm text-encre/70">
+          <p className="mx-auto mt-2 max-w-xl text-sm text-encre">
             Webgiverse te permet de sauvegarder tes outils préférés, de les
             organiser en listes et de les partager en un lien.
           </p>

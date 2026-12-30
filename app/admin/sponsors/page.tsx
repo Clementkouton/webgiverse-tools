@@ -173,7 +173,7 @@ async function supprimerSponsor(formData: FormData) {
 
 const styleLabel = "block text-sm font-medium text-slate-700 mb-1";
 const styleInput =
-  "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200";
+  "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-600 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200";
 const styleBoutonPrimaire =
   "inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700";
 
@@ -231,7 +231,7 @@ export default async function PageSponsorsAdmin() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-slate-900">Sponsors</h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-600">
             {sponsors.length} sponsor{sponsors.length > 1 ? "s" : ""} ·{" "}
             {categories.length} catégorie{categories.length > 1 ? "s" : ""}
           </p>
@@ -336,14 +336,14 @@ export default async function PageSponsorsAdmin() {
           Liste des sponsors
         </h2>
         {sponsors.length === 0 ? (
-          <p className="mt-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-sm text-slate-500">
+          <p className="mt-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-sm text-slate-600">
             Aucun sponsor pour l&apos;instant. Utilise le formulaire
             ci-dessus pour en ajouter un.
           </p>
         ) : (
           <div className="mt-4 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
             <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+              <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-600">
                 <tr>
                   <th className="px-4 py-3">Sponsor</th>
                   <th className="px-4 py-3">Catégorie</th>
@@ -374,7 +374,7 @@ export default async function PageSponsorsAdmin() {
                           <p className="font-medium text-slate-900">
                             {sponsor.nom}
                           </p>
-                          <p className="text-xs text-slate-400">
+                          <p className="text-xs text-slate-600">
                             /{sponsor.slug}
                           </p>
                         </div>
@@ -386,7 +386,7 @@ export default async function PageSponsorsAdmin() {
                           {sponsor.categorie.nom}
                         </span>
                       ) : (
-                        <span className="text-xs text-slate-400">—</span>
+                        <span className="text-xs text-slate-600">—</span>
                       )}
                     </td>
                     <td className="px-4 py-3">
@@ -400,7 +400,7 @@ export default async function PageSponsorsAdmin() {
                           {sponsor.siteWeb.replace(/^https?:\/\//, "")}
                         </a>
                       ) : (
-                        <span className="text-xs text-slate-400">—</span>
+                        <span className="text-xs text-slate-600">—</span>
                       )}
                     </td>
                     <td className="px-4 py-3">
@@ -423,7 +423,7 @@ export default async function PageSponsorsAdmin() {
                         </button>
                       </form>
                     </td>
-                    <td className="px-4 py-3 text-slate-500">
+                    <td className="px-4 py-3 text-slate-600">
                       {formateurDate.format(new Date(sponsor.creeLe))}
                     </td>
                     <td className="px-4 py-3 text-right">
@@ -469,7 +469,7 @@ export default async function PageSponsorsAdmin() {
         </form>
 
         {categories.length === 0 ? (
-          <p className="mt-4 text-sm text-slate-500">
+          <p className="mt-4 text-sm text-slate-600">
             Aucune catégorie pour l&apos;instant.
           </p>
         ) : (
@@ -481,7 +481,7 @@ export default async function PageSponsorsAdmin() {
               >
                 <div>
                   <p className="font-medium text-slate-900">{categorie.nom}</p>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-slate-600">
                     /{categorie.slug} · {categorie._count?.sponsors ?? 0}{" "}
                     sponsor(s)
                   </p>
@@ -499,7 +499,7 @@ export default async function PageSponsorsAdmin() {
             ))}
             </ul>
         )}
-        <p className="mt-3 text-xs text-slate-400">
+        <p className="mt-3 text-xs text-slate-600">
           Supprimer une catégorie ne supprime pas ses sponsors : ils passent
           simplement « sans catégorie ».
         </p>

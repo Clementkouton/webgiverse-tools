@@ -152,7 +152,7 @@ export default async function PageTutoriels({ searchParams }: { searchParams: Pa
               defaultValue={q}
               placeholder="Rechercher un tuto — un ou plusieurs mots, dans n'importe quel ordre (ex. : chatgpt montage)"
               aria-label="Rechercher un tutoriel"
-              className="min-h-11 w-full rounded-[7px]  not-italic border border-bordure bg-white pr-4 pl-11 text-[15px] leading-5 text-bleu placeholder:text-encre/60 focus:border-sky-500 focus:outline-none"
+              className="min-h-11 w-full rounded-[7px]  not-italic border border-bordure bg-white pr-4 pl-11 text-[15px] leading-5 text-bleu placeholder:text-encre/80 focus:border-sky-500 focus:outline-none"
             />
           </div>
           <input type="hidden" name="outil" value={outil} />

@@ -147,7 +147,7 @@ export default async function PageParrainagesAdmin() {
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
       <h1 className="text-2xl font-bold text-slate-900">Parrainages</h1>
-      <p className="mt-1 text-sm text-slate-500">
+      <p className="mt-1 text-sm text-slate-600">
         {totalParrainages} parrainage{totalParrainages > 1 ? "s" : ""} ·{" "}
         {parrains.length} parrain{parrains.length > 1 ? "s" : ""} ·{" "}
         {eligibles.length} membre{eligibles.length > 1 ? "s" : ""} à relancer
@@ -156,19 +156,19 @@ export default async function PageParrainagesAdmin() {
       {/* Cartes de statistiques */}
       <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <p className="text-sm text-slate-500">Parrains actifs</p>
+          <p className="text-sm text-slate-600">Parrains actifs</p>
           <p className="mt-1 text-2xl font-bold text-slate-900">
             {parrains.length}
           </p>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <p className="text-sm text-slate-500">Filleuls parrainés</p>
+          <p className="text-sm text-slate-600">Filleuls parrainés</p>
           <p className="mt-1 text-2xl font-bold text-slate-900">
             {totalParrainages}
           </p>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <p className="text-sm text-slate-500">Membres à relancer</p>
+          <p className="text-sm text-slate-600">Membres à relancer</p>
           <p className="mt-1 text-2xl font-bold text-slate-900">
             {eligibles.length}
           </p>
@@ -180,11 +180,11 @@ export default async function PageParrainagesAdmin() {
         <h2 className="text-lg font-semibold text-slate-900">
           Classement des parrains
         </h2>
-        <p className="mt-1 text-xs text-slate-400">
+        <p className="mt-1 text-xs text-slate-600">
           Top 10 des parrains, classés par nombre de filleuls.
         </p>
         {classement.length === 0 ? (
-          <p className="mt-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-sm text-slate-500">
+          <p className="mt-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-sm text-slate-600">
             Aucun parrain pour l&apos;instant.
           </p>
         ) : (
@@ -204,7 +204,7 @@ export default async function PageParrainagesAdmin() {
                   <p className="truncate font-medium text-slate-900">
                     {nomAffiche(entree)}
                   </p>
-                  <p className="truncate text-xs text-slate-400">
+                  <p className="truncate text-xs text-slate-600">
                     {entree.email}
                   </p>
                 </div>
@@ -224,13 +224,13 @@ export default async function PageParrainagesAdmin() {
           Liste des parrainages
         </h2>
         {pairesParrainages.length === 0 ? (
-          <p className="mt-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-sm text-slate-500">
+          <p className="mt-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-sm text-slate-600">
             Aucun parrainage enregistré pour l&apos;instant.
           </p>
         ) : (
           <div className="mt-4 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
             <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+              <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-600">
                 <tr>
                   <th className="px-4 py-3">Filleul</th>
                   <th className="px-4 py-3">Parrainé par</th>
@@ -249,7 +249,7 @@ export default async function PageParrainagesAdmin() {
                           <p className="font-medium text-slate-900">
                             {nomAffiche(paire.filleul)}
                           </p>
-                          <p className="text-xs text-slate-400">
+                          <p className="text-xs text-slate-600">
                             {paire.filleul.email}
                           </p>
                         </div>
@@ -264,13 +264,13 @@ export default async function PageParrainagesAdmin() {
                           <p className="font-medium text-slate-900">
                             {nomAffiche(paire.parrain)}
                           </p>
-                          <p className="text-xs text-slate-400">
+                          <p className="text-xs text-slate-600">
                             {paire.parrain?.email ?? "—"}
                           </p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-slate-500">
+                    <td className="px-4 py-3 text-slate-600">
                       {formateurDate.format(new Date(paire.filleul.createdAt))}
                     </td>
                   </tr>
@@ -286,11 +286,11 @@ export default async function PageParrainagesAdmin() {
         <h2 className="text-lg font-semibold text-slate-900">
           Membres à relancer
         </h2>
-        <p className="mt-1 text-xs text-slate-400">
+        <p className="mt-1 text-xs text-slate-600">
           Membres actifs (non suspendus) n&apos;ayant encore parrainé personne.
         </p>
         {eligibles.length === 0 ? (
-          <p className="mt-4 text-sm text-slate-500">
+          <p className="mt-4 text-sm text-slate-600">
             Aucun membre à relancer : tout le monde a déjà parrainé.
           </p>
         ) : (
@@ -307,11 +307,11 @@ export default async function PageParrainagesAdmin() {
                   <p className="truncate font-medium text-slate-900">
                     {nomAffiche(membre)}
                   </p>
-                  <p className="truncate text-xs text-slate-400">
+                  <p className="truncate text-xs text-slate-600">
                     {membre.email}
                   </p>
                 </div>
-                <span className="shrink-0 text-xs text-slate-400">
+                <span className="shrink-0 text-xs text-slate-600">
                   Inscrit le {formateurDate.format(new Date(membre.createdAt))}
                 </span>
               </li>

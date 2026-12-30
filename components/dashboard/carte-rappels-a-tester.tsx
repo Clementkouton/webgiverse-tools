@@ -59,13 +59,13 @@ export function CarteRappelsATester({ outils }: { outils: OutilEnAttente[] }) {
               <span className="shrink-0 rounded-[7px]  not-italic bg-amber-100 px-2 py-0.5 text-[11px] leading-4 font-semibold text-amber-700">
                 Ajouté il y a {o.jours} jour{o.jours > 1 ? "s" : ""}
               </span>
-              <ExternalLink className="size-3.5 shrink-0 text-encre/50" aria-hidden />
+              <ExternalLink className="size-3.5 shrink-0 text-encre" aria-hidden />
             </Link>
           </li>
         ))}
       </ul>
 
-      <p className="mt-3 flex items-center gap-1 text-[12px] leading-4 text-encre/70">
+      <p className="mt-3 flex items-center gap-1 text-[12px] leading-4 text-encre">
         Astuce : passe un outil en « En cours » ou « Adopté » depuis tes favoris
         pour qu'il quitte cette liste <ChevronRight className="size-3.5" aria-hidden />
       </p>

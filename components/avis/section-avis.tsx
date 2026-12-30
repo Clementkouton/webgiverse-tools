@@ -52,7 +52,7 @@ function Etoiles({
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className={`${taille} ${n <= valeur ? "text-amber-400" : "text-encre/30"}`}
+            className={`${taille} ${n <= valeur ? "text-amber-400" : "text-encre/50"}`}
           >
             <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
           </svg>
@@ -187,7 +187,7 @@ export default function SectionAvis({ slug }: { slug: string }) {
             <span className="text-sm font-semibold text-encre">
               {data.moyenne.toFixed(1)}/5
             </span>
-            <span className="text-sm text-encre/60">
+            <span className="text-sm text-encre">
               ({data.nombre} avis)
             </span>
           </div>
@@ -197,7 +197,7 @@ export default function SectionAvis({ slug }: { slug: string }) {
       {/* Formulaire */}
       {data && !data.connecte ? (
         <div className="mb-8 rounded-carte border border-bordure bg-gris p-5 text-center">
-          <p className="text-sm text-encre/70">
+          <p className="text-sm text-encre">
             Connecte-toi pour donner ton avis sur cet outil.
           </p>
           <button
@@ -253,7 +253,7 @@ export default function SectionAvis({ slug }: { slug: string }) {
 
       {/* Liste des avis */}
       {avisTries.length === 0 ? (
-        <p className="rounded-carte border border-bordure bg-gris p-6 text-center text-sm text-encre/60">
+        <p className="rounded-carte border border-bordure bg-gris p-6 text-center text-sm text-encre">
           Aucun avis pour le moment. Sois le premier à partager ton expérience !
         </p>
       ) : (
@@ -284,7 +284,7 @@ export default function SectionAvis({ slug }: { slug: string }) {
                       </span>
                     )}
                   </p>
-                  <p className="text-xs text-encre/50">
+                  <p className="text-xs text-encre">
                     {new Date(a.creeLe).toLocaleDateString("fr-FR", {
                       day: "numeric",
                       month: "short",
@@ -296,7 +296,7 @@ export default function SectionAvis({ slug }: { slug: string }) {
                   <Etoiles valeur={a.note} taille="h-4 w-4" />
                 </div>
               </div>
-              <p className="whitespace-pre-line text-sm leading-6 text-encre/80">
+              <p className="whitespace-pre-line text-sm leading-6 text-encre">
                 {a.contenu}
               </p>
               {/* Lot 20 — vote « Utile » (désactivé sur son propre avis) */}
@@ -315,7 +315,7 @@ export default function SectionAvis({ slug }: { slug: string }) {
                   <ThumbsUp className="size-3.5" aria-hidden /> Utile · {a.votes}
                 </button>
                 {a.aMoi && (
-                  <span className="text-[11px] leading-4 text-encre/50">
+                  <span className="text-[11px] leading-4 text-encre">
                     C'est ton avis — les votes des membres s'affichent ici.
                   </span>
                 )}

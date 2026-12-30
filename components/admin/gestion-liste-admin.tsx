@@ -194,7 +194,7 @@ export function GestionListeAdmin({
             Rechercher un {libelleTerme}
           </span>
           <span className="relative mt-2 block">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-encre/50" aria-hidden />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-encre" aria-hidden />
             <input
               type="search"
               value={requete}
@@ -203,14 +203,14 @@ export function GestionListeAdmin({
                 setLimite(PAS_AFFICHAGE);
               }}
               placeholder="Un ou plusieurs mots, dans n'importe quel ordre — ex. : figma maquette"
-              className="w-full rounded-champ border border-bordure bg-gris/40 py-2.5 pl-10 pr-10 text-[14px] text-bleu outline-none transition placeholder:text-encre/40 focus:border-primaire/60 focus:bg-white"
+              className="w-full rounded-champ border border-bordure bg-gris/40 py-2.5 pl-10 pr-10 text-[14px] text-bleu outline-none transition placeholder:text-encre/80 focus:border-primaire/60 focus:bg-white"
             />
             {requete && (
               <button
                 type="button"
                 onClick={() => setRequete("")}
                 aria-label="Effacer la recherche"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-[7px]  not-italic p-1 text-encre/50 transition hover:bg-gris hover:text-encre"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-[7px]  not-italic p-1 text-encre transition hover:bg-gris hover:text-encre"
               >
                 <X className="size-4" aria-hidden />
               </button>

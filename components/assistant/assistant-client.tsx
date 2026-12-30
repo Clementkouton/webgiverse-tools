@@ -233,7 +233,7 @@ export function AssistantOnglets({
                     </span>
                   ) : (
                     <>
-                      <span className={restantes !== null && restantes <= 3 ? "font-semibold text-amber-600" : "text-gray-500"}>
+                      <span className={restantes !== null && restantes <= 3 ? "font-semibold text-amber-600" : "text-gray-600"}>
                         {quotaEpuise
                           ? "Quota mensuel atteint · plan Découverte"
                           : `${restantes} question${restantes !== 1 ? "s" : ""} restante${restantes !== 1 ? "s" : ""} ce mois-ci · plan Découverte`}
@@ -257,7 +257,7 @@ export function AssistantOnglets({
                       <p className="text-lg font-semibold text-gray-800">
                         Décrivez votre besoin, je vous propose les outils IA adaptés
                       </p>
-                      <p className="mt-1 text-sm text-gray-500">
+                      <p className="mt-1 text-sm text-gray-600">
                         Connectez-vous pour discuter — 10 questions offertes chaque mois.
                       </p>
                     </div>
@@ -384,7 +384,7 @@ export function AssistantOnglets({
                     <Send className="h-4.5 w-4.5" />
                   </button>
                 </div>
-                <p className="mt-2 text-center text-[11px] text-gray-400">
+                <p className="mt-2 text-center text-[11px] text-gray-600">
                   Entrée pour envoyer • Maj+Entrée pour une nouvelle ligne
                 </p>
               </div>

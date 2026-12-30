@@ -108,7 +108,7 @@ export default async function PageDesabonnement({
     <div className="flex min-h-screen flex-col bg-slate-50">
       <header className="bg-slate-900 px-6 py-4">
         <p className="text-lg font-bold text-white">Webgiverse</p>
-        <p className="text-xs text-slate-400">Newsletter</p>
+        <p className="text-xs text-slate-600">Newsletter</p>
       </header>
 
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center p-6">
@@ -137,7 +137,7 @@ export default async function PageDesabonnement({
               <h1 className="text-xl font-bold text-green-700">
                 Vous êtes désabonné(e)
               </h1>
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-gray-600">
                 Vous ne recevrez plus la newsletter
                 {abonne ? (
                   <>
@@ -157,7 +157,7 @@ export default async function PageDesabonnement({
           ) : !abonne ? (
             <>
               <h1 className="text-xl font-bold text-gray-900">Lien invalide</h1>
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-gray-600">
                 Ce lien de désabonnement est invalide ou n'existe plus.
               </p>
               <Link href="/" className="text-sm text-indigo-600 underline">
@@ -167,11 +167,11 @@ export default async function PageDesabonnement({
           ) : (
             <>
               <h1 className="text-xl font-bold text-gray-900">Se désabonner</h1>
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-gray-600">
                 E-mail concerné :{" "}
                 <strong className="text-gray-900">{abonne.email}</strong>
               </p>
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-gray-600">
                 Confirmez-vous que vous ne souhaitez plus recevoir la newsletter ?
               </p>
               <form action={confirmerDesabonnement} className="space-y-3">

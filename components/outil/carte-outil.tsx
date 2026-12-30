@@ -98,7 +98,7 @@ function CarteOutilView({ outil }: { outil: OutilCarte }) {
           </div>
         </div>
 
-        <p className="mb-4 line-clamp-3 text-sm text-encre/70">
+        <p className="mb-4 line-clamp-3 text-sm text-encre">
           {outil.description}
         </p>
 

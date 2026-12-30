@@ -272,7 +272,7 @@ export default async function PageMonEquipe({ searchParams }: Props) {
               <UserPlus className="mr-2 inline size-5 text-sky-500" aria-hidden />
               Attribuer un siège
             </p>
-            <p className="mt-1 text-[13px] leading-5 text-encre/70">
+            <p className="mt-1 text-[13px] leading-5 text-encre">
               Saisis l&apos;adresse e-mail d&apos;un compte Webgiverse existant
               — {membres.length}/{MAX_MEMBRES_EQUIPE} sièges utilisés.
             </p>
@@ -285,7 +285,7 @@ export default async function PageMonEquipe({ searchParams }: Props) {
                 name="email"
                 required
                 placeholder="prenom@domaine.com"
-                className="min-h-11 flex-1 rounded-champ border border-bordure bg-white px-4 text-[14px] text-encre placeholder:text-encre/40 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/30"
+                className="min-h-11 flex-1 rounded-champ border border-bordure bg-white px-4 text-[14px] text-encre placeholder:text-encre/80 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/30"
               />
               <Bouton type="submit" taille="sm">
                 <UserPlus aria-hidden /> Inviter
@@ -299,7 +299,7 @@ export default async function PageMonEquipe({ searchParams }: Props) {
               Membres de ton équipe ({membres.length})
             </p>
             {membres.length === 0 ? (
-              <p className="mt-3 text-[14px] leading-5 text-encre/70">
+              <p className="mt-3 text-[14px] leading-5 text-encre">
                 Aucun siège attribué pour le moment. Chaque membre garde ses
                 propres favoris et ses propres listes : seuls les avantages
                 Premium s&apos;activent pour lui aussi.
@@ -315,7 +315,7 @@ export default async function PageMonEquipe({ searchParams }: Props) {
                       <p className="truncate text-[14px] font-semibold text-encre">
                         {m.nom || m.email}
                       </p>
-                      <p className="truncate text-[13px] text-encre/60">
+                      <p className="truncate text-[13px] text-encre">
                         {m.nom ? `${m.email} · ` : ""}siège depuis le{" "}
                         {formatteurDate.format(m.depuis)}
                       </p>
@@ -352,7 +352,7 @@ export default async function PageMonEquipe({ searchParams }: Props) {
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-[13px] leading-5 text-encre/70">
+            <p className="mt-3 text-[13px] leading-5 text-encre">
               Chaque membre garde son compte et ses données personnelles : seuls
               les avantages Premium sont partagés. Un siège ne donne pas le
               droit de créer sa propre équipe.
@@ -373,7 +373,7 @@ export default async function PageMonEquipe({ searchParams }: Props) {
               {siegeActif.email ? (
                 <>
                   {" "}
-                  <span className="text-encre/70">({siegeActif.email})</span>
+                  <span className="text-encre">({siegeActif.email})</span>
                 </>
               ) : null}
               . Avantages actifs jusqu&apos;au{" "}
@@ -403,7 +403,7 @@ export default async function PageMonEquipe({ searchParams }: Props) {
             <p className="text-[15px] font-semibold text-encre">
               Quitter l&apos;équipe
             </p>
-            <p className="mt-1 text-[13px] leading-5 text-encre/70">
+            <p className="mt-1 text-[13px] leading-5 text-encre">
               Tu perdras les avantages Entreprise et repasseras au plan
               Découverte — tes favoris, tes listes et tes avis sont conservés.
             </p>
@@ -436,7 +436,7 @@ export default async function PageMonEquipe({ searchParams }: Props) {
                   <Crown className="size-5 text-sky-500" aria-hidden /> La gestion
               d&apos;équipe est réservée au plan Entreprise
             </p>
-            <p className="mx-auto mt-2 max-w-xl text-[14px] leading-5 text-encre/70">
+            <p className="mx-auto mt-2 max-w-xl text-[14px] leading-5 text-encre">
               Avec le plan Entreprise ($7,99/mois), tu offres jusqu&apos;à{" "}
               {MAX_MEMBRES_EQUIPE} sièges à ton équipe, ta famille ou tes
               clients : chaque membre profite des mêmes avantages que toi, avec

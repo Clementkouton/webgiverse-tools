@@ -225,7 +225,7 @@ export default async function PageMesNotes() {
                         <span className="inline-flex items-center gap-1 text-[12px] leading-4 text-encre">
                           <MonitorPlay className="size-3.5" aria-hidden /> Tutoriel suivi
                         </span>
-                        <span className="text-[12px] leading-4 text-encre/70">
+                        <span className="text-[12px] leading-4 text-encre">
                           mise à jour le {formateurDate.format(new Date(note.majLe))}
                         </span>
                       </div>

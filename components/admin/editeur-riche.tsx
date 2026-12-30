@@ -436,7 +436,7 @@ export function EditeurRiche({
           onBlur={synchroniser}
           onKeyUp={majActifs}
           onMouseUp={majActifs}
-          className="editeur-riche-zone contenu-article min-h-72 max-h-[520px] overflow-y-auto px-4 py-3.5 text-[15px] leading-7 text-bleu focus:outline-none empty:before:text-adm-gris-clair empty:before:content-[attr(data-placeholder)]"
+          className="editeur-riche-zone contenu-article min-h-72 max-h-[520px] overflow-y-auto px-4 py-3.5 text-[15px] leading-7 text-bleu focus:outline-none empty:before:text-adm-gris empty:before:content-[attr(data-placeholder)]"
         />
       </div>
 

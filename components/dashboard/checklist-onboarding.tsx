@@ -81,11 +81,11 @@ export function ChecklistOnboarding({ onboarding }: { onboarding: ResultatOnboar
               {item.fait ? (
                 <CheckCircle2 className="size-4.5 shrink-0 text-emerald-600" aria-hidden />
               ) : (
-                <CircleDashed className="size-4.5 shrink-0 text-encre/50" aria-hidden />
+                <CircleDashed className="size-4.5 shrink-0 text-encre" aria-hidden />
               )}
               <span
                 className={`min-w-0 flex-1 text-[13px] leading-4 ${
-                  item.fait ? "text-encre/70 line-through decoration-emerald-600/40" : "font-medium text-bleu"
+                  item.fait ? "text-encre line-through decoration-emerald-600/40" : "font-medium text-bleu"
                 }`}
               >
                 {item.libelle}

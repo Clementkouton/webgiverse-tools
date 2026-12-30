@@ -1382,7 +1382,7 @@ export default async function PageDashboard({
                           <button
                             type="submit"
                             aria-label={`Retirer ${item.tool.nom} de la liste`}
-                            className="grid size-8 shrink-0 place-items-center rounded-[7px]  not-italic text-encre/60 transition hover:bg-white hover:text-red-600"
+                            className="grid size-8 shrink-0 place-items-center rounded-[7px]  not-italic text-encre transition hover:bg-white hover:text-red-600"
                           >
                             <X className="size-4" aria-hidden />
                           </button>

@@ -188,7 +188,7 @@ export default async function PageSegmentsAdmin({
                               {membre.plan === "PRO" ? "Pro" : "Entreprise"}
                             </Badge>
                           ) : (
-                            <span className="text-[12px] text-adm-gris-clair">—</span>
+                            <span className="text-[12px] text-adm-gris">—</span>
                           )}
                         </td>
                         <td className="px-5 py-3.5 text-right">
@@ -209,7 +209,7 @@ export default async function PageSegmentsAdmin({
                               {membre.filleulsRecompenses > 1 ? "s" : ""}
                             </span>
                           ) : (
-                            <span className="text-[12px] text-adm-gris-clair">—</span>
+                            <span className="text-[12px] text-adm-gris">—</span>
                           )}
                         </td>
                       </tr>

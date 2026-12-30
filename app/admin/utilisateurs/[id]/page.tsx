@@ -115,7 +115,7 @@ export default async function PageFicheMembre({ params }: { params: Promise<{ id
     <div className="space-y-6">
       <Link
         href="/admin/utilisateurs"
-        className="inline-flex items-center text-sm text-slate-500 hover:text-slate-800"
+        className="inline-flex items-center text-sm text-slate-600 hover:text-slate-800"
       >
         ← Retour aux utilisateurs
       </Link>
@@ -134,7 +134,7 @@ export default async function PageFicheMembre({ params }: { params: Promise<{ id
             )}
             <div>
               <h1 className="text-xl font-bold text-slate-900">{membre.name ?? "Sans nom"}</h1>
-              <p className="text-sm text-slate-500">{membre.email}</p>
+              <p className="text-sm text-slate-600">{membre.email}</p>
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 {membre.role === "ADMIN" ? (
                   <span className="rounded-[7px] -skew-x-[18deg] not-italic bg-violet-100 px-2.5 py-0.5 text-xs font-medium text-violet-700">
@@ -147,13 +147,13 @@ export default async function PageFicheMembre({ params }: { params: Promise<{ id
                 )}
                 <BadgeStatut statut={membre.statut} />
                 {membre.id === monId && (
-                  <span className="text-xs text-slate-400">C'est ton compte 👋</span>
+                  <span className="text-xs text-slate-600">C'est ton compte 👋</span>
                 )}
               </div>
             </div>
           </div>
 
-          <div className="space-y-1 text-right text-xs text-slate-500">
+          <div className="space-y-1 text-right text-xs text-slate-600">
             <p>Inscrit le {dateFr(membre.createdAt)}</p>
             {membre.refCode && (
               <p>
@@ -167,7 +167,7 @@ export default async function PageFicheMembre({ params }: { params: Promise<{ id
 
       {/* Gestion du compte */}
       <div className="rounded-xl border border-slate-200 bg-white p-6">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-600">
           Gestion du compte
         </h2>
         <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -271,12 +271,12 @@ export default async function PageFicheMembre({ params }: { params: Promise<{ id
           )}
 
           {protege && !peutRendreAdmin && !peutRetirerAdmin && (
-            <p className="text-xs text-slate-400">Aucune action disponible sur ce compte.</p>
+            <p className="text-xs text-slate-600">Aucune action disponible sur ce compte.</p>
           )}
         </div>
 
         {(membre.statut === "SUSPENDU" || membre.statut === "BANNI") && (
-          <p className="mt-3 text-xs text-slate-500">
+          <p className="mt-3 text-xs text-slate-600">
             {membre.statut === "SUSPENDU" ? "Suspendu" : "Banni"}.
           </p>
         )}
@@ -294,7 +294,7 @@ export default async function PageFicheMembre({ params }: { params: Promise<{ id
         ].map((carte) => (
           <div key={carte.label} className="rounded-xl border border-slate-200 bg-white p-4 text-center">
             <p className="text-2xl font-bold text-slate-900">{carte.valeur}</p>
-            <p className="mt-1 text-xs text-slate-500">{carte.label}</p>
+            <p className="mt-1 text-xs text-slate-600">{carte.label}</p>
           </div>
         ))}
       </div>
@@ -302,22 +302,22 @@ export default async function PageFicheMembre({ params }: { params: Promise<{ id
       {/* Abonnement + paiements */}
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="rounded-xl border border-slate-200 bg-white p-6">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Abonnement</h2>
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-600">Abonnement</h2>
           {membre.abonnement ? (
             <div className="mt-3 space-y-1 text-sm">
               <p className="text-lg font-semibold text-slate-900">
                 {membre.abonnement.plan ?? "Plan inconnu"}
               </p>
               <p className="text-slate-600">Statut : {membre.abonnement.statut}</p>
-              <p className="text-slate-500">Expire le {dateFr(membre.abonnement.expireLe)}</p>
+              <p className="text-slate-600">Expire le {dateFr(membre.abonnement.expireLe)}</p>
             </div>
           ) : (
-            <p className="mt-3 text-sm text-slate-400">Aucun abonnement.</p>
+            <p className="mt-3 text-sm text-slate-600">Aucun abonnement.</p>
           )}
         </div>
 
         <div className="rounded-xl border border-slate-200 bg-white p-6">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-600">
             Paiements récents
           </h2>
           {membre.paiements.length > 0 ? (
@@ -332,27 +332,27 @@ export default async function PageFicheMembre({ params }: { params: Promise<{ id
               ))}
             </ul>
           ) : (
-            <p className="mt-3 text-sm text-slate-400">Aucun paiement enregistré.</p>
+            <p className="mt-3 text-sm text-slate-600">Aucun paiement enregistré.</p>
           )}
         </div>
       </div>
 
       {/* Profil déclaré */}
       <div className="rounded-xl border border-slate-200 bg-white p-6">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-600">
           Profil déclaré
         </h2>
         <dl className="mt-3 grid gap-3 sm:grid-cols-3">
           <div>
-            <dt className="text-xs text-slate-500">Objectif</dt>
+            <dt className="text-xs text-slate-600">Objectif</dt>
             <dd className="text-sm text-slate-800">{membre.objectif ?? "—"}</dd>
           </div>
           <div>
-            <dt className="text-xs text-slate-500">Niveau</dt>
+            <dt className="text-xs text-slate-600">Niveau</dt>
             <dd className="text-sm text-slate-800">{membre.niveau ?? "—"}</dd>
           </div>
           <div>
-            <dt className="text-xs text-slate-500">Budget</dt>
+            <dt className="text-xs text-slate-600">Budget</dt>
             <dd className="text-sm text-slate-800">{membre.budget ?? "—"}</dd>
           </div>
         </dl>
@@ -360,25 +360,25 @@ export default async function PageFicheMembre({ params }: { params: Promise<{ id
 
       {/* Parrainage */}
       <div className="rounded-xl border border-slate-200 bg-white p-6">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Parrainage</h2>
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-600">Parrainage</h2>
         <div className="mt-3 grid gap-6 lg:grid-cols-2">
           <div>
-            <p className="text-xs font-medium text-slate-500">Parrainé par</p>
+            <p className="text-xs font-medium text-slate-600">Parrainé par</p>
             {membre.parrainePar ? (
               <Link
                 href={`/admin/utilisateurs/${membre.parrainePar.id}`}
                 className="mt-1 block text-sm text-indigo-600 hover:underline"
               >
                 {membre.parrainePar.name ?? membre.parrainePar.email}{" "}
-                <span className="text-slate-400">({membre.parrainePar.email})</span>
+                <span className="text-slate-600">({membre.parrainePar.email})</span>
               </Link>
             ) : (
-              <p className="mt-1 text-sm text-slate-400">Aucun parrain.</p>
+              <p className="mt-1 text-sm text-slate-600">Aucun parrain.</p>
             )}
           </div>
 
           <div>
-            <p className="text-xs font-medium text-slate-500">Filleuls ({membre.filleuls.length})</p>
+            <p className="text-xs font-medium text-slate-600">Filleuls ({membre.filleuls.length})</p>
             {membre.filleuls.length > 0 ? (
               <ul className="mt-1 space-y-2">
                 {membre.filleuls.map((filleul) => (
@@ -399,7 +399,7 @@ export default async function PageFicheMembre({ params }: { params: Promise<{ id
                 ))}
               </ul>
             ) : (
-              <p className="mt-1 text-sm text-slate-400">Aucun filleul.</p>
+              <p className="mt-1 text-sm text-slate-600">Aucun filleul.</p>
             )}
           </div>
         </div>
@@ -407,7 +407,7 @@ export default async function PageFicheMembre({ params }: { params: Promise<{ id
 
       {/* Notes internes des admins */}
       <div className="rounded-xl border border-slate-200 bg-white p-6">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-600">
           Notes internes ({membre.notes.length})
         </h2>
 
@@ -432,7 +432,7 @@ export default async function PageFicheMembre({ params }: { params: Promise<{ id
           {membre.notes.map((note) => (
             <li key={note.id} className="rounded-lg bg-slate-50 p-3">
               <p className="text-sm text-slate-800">{note.contenu}</p>
-              <div className="mt-1 flex items-center justify-between gap-2 text-xs text-slate-500">
+              <div className="mt-1 flex items-center justify-between gap-2 text-xs text-slate-600">
                 <span>{dateHeureFr(note.creeLe)}</span>
                 <form action={supprimerNoteMembreFormulaire}>
                   <input type="hidden" name="noteId" value={note.id} />
@@ -444,7 +444,7 @@ export default async function PageFicheMembre({ params }: { params: Promise<{ id
             </li>
           ))}
           {membre.notes.length === 0 && (
-            <li className="text-sm text-slate-400">Aucune note pour le moment.</li>
+            <li className="text-sm text-slate-600">Aucune note pour le moment.</li>
           )}
         </ul>
       </div>

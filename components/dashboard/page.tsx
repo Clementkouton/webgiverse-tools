@@ -80,19 +80,19 @@ export default async function PageParrainage() {
       {/* ── Statistiques ────────────────────────────────────────── */}
       <section aria-label="Tes statistiques de parrainage" className="mt-6 grid gap-4 sm:grid-cols-3">
         <Carte className="animate-apparition-haut delai-1 p-5">
-          <p className="flex items-center gap-1.5 text-[12px] leading-4 font-bold uppercase tracking-wide text-encre/70">
+          <p className="flex items-center gap-1.5 text-[12px] leading-4 font-bold uppercase tracking-wide text-encre">
             <Gift className="size-3.5 text-sky-500" aria-hidden /> Filleuls inscrits
           </p>
           <p className="mt-2 font-titre text-[26px] leading-8 font-bold text-bleu">{stats.total}</p>
         </Carte>
         <Carte className="animate-apparition-haut delai-2 p-5">
-          <p className="flex items-center gap-1.5 text-[12px] leading-4 font-bold uppercase tracking-wide text-encre/70">
+          <p className="flex items-center gap-1.5 text-[12px] leading-4 font-bold uppercase tracking-wide text-encre">
             <PartyPopper className="size-3.5 text-emerald-600" aria-hidden /> Mois offerts gagnés
           </p>
           <p className="mt-2 font-titre text-[26px] leading-8 font-bold text-bleu">{stats.recompenses}</p>
         </Carte>
         <Carte className="animate-apparition-haut delai-3 p-5">
-          <p className="flex items-center gap-1.5 text-[12px] leading-4 font-bold uppercase tracking-wide text-encre/70">
+          <p className="flex items-center gap-1.5 text-[12px] leading-4 font-bold uppercase tracking-wide text-encre">
             <Hourglass className="size-3.5 text-amber-600" aria-hidden /> En attente d'abonnement
           </p>
           <p className="mt-2 font-titre text-[26px] leading-8 font-bold text-bleu">{stats.enAttente}</p>
@@ -136,7 +136,7 @@ export default async function PageParrainage() {
                 <span className="min-w-0 flex-1 truncate text-[13px] leading-4 font-semibold text-bleu">
                   {f.nom}
                 </span>
-                <span className="text-[11px] leading-4 text-encre/60">
+                <span className="text-[11px] leading-4 text-encre">
                   Inscrit le {formateurDate.format(f.creeLe)}
                 </span>
                 <span

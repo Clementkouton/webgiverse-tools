@@ -19,7 +19,7 @@ export default async function PagePopulaires() {
     <div className="mx-auto w-full max-w-7xl px-4 py-12">
       <header className="mb-10">
         <h1 className="font-titre text-h2 text-encre">Outils populaires</h1>
-        <p className="mt-2 max-w-2xl text-encre/70">
+        <p className="mt-2 max-w-2xl text-encre">
           Le classement des outils les plus recommandés par la communauté
           Webgiverse. Connecte-toi et recommande tes outils préférés pour les
           faire monter !
@@ -33,7 +33,7 @@ export default async function PagePopulaires() {
       </header>
 
       {outils.length === 0 ? (
-        <p className="rounded-carte border border-bordure bg-gris p-8 text-center text-encre/70">
+        <p className="rounded-carte border border-bordure bg-gris p-8 text-center text-encre">
           Aucun outil publié pour le moment.
         </p>
       ) : (

@@ -31,7 +31,7 @@ export default function ExigeConnexion({ suite, titre, message }: Props) {
           <h1 className="font-titre text-h2 text-encre">
             {titre ?? "Espace réservé aux membres"}
           </h1>
-          <p className="mt-2 text-sm text-encre/70">
+          <p className="mt-2 text-sm text-encre">
             {message ??
               "Connectez-vous d'abord pour accéder à cette page. Vous n'avez pas encore de compte ? L'inscription est gratuite."}
           </p>

@@ -180,11 +180,11 @@ export default function ClocheNotifications() {
 
           <div className="max-h-[min(420px,60vh)] overflow-y-auto">
             {premierChargement ? (
-              <p className="px-4 py-6 text-center text-[13px] text-encre/60">
+              <p className="px-4 py-6 text-center text-[13px] text-encre">
                 Chargement…
               </p>
             ) : items.length === 0 ? (
-              <p className="px-4 py-6 text-center text-[13px] text-encre/60">
+              <p className="px-4 py-6 text-center text-[13px] text-encre">
                 Aucune notification pour l'instant — reviens vite, il se passe
                 toujours quelque chose sur Webgiverse ! 🎉
               </p>
@@ -206,16 +206,16 @@ export default function ClocheNotifications() {
                     <span className="flex items-baseline justify-between gap-2">
                       <span
                         className={`text-[13px] leading-5 ${
-                          item.lue ? "font-semibold text-encre/80" : "font-bold text-bleu"
+                          item.lue ? "font-semibold text-encre" : "font-bold text-bleu"
                         }`}
                       >
                         {item.titre}
                       </span>
-                      <span className="shrink-0 text-[11px] leading-4 text-encre/50">
+                      <span className="shrink-0 text-[11px] leading-4 text-encre">
                         {tempsEcoule(item.creeLe)}
                       </span>
                     </span>
-                    <span className="mt-0.5 block text-[12px] leading-4 text-encre/70">
+                    <span className="mt-0.5 block text-[12px] leading-4 text-encre">
                       {item.message}
                     </span>
                   </span>
