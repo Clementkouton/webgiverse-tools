@@ -174,7 +174,7 @@ export default async function PageOutils({ searchParams }: { searchParams: Param
     "text-xs font-semibold uppercase tracking-wide text-gray-600";
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-10 lg:py-14">
+    <div className="conteneur-page py-10 lg:py-14">
       {/* ---------- En-tête ---------- */}
       <header className="max-w-2xl">
         <h1 className="font-titre text-[28px] font-semibold text-encre sm:text-h2">
