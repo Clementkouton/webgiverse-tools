@@ -23,7 +23,7 @@ export async function VueAnnuaire({ titre, sousTitre, filtres, icone, base }: {
 }) {
   const { outils, total, page, pages } = await listerOutils(filtres);
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 lg:py-14">
+    <div className="conteneur-page py-10 lg:py-14">
       <div className="flex items-center gap-4">
         {icone && <IconeCategorie nom={icone} className="size-10 shrink-0 text-sky-500" />}
         <div>

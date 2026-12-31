@@ -36,7 +36,7 @@ export function Comparateur({ outils }: { outils: (CarteOutil & { langues?: stri
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 lg:py-14">
+    <div className="conteneur-page py-10 lg:py-14">
       <h1 className="text-[30px] leading-9 font-semibold sm:text-h2">Comparer des outils</h1>
       <p className="mesure mt-2 text-encre">Ajoute deux ou trois outils pour les voir côte à côte.</p>
 
