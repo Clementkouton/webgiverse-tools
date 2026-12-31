@@ -1,9 +1,12 @@
 // components/ui/badge.tsx
+// Lot 97 — REFONTE VISUELLE 21st.dev / shadcn : pastilles DROITES en
+// forme de pilule (fini le skew), mêmes couleurs de charte, même API
+// (variante) — aucun appelant à modifier.
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  "inline-flex items-center gap-1 rounded-[7px] -skew-x-[18deg] not-italic border px-2.5 py-0.5 text-[12px] leading-4 font-medium",
+  "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[12px] leading-4 font-medium",
   {
     variants: {
       variante: {
