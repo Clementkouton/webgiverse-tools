@@ -127,7 +127,7 @@ export default async function PageTarifs() {
       : null;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 lg:py-14">
+    <div className="conteneur-page py-10 lg:py-14">
       <script
         type="application/ld+json"
         // Lot 84 — le « < » est échappé en \u003c (même protection que la
