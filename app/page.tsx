@@ -170,7 +170,7 @@ export default async function Accueil() {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD_ACCUEIL) }}
         />
-        <div className="mx-auto max-w-7xl px-4 py-14 text-center lg:py-20">
+        <div className="conteneur-page py-14 text-center lg:py-20">
           <h1 className="mx-auto max-w-215 text-[34px] leading-[42px] font-bold tracking-tight sm:text-h1">
             Trouve le <span className="texte-accent">bon outil IA</span> pour ton projet
           </h1>
@@ -240,7 +240,7 @@ export default async function Accueil() {
           Lot 15 : section masquée si la base n'a pas répondu. */}
       {categories.length > 0 && (
       <section className="bg-white py-14 lg:py-18">
-        <div className="mx-auto max-w-7xl px-4">
+        <div className="conteneur-page">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <TitreSection>Parcourir par catégorie</TitreSection>
               <Link href="/categories" className="inline-flex min-h-11 items-center gap-1 text-[15px] leading-5 font-semibold text-sky-500 hover:underline">
@@ -266,7 +266,7 @@ export default async function Accueil() {
           la base n'a pas répondu. ─────────────────────────────── */}
       {enAvant.length > 0 && (
       <section className="py-14 lg:py-18">
-        <div className="mx-auto max-w-7xl px-4">
+        <div className="conteneur-page">
           <div className="mb-6 flex flex-wrap items-center gap-3">
             <TitreSection>À la une</TitreSection>
             <Badge variante="magenta"><Star aria-hidden /> Sélection</Badge>
@@ -281,7 +281,7 @@ export default async function Accueil() {
       {/* ── Nouveautés — Lot 15 : masquée si la base n'a pas répondu ─ */}
       {nouveautes.outils.length > 0 && (
       <section className="bg-white py-14 lg:py-18">
-        <div className="mx-auto max-w-7xl px-4">
+        <div className="conteneur-page">
           <div className="mb-6 flex items-end justify-between gap-4">
             <TitreSection>Nouveautés</TitreSection>
               <Link href="/outils" className="inline-flex min-h-11 items-center gap-1 text-[15px] leading-5 font-semibold text-sky-500 hover:underline">
@@ -303,7 +303,7 @@ export default async function Accueil() {
           Lot 15 : section masquée si la base n'a pas répondu. */}
       {tutoriels.length > 0 && (
       <section className="py-14 lg:py-18">
-        <div className="mx-auto max-w-7xl px-4">
+        <div className="conteneur-page">
           <div className="relative overflow-hidden rounded-carte bg-bleu p-6 shadow-carte sm:p-10">
             <div className="relative">
               <div className="flex flex-wrap items-end justify-between gap-4">
@@ -358,7 +358,7 @@ export default async function Accueil() {
           Section masquée si la base n'a pas répondu ou est vide. ── */}
       {promptsVedettes.length > 0 && (
       <section className="py-14 lg:py-18">
-        <div className="mx-auto max-w-7xl px-4">
+        <div className="conteneur-page">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
               <TitreSection>Des prompts prêts à l&apos;emploi</TitreSection>
@@ -389,7 +389,7 @@ export default async function Accueil() {
           répondu ou est vide. ────────────────────────────────── */}
       {skillsVedettes.length > 0 && (
       <section className="bg-white py-14 lg:py-18">
-        <div className="mx-auto max-w-7xl px-4">
+        <div className="conteneur-page">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
               <TitreSection>Des skills IA prêtes à installer</TitreSection>
@@ -415,7 +415,7 @@ export default async function Accueil() {
 
       {/* ── Témoignages ──────────────────────────────────────── */}
       <section className="bg-white py-14 lg:py-18">
-        <div className="mx-auto max-w-7xl px-4">
+        <div className="conteneur-page">
           <TitreSection>Ils ont trouvé leur outil sur Webgiverse</TitreSection>
           <p className="mesure mt-2 mb-8 text-encre">
             Freelances, étudiants et entrepreneurs francophones gagnent du temps chaque semaine.
@@ -463,7 +463,7 @@ export default async function Accueil() {
 
       {/* ── L'actu IA du jour ────────────────────────────────── */}
       <section className="bg-white py-14 lg:py-18">
-        <div className="mx-auto max-w-7xl px-4">
+        <div className="conteneur-page">
           <TitreSection>L'actu IA du jour</TitreSection>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {ACTU.map((a) => (
@@ -483,7 +483,7 @@ export default async function Accueil() {
 
       {/* ── Derniers articles du blog ────────────────────────── */}
       <section className="py-14 lg:py-18">
-        <div className="mx-auto max-w-7xl px-4">
+        <div className="conteneur-page">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <TitreSection>Derniers articles du blog</TitreSection>
             <Link href="/blog" className="inline-flex min-h-11 items-center gap-1 text-[15px] leading-5 font-semibold text-sky-500 hover:underline">
