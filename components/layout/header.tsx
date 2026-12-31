@@ -11,15 +11,18 @@
 //      barre (position absolue centrée).
 //   3. CORRECTIF « TITRE MASQUÉ » : la barre est sticky DANS le flux
 //      → elle ne recouvre plus jamais le contenu des pages.
-// ⚠️ Fichier COMPLET : remplace TOUT le contenu de ton header.tsx.
+// Lot 101 — le menu mobile n'est plus un panneau déroulant sous la
+// barre : le hamburger (et le bouton flottant en bas à droite)
+// ouvrent le même « Sheet » glissant (menu-flottant.tsx).
 // ─────────────────────────────────────────────────────────────────
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, X, Sparkles } from "lucide-react";
+import { ChevronDown, Menu, Sparkles } from "lucide-react";
 import { LienLogo } from "@/components/commun/logo";
 import { Bouton } from "@/components/ui/bouton";
+import { useMenuFlottant } from "@/components/layout/menu-flottant";
 
 const LIENS_ANNUAIRE = [
   { href: "/outils", label: "Outils IA" },
@@ -42,7 +45,6 @@ const BASES_ANNUAIRE = [
 ];
 
 export function Header() {
-  const [menuOuvert, setMenuOuvert] = useState(false);
   // Lot 40 — remplace le <details> du menu Annuaire
   const [annuaireOuvert, setAnnuaireOuvert] = useState(false);
   const [connecte, setConnecte] = useState(false);
@@ -50,6 +52,8 @@ export function Header() {
   const chemin = usePathname();
   // Lot 40 — repère du bloc Annuaire pour détecter les clics extérieurs
   const blocAnnuaireRef = useRef<HTMLDivElement | null>(null);
+  // Lot 101 — le hamburger ouvre le panneau Sheet du menu flottant
+  const { ouvrir } = useMenuFlottant();
 
   useEffect(() => {
     fetch("/api/auth/session").then((r) => r.json())
@@ -70,7 +74,6 @@ export function Header() {
     function toucheEchap(e: KeyboardEvent) {
       if (e.key === "Escape") {
         setAnnuaireOuvert(false);
-        setMenuOuvert(false);
       }
     }
     document.addEventListener("mousedown", clicExterieur);
@@ -84,7 +87,6 @@ export function Header() {
   // ── Lot 40 · changement de page → tout se referme ───────────────────
   useEffect(() => {
     setAnnuaireOuvert(false);
-    setMenuOuvert(false);
   }, [chemin]);
 
   // ── Navigation unique dans le Dashboard ET la Console Admin ──────────
@@ -184,58 +186,16 @@ export function Header() {
           <Bouton taille="sm" asChild>
             <Link href={hrefEspace}>{libelleEspace}</Link>
           </Bouton>
-          <button className="grid size-11 place-items-center rounded-[7px]  not-italic text-bleu hover:bg-sky-500/10 lg:hidden"
-            aria-expanded={menuOuvert} aria-label={menuOuvert ? "Fermer le menu" : "Ouvrir le menu"}
-            onClick={() => setMenuOuvert((v) => !v)}>
-            {menuOuvert ? <X className="size-5" /> : <Menu className="size-5" />}
+          <button
+            className="grid size-11 place-items-center rounded-[7px]  not-italic text-bleu hover:bg-sky-500/10 lg:hidden"
+            aria-haspopup="dialog"
+            aria-label="Ouvrir le menu"
+            onClick={ouvrir}
+          >
+            <Menu className="size-5" />
           </button>
         </div>
       </div>
-
-      {/* Menu mobile — mêmes priorités que le desktop : l'annuaire est
-          regroupé sous son étiquette, puis les vitrines (Prompts IA,
-          Tutoriels, Skills) et Premium. */}
-      {menuOuvert && (
-        <nav className="border-t border-bordure bg-white px-4 py-4 lg:hidden" aria-label="Navigation mobile">
-          <p className="px-3 pb-1 text-[12px] leading-4 font-semibold tracking-wide text-encre uppercase hover:bg-sky-500/10" >
-            Annuaire
-          </p>
-          <ul className="grid gap-1">
-            {LIENS_ANNUAIRE.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} onClick={() => setMenuOuvert(false)}
-                  className="block rounded-champ px-3 py-2.5 text-[16px] leading-6 font-medium text-bleu hover:bg-gris hover:text-sky-500 hover:bg-sky-500/10">{l.label}</Link>
-              </li>
-            ))}
-            <li aria-hidden className="my-2 border-t border-bordure hover:bg-gris " />
-            <li>
-              <Link href="/prompts" onClick={() => setMenuOuvert(false)}
-                className="block rounded-champ px-3 py-2.5 text-[16px] leading-6 font-semibold text-bleu hover:bg-gris hover:text-sky-500 hover:bg-sky-500/10 ">
-                Prompts IA
-              </Link>
-            </li>
-            <li>
-              <Link href="/tutoriels" onClick={() => setMenuOuvert(false)}
-                className="block rounded-champ px-3 py-2.5 text-[16px] leading-6 font-medium text-bleu hover:bg-gris hover:text-sky-500 hover:bg-sky-500/10">
-                Tutoriels
-              </Link>
-            </li>
-            <li>
-              <Link href="/skills" onClick={() => setMenuOuvert(false)}
-                className="flex items-center gap-2 rounded-champ px-3 py-2.5 text-[16px] leading-6 font-semibold text-bleu hover:bg-gris hover:text-sky-500 hover:bg-sky-500/10 ">
-                <Sparkles className="size-4" aria-hidden /> Skills
-                <span className="rounded-[7px]  not-italic bg-sky-500/10 px-2 py-0.5 text-[11px] leading-4 font-bold ">Premium</span>
-              </Link>
-            </li>
-            <li>
-              <Link href="/tarifs" onClick={() => setMenuOuvert(false)}
-                className="flex items-center gap-2 rounded-champ px-3 py-2.5 text-[16px] leading-6 font-semibold text-bleu hover:bg-gris hover:text-sky-500 hover:bg-sky-500/10">
-                <Sparkles className="size-4" aria-hidden /> Passer Premium
-              </Link>
-            </li>
-          </ul>
-        </nav>
-      )}
     </header>
   );
 }

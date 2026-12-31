@@ -228,6 +228,101 @@
 }
 
 
+/* ══════════════════════════════════════════════════════════════════
+   LOT 101 — CONTENEUR STANDARD DES PAGES PUBLIQUES (.conteneur-page)
+   Demande : « augmente le padding de toutes les autres pages comme
+   sur la page À-propos ». Le look « À-propos » vient de mx-40 :
+   160 px de marge de chaque côté à partir de 1280 px. Cette classe
+   le reproduit partout, en version responsive (padding progressif,
+   jamais de largeur négative sur mobile) :
+     · < 640 px   : 16 px de chaque côté (mobile)
+     · ≥ 640 px   : 32 px
+     · ≥ 1024 px  : 64 px
+     · ≥ 1280 px  : 160 px — identique au mx-40 d'À-propos
+   ══════════════════════════════════════════════════════════════════ */
+
+.conteneur-page {
+    margin-inline: auto;
+    width: 100%;
+    padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+    .conteneur-page {
+        padding-inline: 2rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .conteneur-page {
+        padding-inline: 4rem;
+    }
+}
+
+@media (min-width: 1280px) {
+    .conteneur-page {
+        padding-inline: 10rem;
+    }
+}
+
+
+/* ── Lot 101 — animations du menu flottant (composant Sheet) ─────
+   Le voile apparaît en fondu, le panneau glisse depuis son bord.
+   « forwards » sur les sorties : le panneau reste hors écran pendant
+   que Radix attend la fin de l'animation avant de démonter.
+   prefers-reduced-motion (voir @layer base) réduit tout à 0.01 ms. */
+
+@keyframes feuille-fondu {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes feuille-estompe {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+}
+
+@keyframes feuille-entrer-droite {
+    from { transform: translateX(100%); }
+    to   { transform: translateX(0); }
+}
+
+@keyframes feuille-sortir-droite {
+    from { transform: translateX(0); }
+    to   { transform: translateX(100%); }
+}
+
+@keyframes feuille-entrer-gauche {
+    from { transform: translateX(-100%); }
+    to   { transform: translateX(0); }
+}
+
+@keyframes feuille-sortir-gauche {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-100%); }
+}
+
+@keyframes feuille-entrer-haut {
+    from { transform: translateY(-100%); }
+    to   { transform: translateY(0); }
+}
+
+@keyframes feuille-sortir-haut {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-100%); }
+}
+
+@keyframes feuille-entrer-bas {
+    from { transform: translateY(100%); }
+    to   { transform: translateY(0); }
+}
+
+@keyframes feuille-sortir-bas {
+    from { transform: translateY(0); }
+    to   { transform: translateY(100%); }
+}
+
+
 /* ── Classes utilitaires d'animation ───────────────────────────── */
 
 .animer-apparaitre {

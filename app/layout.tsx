@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { PiedSite } from "@/components/layout/pied-site";
 import { BandeauImpersonation } from "@/components/auth/bandeau-impersonation";
+import { FournisseurMenuFlottant } from "@/components/layout/menu-flottant";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -32,20 +33,25 @@ export default function LayoutRacine({ children }: { children: React.ReactNode }
   return (
     <html lang="fr" className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <body className="flex min-h-screen flex-col">
-        {/* Lot 35 — bandeau rouge « Session support » (impersonation) :
-            s'affiche uniquement quand un admin navigue en tant qu'un
-            membre, sur tout le site. Invisible sinon (zéro rendu). */}
-        <BandeauImpersonation />
-        <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-60 focus:rounded-[7px]  not-italic focus:bg-bleu focus:px-4 focus:py-2 focus:text-white">
-          Aller au contenu
-        </a>
-        <Header />
-        <main id="contenu" className="flex-1">{children}</main>
-        {/* Footer du site masqué automatiquement dans l'espace Dashboard
-            (le dashboard affiche son propre footer : pied-dashboard.tsx) */}
-        <PiedSite>
-          <Footer />
-        </PiedSite>
+        {/* Lot 101 — fournisseur du menu flottant : bouton rond en bas à
+            droite + panneau « Sheet » glissant, partagés par tout le site
+            (le hamburger du header ouvre le même panneau). */}
+        <FournisseurMenuFlottant>
+          {/* Lot 35 — bandeau rouge « Session support » (impersonation) :
+              s'affiche uniquement quand un admin navigue en tant qu'un
+              membre, sur tout le site. Invisible sinon (zéro rendu). */}
+          <BandeauImpersonation />
+          <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-60 focus:rounded-[7px]  not-italic focus:bg-bleu focus:px-4 focus:py-2 focus:text-white">
+            Aller au contenu
+          </a>
+          <Header />
+          <main id="contenu" className="flex-1">{children}</main>
+          {/* Footer du site masqué automatiquement dans l'espace Dashboard
+              (le dashboard affiche son propre footer : pied-dashboard.tsx) */}
+          <PiedSite>
+            <Footer />
+          </PiedSite>
+        </FournisseurMenuFlottant>
       </body>
     </html>
   );
