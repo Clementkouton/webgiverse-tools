@@ -1,4 +1,4 @@
-﻿﻿// app/blog/page.tsx
+﻿// app/blog/page.tsx
 // ─────────────────────────────────────────────────────────────────
 // Lot 87 — LE BLOG DEVIENT PROFESSIONNELLEMENT RESPONSIVE et
 // accueille LES 4 SÉRIES WEBGIVERSE.
@@ -47,7 +47,7 @@ export default async function PageBlog() {
     <>
       {/* ── Héros ───────────────────────────────────────────────── */}
       <section className="hero-verre border-b border-bordure">
-        <div className="mx-auto max-w-7xl px-4 py-12 text-center lg:py-16">
+        <div className="conteneur-page py-12 text-center lg:py-16">
           <p className="text-[13px] font-semibold tracking-wide text-sky-500 uppercase">
             Webgiverse
           </p>
@@ -61,7 +61,7 @@ export default async function PageBlog() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-12 lg:py-16">
+      <div className="conteneur-page py-12 lg:py-16">
         {/* ── Les 4 séries Webgiverse ─────────────────────────────── */}
         <section aria-labelledby="titres-series">
           <div className="flex flex-wrap items-end justify-between gap-3">

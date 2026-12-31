@@ -92,7 +92,7 @@ export default async function PageListePublique({ params }: Props) {
   }));
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-12">
+    <div className="conteneur-page py-12">
       {/* Lot 55 — compteur de vues (invisible, 1 max par mois et par navigateur) */}
       <CompteurVuesListe listeId={liste.id} />
 

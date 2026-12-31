@@ -27,7 +27,7 @@ export default async function PageCategories() {
     <>
       {/* ── Héros ───────────────────────────────────────────────── */}
       <section className="hero-verre border-b border-bordure">
-        <div className="mx-auto max-w-7xl px-4 py-12 text-center lg:py-16">
+        <div className="conteneur-page py-12 text-center lg:py-16">
           <p className="inline-flex items-center gap-2 rounded-[7px]  not-italic border border-sky-500/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
             Annuaire Webgiverse
           </p>
@@ -53,7 +53,7 @@ export default async function PageCategories() {
       </section>
 
       {/* ── Grille des catégories ───────────────────────────────── */}
-      <div className="mx-auto max-w-7xl px-4 py-12 lg:py-14">
+      <div className="conteneur-page py-12 lg:py-14">
         <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4">
           {categories.map((c) => (
             <Link
