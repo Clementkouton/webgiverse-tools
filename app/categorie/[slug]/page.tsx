@@ -48,7 +48,7 @@ export default async function PageCategorie({ params }: { params: Promise<{ slug
     <>
       {/* ── Héros de catégorie (style Aixploria) ───────────────── */}
       <section className="hero-verre border-b border-bordure">
-        <div className="mx-auto max-w-7xl px-4 py-12 text-center lg:py-16">
+        <div className="conteneur-page py-12 text-center lg:py-16">
           <p className="inline-flex items-center gap-2 rounded-[7px]  not-italic border border-sky-500/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
             <IconeCategorie nom={categorie.icone} className="size-4" />
             Catégorie Webgiverse
@@ -80,7 +80,7 @@ export default async function PageCategorie({ params }: { params: Promise<{ slug
 
       {/* ── Navigation croisée : toutes les catégories en pastilles ── */}
       <nav aria-label="Toutes les catégories" className="border-b border-bordure bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-6">
+        <div className="conteneur-page py-6">
           <ul className="flex flex-wrap justify-center gap-2">
             {categories.map((c) => (
               <li key={c.slug}>
@@ -105,7 +105,7 @@ export default async function PageCategorie({ params }: { params: Promise<{ slug
       </nav>
 
       {/* ── Grille des outils de la catégorie ──────────────────── */}
-      <div className="mx-auto max-w-7xl px-4 py-12 lg:py-14">
+      <div className="conteneur-page py-12 lg:py-14">
         {outils.length ? (
           <>
             <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4">

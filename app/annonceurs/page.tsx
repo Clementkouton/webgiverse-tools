@@ -92,7 +92,7 @@ export default async function PageAnnonceurs() {
     <>
       {/* ── Hero ─────────────────────────────────────────────── */}
       <section className="hero-verre border-b border-bordure">
-        <div className="mx-auto max-w-7xl px-4 py-16 text-center lg:py-20">
+        <div className="conteneur-page py-16 text-center lg:py-20">
           <Badge variante="source"><Megaphone aria-hidden /> Espace annonceurs</Badge>
           <h1 className="mx-auto mt-4 max-w-[860px] text-[34px] leading-[42px] font-bold tracking-tight sm:text-h1">
             Ton outil IA, <span className="texte-accent">devant les bonnes personnes</span>
@@ -123,7 +123,7 @@ export default async function PageAnnonceurs() {
 
       {/* ── Pourquoi annoncer ────────────────────────────────── */}
       <section className="py-14 lg:py-18">
-        <div className="mx-auto max-w-7xl px-4">
+        <div className="conteneur-page">
           <h2 className="text-[26px] leading-8 font-semibold sm:text-h2">Pourquoi annoncer sur Webgiverse ?</h2>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {atouts.map((a) => (
@@ -139,7 +139,7 @@ export default async function PageAnnonceurs() {
 
       {/* ── Formules ─────────────────────────────────────────── */}
       <section className="bg-white py-14 lg:py-18">
-        <div className="mx-auto max-w-7xl px-4">
+        <div className="conteneur-page">
           <div className="mb-8 flex flex-wrap items-center gap-3">
             <h2 className="text-[26px] leading-8 font-semibold sm:text-h2">Formules de mise en avant</h2>
             <Badge variante="nouveau"><TrendingUp aria-hidden /> Sans engagement</Badge>
@@ -174,7 +174,7 @@ export default async function PageAnnonceurs() {
 
       {/* ── Comment ça marche ────────────────────────────────── */}
       <section className="py-14 lg:py-18">
-        <div className="mx-auto max-w-7xl px-4">
+        <div className="conteneur-page">
           <h2 className="text-[26px] leading-8 font-semibold sm:text-h2">Comment ça marche ?</h2>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {etapes.map((e) => (
