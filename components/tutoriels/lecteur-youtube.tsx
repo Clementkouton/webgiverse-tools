@@ -24,10 +24,14 @@
 //    repli sur une iframe classique, comme avant.
 //  - L'identifiant est normalisé : si la base contient un jour une URL
 //    complète (watch?v=…, youtu.be/…), on en extrait l'ID à 11 caractères.
+//  - Lot 100 — FAÇADE : tant que la lecture n'est pas demandée, aucune
+//    requête YouTube n'est émise (ni script, ni iframe) : la page affiche
+//    une vignette locale avec un bouton lecture, et le lecteur ne se
+//    monte qu'au clic. La logique d'erreurs reste inchangée.
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ExternalLink, RotateCcw, TriangleAlert } from "lucide-react";
+import { ExternalLink, Play, RotateCcw, TriangleAlert } from "lucide-react";
 
 type JoueurYT = { destroy?: () => void };
 type FenetreYT = Window & {
@@ -116,8 +120,15 @@ export function LecteurYoutube({
   // (certains contextes — tunnel dev, IP locale — rejettent l'origin
   // alors que l'embed « nu » passe).
   const [planB, setPlanB] = useState(false);
+  // Façade (Lot 100 — perf) : le lecteur, l'iframe et l'API YouTube
+  // ne se montent qu'après le clic sur la vignette de lecture.
+  const [demarre, setDemarre] = useState(false);
 
   useEffect(() => {
+    // Façade : tant que la lecture n'est pas demandée, on ne charge
+    // ni le script youtube.com/iframe_api ni le lecteur.
+    if (!demarre) return;
+
     let abandon = false;
     setEtat({ genre: "chargement" });
 
@@ -182,16 +193,51 @@ export function LecteurYoutube({
       }
       joueurRef.current = null;
     };
-  }, [id, tentative, planB]);
+  }, [id, tentative, planB, demarre]);
 
   const vignette = miniature || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+  // Vignette de façade : hq720 (1280×720, 16:9 net) quand elle existe,
+  // repli sur hqdefault (toujours disponible) en cas d'erreur 404.
+  const facade = miniature || `https://i.ytimg.com/vi/${id}/hq720.jpg`;
 
   return (
     <div className="absolute inset-0">
-      {/* Hôte du lecteur : React ne touche jamais au DOM géré par YouTube. */}
-      <div ref={hoteRef} className="absolute inset-0 [&_iframe]:size-full" aria-label={titre} />
+      {!demarre ? (
+        // Façade cliquable : zéro octet YouTube tant que l'utilisateur
+        // n'a pas demandé la lecture. Vignette locale, bouton net.
+        <button
+          type="button"
+          onClick={() => setDemarre(true)}
+          aria-label={`Lire la vidéo : ${titre}`}
+          className="group absolute inset-0 size-full cursor-pointer"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={facade}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            onError={(e) => {
+              const image = e.currentTarget;
+              if (!image.dataset.repli) {
+                image.dataset.repli = "1";
+                image.src = vignette;
+              }
+            }}
+            className="absolute inset-0 size-full object-cover transition duration-300 group-hover:scale-[1.02]"
+          />
+          <span className="absolute inset-0 grid place-items-center bg-bleu/25">
+            <span className="grid size-16 place-items-center rounded-full bg-sky-500 text-white shadow-[0_8px_24px_rgba(0,127,255,0.45)] transition duration-200 group-hover:scale-105 group-hover:bg-sky-500-clair">
+              <Play className="size-7 translate-x-0.5" aria-hidden />
+            </span>
+          </span>
+        </button>
+      ) : (
+        // Hôte du lecteur : React ne touche jamais au DOM géré par YouTube.
+        <div ref={hoteRef} className="absolute inset-0 [&_iframe]:size-full" aria-label={titre} />
+      )}
 
-      {etat.genre === "repli" && (
+      {demarre && etat.genre === "repli" && (
         // Repli dégradé : l'API n'est pas disponible → iframe simple (comme avant le Lot 13).
         // referrerPolicy explicite : garantit l'envoi de l'origine au lecteur
         // (exigence YouTube — support.google.com/youtube/answer/171780).
@@ -205,7 +251,7 @@ export function LecteurYoutube({
         />
       )}
 
-      {etat.genre === "erreur" && (
+      {demarre && etat.genre === "erreur" && (
         // Voile de secours : au lieu de l'erreur brute de YouTube, un écran
         // clair qui explique la cause et permet quand même de regarder la vidéo.
         <div className="absolute inset-0 z-10 flex items-center justify-center bg-bleu p-4 text-center text-white sm:p-6">
