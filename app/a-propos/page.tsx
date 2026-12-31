@@ -5,17 +5,23 @@
 // violets (tuiles, pastilles, numéros), boutons avec la couleur de marque
 // et mot-clé en .texte-accent dans le titre. Polices inchangées
 // (Space Grotesk pour les titres, Inter pour le texte).
+// Lot 101 — mise à jour du contenu : conteneur standard (.conteneur-page,
+// mêmes marges généreuses que les autres pages publiques), la grille
+// « Ce que tu trouves » passe à 8 tuiles (Tutoriels pas à pas et Skills
+// pratiques ajoutés) et le parcours mentionne les nouveautés du site.
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
   Bot,
   Compass,
   FolderHeart,
+  GraduationCap,
   LayoutGrid,
   Mail,
   Newspaper,
   Star,
   Users,
+  Zap,
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 
@@ -66,7 +72,8 @@ export default async function PageAPropos() {
     },
   ];
 
-  // Ce que tu trouves sur Webgiverse
+  // Ce que tu trouves sur Webgiverse — Lot 101 : 8 tuiles, tutoriels
+  // et Skills mis en avant comme les autres sections du site.
   const richesses = [
     {
       icone: Compass,
@@ -79,6 +86,18 @@ export default async function PageAPropos() {
       titre: "L'assistant IA",
       texte:
         "Dis-lui ce que tu veux faire, il te recommande les bons outils — 10 questions offertes chaque mois.",
+    },
+    {
+      icone: GraduationCap,
+      titre: "Tutoriels pas à pas",
+      texte:
+        "Des guides vidéo et écrits pour démarrer avec les meilleurs outils, étape par étape, en français.",
+    },
+    {
+      icone: Zap,
+      titre: "Skills pratiques",
+      texte:
+        "Des fiches compétences pour progresser : ce que tu sauras faire après chaque formation, en clair.",
     },
     {
       icone: FolderHeart,
@@ -140,7 +159,7 @@ export default async function PageAPropos() {
       periode: "Aujourd'hui",
       titre: "Comptes membres, assistant IA et Premium",
       texte:
-        "L'annuaire s'est équipé d'un assistant de recommandation, de favoris et de listes, d'avis de la communauté, et de plans Premium pour soutenir le projet.",
+        "L'annuaire s'est équipé d'un assistant de recommandation, de tutoriels pas à pas, de fiches Skills, de favoris et de listes, d'avis de la communauté, et de plans Premium pour soutenir le projet.",
     },
     {
       periode: "La suite",
@@ -151,7 +170,7 @@ export default async function PageAPropos() {
   ];
 
   return (
-    <div className="mx-40  max-w-7xl px-4 py-12">
+    <div className="conteneur-page py-12">
       {/* ── Hero ────────────────────────────────────────────────── */}
       <header className="mx-auto max-w-3xl text-center">
         <h1 className="text-h2 font-titre font-semibold text-bleu">
@@ -235,7 +254,7 @@ export default async function PageAPropos() {
         >
           Ce que tu trouves sur Webgiverse
         </h2>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {richesses.map((r) => (
             <div
               key={r.titre}
