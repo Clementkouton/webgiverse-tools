@@ -240,7 +240,7 @@ export default async function PageTuto({ params }: { params: Params }) {
         where: { userId: utilisateurId, tutoId: tuto.id },
         orderBy: { creeLe: "desc" },
         take: 50,
-        select: { role: true, contenu: true, creeLe: true },
+        select: { role: true; contenu: true; creeLe: true },
       })) ?? [];
       historiqueChat = retirerReponsesOrphelinesDebut(
         ordonnerMessagesChronologique(messagesBdd),
@@ -285,7 +285,7 @@ export default async function PageTuto({ params }: { params: Params }) {
         }}
       />
       {/* ── Fil d'Ariane ────────────────────────────────────────── */}
-      <nav aria-label="Fil d'Ariane" className="mx-auto w-full max-w-7xl px-4 pt-6">
+      <nav aria-label="Fil d'Ariane" className="mx-auto w-full max-w-6xl px-4 pt-6">
         <ol className="flex flex-wrap items-center gap-1.5 text-[13px] leading-4 text-encre">
           <li><Link href="/" className="hover:text-sky-500">Accueil</Link></li>
           <li aria-hidden><ChevronRight className="size-3.5" /></li>
@@ -295,7 +295,45 @@ export default async function PageTuto({ params }: { params: Params }) {
         </ol>
       </nav>
 
-      <div className="mx-auto w-full max-w-7xl px-4 py-8">
+      <div className="mx-auto w-full max-w-6xl px-4 py-8">
+        {/* ── Titre + badges — pleine largeur, au-dessus de la vidéo ── */}
+        <h1 className="break-words font-titre text-[24px] leading-8 font-bold tracking-tight text-bleu sm:text-[28px] sm:leading-9">
+          {tuto.titre}
+        </h1>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <Badge variante={niveau.variante}>{niveau.libelle}</Badge>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-bordure bg-white px-3 py-1 text-[12px] leading-4 font-medium text-bleu">
+            <Clock className="size-3.5" aria-hidden /> {formaterDuree(tuto.dureeMin)}
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-bordure bg-white px-3 py-1 text-[12px] leading-4 font-medium text-bleu">
+            <Eye className="size-3.5" aria-hidden /> {tuto.vues.toLocaleString("fr-FR")} vues
+          </span>
+          {tutoPayant ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-[12px] leading-4 font-semibold text-sky-500">
+              <Crown className="size-3.5" aria-hidden /> Premium
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-[12px] leading-4 font-semibold text-sky-600">
+              Gratuit
+            </span>
+          )}
+          {tuto.outils.slice(0, 4).map((o: string) => (
+            <Link
+              key={o}
+              href={`/tutoriels?outil=${encodeURIComponent(o)}`}
+              className="rounded-full border border-sky-500/30 bg-sky-500/5 px-3 py-1 text-[12px] leading-4 font-medium text-sky-500 transition hover:border-sky-500"
+            >
+              #{o}
+            </Link>
+          ))}
+        </div>
+
+        {/* ── Lot 97 — la vidéo (gauche) partage l'écran avec la colonne
+            NOTES / résumé / assistant (droite, collante) : fini le
+            lecteur pleine largeur, on note sans défiler. ─────────── */}
+        <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(320px,380px)]">
+          {/* min-w-0 : la colonne peut rétrécir, aucun texte ne déborde */}
+          <div className="min-w-0">
         {/* ── Lecteur vidéo (4 états) ─────────────────────────────── */}
         <div className="relative aspect-video w-full overflow-hidden rounded-carte border border-bordure bg-bleu shadow-carte">
           {lectureAutorisee && tuto.youtubeId ? (
@@ -371,41 +409,6 @@ export default async function PageTuto({ params }: { params: Params }) {
           )}
         </div>
 
-        {/* ── Titre + notes + assistant + description / fiche résumé ─ */}
-        <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
-          {/* min-w-0 : la colonne peut rétrécir, aucun texte ne déborde */}
-          <div className="min-w-0">
-            <h1 className="break-words font-titre text-[24px] leading-8 font-bold tracking-tight text-bleu sm:text-[28px] sm:leading-9">
-              {tuto.titre}
-            </h1>
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              <Badge variante={niveau.variante}>{niveau.libelle}</Badge>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-bordure bg-white px-3 py-1 text-[12px] leading-4 font-medium text-bleu">
-                <Clock className="size-3.5" aria-hidden /> {formaterDuree(tuto.dureeMin)}
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-bordure bg-white px-3 py-1 text-[12px] leading-4 font-medium text-bleu">
-                <Eye className="size-3.5" aria-hidden /> {tuto.vues.toLocaleString("fr-FR")} vues
-              </span>
-              {tutoPayant ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-[12px] leading-4 font-semibold text-sky-500">
-                  <Crown className="size-3.5" aria-hidden /> Premium
-                </span>
-              ) : (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-[12px] leading-4 font-semibold text-sky-600">
-                  Gratuit
-                </span>
-              )}
-              {tuto.outils.slice(0, 4).map((o: string) => (
-                <Link
-                  key={o}
-                  href={`/tutoriels?outil=${encodeURIComponent(o)}`}
-                  className="rounded-full border border-sky-500/30 bg-sky-500/5 px-3 py-1 text-[12px] leading-4 font-medium text-sky-500 transition hover:border-sky-500"
-                >
-                  #{o}
-                </Link>
-              ))}
-            </div>
-
             {/* ── PROGRESSION — Premium uniquement ─────────────────── */}
             {acces.peut("progression") ? (
               <div className="mt-4">
@@ -425,28 +428,6 @@ export default async function PageTuto({ params }: { params: Params }) {
               </CadreVerrouille>
             )}
 
-            {/* ── NOTES PERSONNELLES — Premium uniquement ──────────── */}
-            {acces.peut("notes") ? (
-              <div className="mt-6">
-                <BlocNotesTutoriel
-                  tutoId={tuto.id}
-                  tutoTitre={tuto.titre}
-                  noteInitiale={noteInitiale}
-                  connecte={connecte}
-                  premium={premium}
-                  hrefConnexion={`/connexion?suite=/tutoriels/${tuto.slug}`}
-                />
-              </div>
-            ) : (
-              <CadreVerrouille titre="Mes notes sur ce tutoriel" className="mt-6">
-                Prends des notes privées pendant la vidéo, exporte-les en
-                Markdown, TXT ou PDF et retrouve-les dans ton espace, rubrique
-                Mes notes. Inclus dans les plans Pro et Entreprise.
-              </CadreVerrouille>
-            )}
-
-
-
             {/* ── DESCRIPTION & RESSOURCES — Premium uniquement ────── */}
             {acces.peut("descriptionRessources") ? (
               description ? (
@@ -463,9 +444,28 @@ export default async function PageTuto({ params }: { params: Params }) {
             )}
           </div>
 
-          {/* ── Colonne latérale : fiche résumé (design tuiles) ────── */}
+          {/* ── Colonne latérale : NOTES d'abord (en face de la vidéo),
+              puis fiche résumé et assistant IA ───────────────────── */}
           <aside className="min-w-0 self-start lg:sticky lg:top-24">
             <div className="flex flex-col gap-6">
+              {/* ── NOTES PERSONNELLES — Premium uniquement ─────────── */}
+              {acces.peut("notes") ? (
+                <BlocNotesTutoriel
+                  tutoId={tuto.id}
+                  tutoTitre={tuto.titre}
+                  noteInitiale={noteInitiale}
+                  connecte={connecte}
+                  premium={premium}
+                  hrefConnexion={`/connexion?suite=/tutoriels/${tuto.slug}`}
+                />
+              ) : (
+                <CadreVerrouille titre="Mes notes sur ce tutoriel">
+                  Prends des notes privées pendant la vidéo, exporte-les en
+                  Markdown, TXT ou PDF et retrouve-les dans ton espace, rubrique
+                  Mes notes. Inclus dans les plans Pro et Entreprise.
+                </CadreVerrouille>
+              )}
+
               <div className="overflow-hidden rounded-carte border border-bordure bg-white shadow-carte">
                 <div className="border-b border-bordure bg-gris/60 px-5 py-4">
                   <h2 className="flex items-center gap-2.5 font-titre text-[15px] leading-5 font-bold text-bleu">
@@ -516,7 +516,7 @@ export default async function PageTuto({ params }: { params: Params }) {
               
               {/* ── ASSISTANT IA DU TUTORIEL — Premium uniquement ────── */}
               {acces.peut("assistantTuto") ? (
-                <div className="mt-3 min-w-0 rounded-carte border border-bordure bg-white shadow-carte *:focus-within:border-primaire/50 *:focus-within:ring-1 *:focus-within:ring-primaire/30  ">
+                <div className="min-w-0 rounded-carte border border-bordure bg-white shadow-carte">
                   <ChatTutoriel
                     slug={tuto.slug}
                     titre={tuto.titre}
@@ -524,7 +524,7 @@ export default async function PageTuto({ params }: { params: Params }) {
                   />
                 </div>
               ) : (
-                <CadreVerrouille titre="Assistant IA du tutoriel" className="mt-3">
+                <CadreVerrouille titre="Assistant IA du tutoriel">
                   Pose tes questions sur ce tutoriel, demande un résumé ou un
                   plan d&apos;apprentissage : l&apos;assistant répond à partir du
                   contenu de la vidéo et de sa description. Inclus dans les
