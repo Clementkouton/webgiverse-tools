@@ -58,7 +58,7 @@ export default async function PageRolePrompts({
   return (
     <>
       {/* ── Fil d'Ariane ────────────────────────────────────────── */}
-      <nav aria-label="Fil d'Ariane" className="mx-auto w-full max-w-7xl px-4 pt-6">
+      <nav aria-label="Fil d'Ariane" className="conteneur-page pt-6">
         <ol className="flex flex-wrap items-center gap-1.5 text-[13px] leading-4 text-encre">
           <li><Link href="/" className="hover:text-sky-500">Accueil</Link></li>
           <li aria-hidden><ChevronRight className="size-3.5" /></li>
@@ -72,7 +72,7 @@ export default async function PageRolePrompts({
 
       {/* ── Héros du métier ─────────────────────────────────────── */}
       <section className="hero-verre mt-4 border-b border-bordure">
-        <div className="mx-auto max-w-7xl px-4 py-10 text-center lg:py-12">
+        <div className="conteneur-page py-10 text-center lg:py-12">
           <h1 className="mx-auto max-w-180 text-[28px] leading-9 font-bold tracking-tight text-bleu sm:text-h2">
             Prompts pour <span className="texte-accent">{role.nom.toLowerCase()}</span>
           </h1>
@@ -83,7 +83,7 @@ export default async function PageRolePrompts({
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-10 lg:py-12">
+      <div className="conteneur-page py-10 lg:py-12">
         {prompts.length === 0 ? (
           <div className="rounded-carte border border-bordure bg-white p-12 text-center shadow-carte">
             <p className="font-titre text-[17px] leading-6 font-semibold text-bleu">
