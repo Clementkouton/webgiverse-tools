@@ -90,7 +90,7 @@ const questionsFrequentes = [
 
 export default function PageContact() {
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-12">
+    <div className="conteneur-page py-12">
       {/* ── Hero : grand titre + promesses ──────────────────────── */}
       <header className="mx-auto max-w-3xl text-center">
         <h1 className="text-h2 font-titre font-semibold text-bleu">Contact</h1>

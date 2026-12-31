@@ -58,7 +58,7 @@ export default function PageFaq() {
 
       {/* ── En-tête ──────────────────────────────────────────── */}
       <section className="hero-verre border-b border-bordure">
-        <div className="mx-auto max-w-3xl px-4 py-14 text-center lg:py-18">
+        <div className="conteneur-page py-14 text-center lg:py-18">
           <h1 className="text-[30px] leading-9 font-bold tracking-tight sm:text-h1">
             Questions <span className="texte-accent">fréquentes</span>
           </h1>
@@ -70,7 +70,7 @@ export default function PageFaq() {
 
       {/* ── Les 10 questions ─────────────────────────────────── */}
       <section className="py-14 lg:py-18">
-        <div className="mx-auto max-w-3xl px-4">
+        <div className="mx-auto w-full max-w-[900px] px-4 sm:px-6 lg:px-10">
           <Accordeon type="single" collapsible className="grid gap-3">
             {FAQ_COMPLETE.map((f) => (
               <ItemAccordeon key={f.question} question={f.question} reponse={f.reponse} />

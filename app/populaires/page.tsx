@@ -16,7 +16,7 @@ export default async function PagePopulaires() {
   });
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-12">
+    <div className="conteneur-page py-12">
       <header className="mb-10">
         <h1 className="font-titre text-h2 text-encre">Outils populaires</h1>
         <p className="mt-2 max-w-2xl text-encre">
