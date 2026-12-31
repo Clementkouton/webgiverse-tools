@@ -68,7 +68,7 @@ export default function PageMentionsLegales() {
             Mentions <span className="texte-accent">légales</span>
           </h1>
 
-          <p className="mesure mx-auto mt-4 text-encre">
+          <p className="mesure mx-auto mt-4 text-bleu">
             Retrouvez les informations relatives à l'édition, à
             l'hébergement et à l'utilisation de Webgiverse Tools.
           </p>
@@ -76,13 +76,13 @@ export default function PageMentionsLegales() {
       </section>
 
       <section className="py-14 lg:py-18">
-        <div className="mx-auto max-w-6xl px-4">
+        <div className="mx-auto max-w-3xl px-4">
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-legende text-encre">
+            <p className="text-legende text-bleu">
               Dernière mise à jour : 5 novembre 2026
             </p>
-            <span className="rounded-[7px]  not-italic border border-bordure bg-white px-3 py-1 text-xs text-encre">
+            <span className="rounded-[7px]  not-italic border border-bordure bg-white px-3 py-1 text-xs text-bleu">
               Informations légales
             </span>
           </div>
@@ -96,7 +96,7 @@ export default function PageMentionsLegales() {
               <a
                 key={ancre}
                 href={`#${ancre}`}
-                className="rounded-[7px]  not-italic border border-bordure bg-white px-3 py-1.5 text-[13px] leading-5 text-encre transition hover:border-sky-500 hover:text-sky-500"
+                className="rounded-[7px]  not-italic border border-bordure bg-white px-3 py-1.5 text-[13px] leading-5 text-bleu transition hover:border-sky-500 hover:text-sky-500"
               >
                 {label}
               </a>
@@ -115,7 +115,7 @@ export default function PageMentionsLegales() {
               </h2>
             </div>
 
-            <div className="mesure mt-4 grid gap-3 text-[15px] leading-7 text-encre">
+            <div className="mt-4 grid gap-3 text-[15px] leading-7 text-bleu">
               <p>
                 Le site <strong>Webgiverse Tools</strong>, accessible à
                 l'adresse suivante :
@@ -197,7 +197,7 @@ export default function PageMentionsLegales() {
               </h2>
             </div>
 
-            <div className="mesure mt-4 grid gap-3 text-[15px] leading-7 text-encre">
+            <div className="mt-4 grid gap-3 text-[15px] leading-7 text-bleu">
               <p>
                 Le site Webgiverse Tools est hébergé par :
               </p>
@@ -233,7 +233,7 @@ export default function PageMentionsLegales() {
               3. Services et prestataires
             </h2>
 
-            <div className="mesure mt-4 grid gap-3 text-[15px] leading-7 text-encre">
+            <div className="mt-4 grid gap-3 text-[15px] leading-7 text-bleu">
               <p>
                 Pour assurer le fonctionnement de ses services,
                 Webgiverse Tools peut faire appel à différents
@@ -293,7 +293,7 @@ export default function PageMentionsLegales() {
               4. Propriété intellectuelle
             </h2>
 
-            <div className="mesure mt-4 grid gap-3 text-[15px] leading-7 text-encre">
+            <div className="mt-4 grid gap-3 text-[15px] leading-7 text-bleu">
               <p>
                 L'ensemble des éléments composant Webgiverse Tools,
                 notamment son identité visuelle, son logo, ses
@@ -336,7 +336,7 @@ export default function PageMentionsLegales() {
               5. Liens externes et affiliation
             </h2>
 
-            <div className="mesure mt-4 grid gap-3 text-[15px] leading-7 text-encre">
+            <div className="mt-4 grid gap-3 text-[15px] leading-7 text-bleu">
               <p>
                 Webgiverse Tools peut proposer des liens vers
                 des sites, applications et services externes
@@ -378,7 +378,7 @@ export default function PageMentionsLegales() {
               6. Responsabilité
             </h2>
 
-            <div className="mesure mt-4 grid gap-3 text-[15px] leading-7 text-encre">
+            <div className="mt-4 grid gap-3 text-[15px] leading-7 text-bleu">
               <p>
                 Webgiverse Tools s'efforce de proposer une
                 plateforme accessible, fonctionnelle et
@@ -428,7 +428,7 @@ export default function PageMentionsLegales() {
               </h2>
             </div>
 
-            <div className="mesure mt-4 grid gap-3 text-[15px] leading-7 text-encre">
+            <div className="mt-4 grid gap-3 text-[15px] leading-7 text-bleu">
               <p>
                 Dans le cadre de l'utilisation de Webgiverse Tools,
                 certaines données peuvent être collectées et
@@ -469,7 +469,7 @@ export default function PageMentionsLegales() {
               8. Droit applicable et règlement des différends
             </h2>
 
-            <div className="mesure mt-4 grid gap-3 text-[15px] leading-7 text-encre">
+            <div className="mt-4 grid gap-3 text-[15px] leading-7 text-bleu">
               <p>
                 Les présentes mentions légales sont soumises
                 à la législation applicable au lieu
@@ -505,7 +505,7 @@ export default function PageMentionsLegales() {
               </h2>
             </div>
 
-            <div className="mesure mt-4 grid gap-3 text-[15px] leading-7 text-encre">
+            <div className="mt-4 grid gap-3 text-[15px] leading-7 text-bleu">
               <p>
                 Pour toute question concernant les présentes
                 mentions légales, le fonctionnement de la
@@ -521,7 +521,7 @@ export default function PageMentionsLegales() {
                 Contacter Webgiverse Tools
               </Link>
 
-              <p className="text-sm text-encre">
+              <p className="text-sm text-bleu">
                 Les demandes sont examinées par l'équipe
                 dans les meilleurs délais.
               </p>
@@ -542,7 +542,7 @@ export default function PageMentionsLegales() {
                   {l.titre}
                 </h2>
 
-                <p className="mt-2 text-[14px] leading-5 text-encre">
+                <p className="mt-2 text-[14px] leading-5 text-bleu">
                   {l.texte}
                 </p>
               </Link>
@@ -551,7 +551,7 @@ export default function PageMentionsLegales() {
 
           {/* Pied de page */}
           <div className="mt-10 border-t border-bordure pt-6">
-            <p className="flex items-start gap-2 text-[13px] leading-5 text-encre">
+            <p className="flex items-start gap-2 text-[13px] leading-5 text-bleu">
               <FileText className="mt-0.5 size-4 shrink-0 text-sky-500" />
               <span>
                 Mentions légales de Webgiverse Tools.

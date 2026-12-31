@@ -74,7 +74,7 @@ function Section({
       <h2 className="font-titre text-h3 font-semibold text-bleu">
         {titre}
       </h2>
-      <div className="mesure mt-3 grid gap-3 text-[15px] leading-7 text-encre">
+      <div className="mt-3 grid gap-3 text-[15px] leading-7 text-bleu">
         {children}
       </div>
     </article>
@@ -101,7 +101,7 @@ export default function PageCgu() {
             <span className="texte-accent">d&apos;utilisation</span>
           </h1>
 
-          <p className="mesure mx-auto mt-4 text-encre">
+          <p className="mesure mx-auto mt-4 text-bleu">
             Les règles d&apos;utilisation de Webgiverse Tools, présentées de
             manière claire et transparente.
           </p>
@@ -110,7 +110,7 @@ export default function PageCgu() {
 
       <section className="py-14 lg:py-18">
         <div className="mx-auto max-w-3xl px-4">
-          <p className="text-legende text-encre">
+          <p className="text-legende text-bleu">
             Dernière mise à jour : 5 novembre 2026
           </p>
 
@@ -123,7 +123,7 @@ export default function PageCgu() {
               <a
                 key={ancre}
                 href={`#${ancre}`}
-                className="rounded-[7px]  not-italic border border-bordure bg-white px-3 py-1 text-[13px] leading-5 text-encre transition hover:border-sky-500 hover:text-sky-500"
+                className="rounded-[7px]  not-italic border border-bordure bg-white px-3 py-1 text-[13px] leading-5 text-bleu transition hover:border-sky-500 hover:text-sky-500"
               >
                 {label}
               </a>
@@ -691,7 +691,7 @@ export default function PageCgu() {
                   {l.titre}
                 </h2>
 
-                <p className="mt-1 text-[14px] leading-5 text-encre">
+                <p className="mt-1 text-[14px] leading-5 text-bleu">
                   {l.texte}
                 </p>
               </Link>
@@ -699,7 +699,7 @@ export default function PageCgu() {
           </div>
 
           {/* Pied de page */}
-          <p className="mesure mt-8 flex items-start gap-2 text-[13px] leading-5 text-encre">
+          <p className="mt-8 flex items-start gap-2 text-[13px] leading-5 text-bleu">
             <ScrollText
               className="mt-0.5 size-4 shrink-0 text-sky-500"
               aria-hidden

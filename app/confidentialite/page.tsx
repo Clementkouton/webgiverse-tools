@@ -75,7 +75,7 @@ function Section({
         {titre}
       </h2>
 
-      <div className="mesure mt-3 grid gap-3 text-[15px] leading-7 text-encre">
+      <div className="mt-3 grid gap-3 text-[15px] leading-7 text-bleu">
         {children}
       </div>
     </article>
@@ -102,7 +102,7 @@ export default function PageConfidentialite() {
             <span className="texte-accent">confidentialité</span>
           </h1>
 
-          <p className="mesure mx-auto mt-4 text-encre">
+          <p className="mesure mx-auto mt-4 text-bleu">
             Tes données personnelles méritent d'être protégées.
             Découvre quelles informations nous utilisons, pourquoi
             nous les utilisons et comment exercer tes droits.
@@ -111,8 +111,8 @@ export default function PageConfidentialite() {
       </section>
 
       <section className="py-14 lg:py-18">
-        <div className="mx-auto max-w-6xl px-4">
-          <p className="text-legende text-encre">
+        <div className="mx-auto max-w-3xl px-4">
+          <p className="text-legende text-bleu">
             Dernière mise à jour : 5 novembre 2026
           </p>
 
@@ -125,7 +125,7 @@ export default function PageConfidentialite() {
               <a
                 key={ancre}
                 href={`#${ancre}`}
-                className="rounded-[7px]  not-italic border border-bordure bg-white px-3 py-1 text-[13px] leading-5 text-encre transition hover:border-sky-500 hover:text-sky-500"
+                className="rounded-[7px]  not-italic border border-bordure bg-white px-3 py-1 text-[13px] leading-5 text-bleu transition hover:border-sky-500 hover:text-sky-500"
               >
                 {label}
               </a>
@@ -890,7 +890,7 @@ export default function PageConfidentialite() {
                   {l.titre}
                 </h2>
 
-                <p className="mt-1 text-[14px] leading-5 text-encre">
+                <p className="mt-1 text-[14px] leading-5 text-bleu">
                   {l.texte}
                 </p>
               </Link>
@@ -898,7 +898,7 @@ export default function PageConfidentialite() {
           </div>
 
           {/* Pied de page */}
-          <p className="mesure mt-8 flex items-start gap-2 text-[13px] leading-5 text-encre">
+          <p className="mt-8 flex items-start gap-2 text-[13px] leading-5 text-bleu">
             <ShieldCheck
               className="mt-0.5 size-4 shrink-0 text-sky-500"
               aria-hidden
