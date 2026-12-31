@@ -240,7 +240,7 @@ export default async function PageTuto({ params }: { params: Params }) {
         where: { userId: utilisateurId, tutoId: tuto.id },
         orderBy: { creeLe: "desc" },
         take: 50,
-        select: { role: true; contenu: true; creeLe: true },
+        select: { role: true, contenu: true, creeLe: true },
       })) ?? [];
       historiqueChat = retirerReponsesOrphelinesDebut(
         ordonnerMessagesChronologique(messagesBdd),
