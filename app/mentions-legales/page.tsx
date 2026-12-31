@@ -59,7 +59,7 @@ export default function PageMentionsLegales() {
     <>
       {/* En-tête */}
       <section className="hero-verre border-b border-bordure">
-        <div className="mx-auto max-w-6xl px-4 py-14 text-center lg:py-18">
+        <div className="conteneur-page py-14 text-center lg:py-18">
           <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl border border-bordure bg-white shadow-carte">
             <Scale className="size-7 text-sky-500" />
           </div>
@@ -76,7 +76,7 @@ export default function PageMentionsLegales() {
       </section>
 
       <section className="py-14 lg:py-18">
-        <div className="mx-auto max-w-3xl px-4">
+        <div className="mx-auto w-full max-w-[1100px] px-4 sm:px-6 lg:px-10">
 
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-legende text-bleu">
