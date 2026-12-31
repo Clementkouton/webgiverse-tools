@@ -1,0 +1,464 @@
+diff --git a/app/actualites/page.tsx b/app/actualites/page.tsx
+index e98b2d0..f7b3ad9 100644
+--- a/app/actualites/page.tsx
++++ b/app/actualites/page.tsx
+@@ -20,7 +20,7 @@ export default async function PageActualites() {
+   });
+ 
+   return (
+-    <div className="mx-auto max-w-6xl px-4 py-12 lg:py-16">
++    <div className="conteneur-page py-12 lg:py-16">
+       <header className="mx-auto max-w-2xl text-center">
+         <p className="text-[13px] font-semibold tracking-wide text-sky-500 uppercase">Webgiverse</p>
+         <h1 className="mt-2 text-h2 font-titre font-semibold">Actualités IA</h1>
+@@ -61,4 +61,4 @@ export default async function PageActualites() {
+       )}
+     </div>
+   );
+-}
+\ No newline at end of file
++}
+diff --git a/app/annonceurs/page.tsx b/app/annonceurs/page.tsx
+index 7cf4f14..57994ef 100644
+--- a/app/annonceurs/page.tsx
++++ b/app/annonceurs/page.tsx
+@@ -92,7 +92,7 @@ export default async function PageAnnonceurs() {
+     <>
+       {/* ── Hero ─────────────────────────────────────────────── */}
+       <section className="hero-verre border-b border-bordure">
+-        <div className="mx-auto max-w-7xl px-4 py-16 text-center lg:py-20">
++        <div className="conteneur-page py-16 text-center lg:py-20">
+           <Badge variante="source"><Megaphone aria-hidden /> Espace annonceurs</Badge>
+           <h1 className="mx-auto mt-4 max-w-[860px] text-[34px] leading-[42px] font-bold tracking-tight sm:text-h1">
+             Ton outil IA, <span className="texte-accent">devant les bonnes personnes</span>
+@@ -123,7 +123,7 @@ export default async function PageAnnonceurs() {
+ 
+       {/* ── Pourquoi annoncer ────────────────────────────────── */}
+       <section className="py-14 lg:py-18">
+-        <div className="mx-auto max-w-7xl px-4">
++        <div className="conteneur-page">
+           <h2 className="text-[26px] leading-8 font-semibold sm:text-h2">Pourquoi annoncer sur Webgiverse ?</h2>
+           <div className="mt-8 grid gap-4 md:grid-cols-3">
+             {atouts.map((a) => (
+@@ -139,7 +139,7 @@ export default async function PageAnnonceurs() {
+ 
+       {/* ── Formules ─────────────────────────────────────────── */}
+       <section className="bg-white py-14 lg:py-18">
+-        <div className="mx-auto max-w-7xl px-4">
++        <div className="conteneur-page">
+           <div className="mb-8 flex flex-wrap items-center gap-3">
+             <h2 className="text-[26px] leading-8 font-semibold sm:text-h2">Formules de mise en avant</h2>
+             <Badge variante="nouveau"><TrendingUp aria-hidden /> Sans engagement</Badge>
+@@ -174,7 +174,7 @@ export default async function PageAnnonceurs() {
+ 
+       {/* ── Comment ça marche ────────────────────────────────── */}
+       <section className="py-14 lg:py-18">
+-        <div className="mx-auto max-w-7xl px-4">
++        <div className="conteneur-page">
+           <h2 className="text-[26px] leading-8 font-semibold sm:text-h2">Comment ça marche ?</h2>
+           <div className="mt-8 grid gap-4 md:grid-cols-3">
+             {etapes.map((e) => (
+@@ -199,4 +199,4 @@ export default async function PageAnnonceurs() {
+       </section>
+     </>
+   );
+-}
+\ No newline at end of file
++}
+diff --git a/app/blog/page.tsx b/app/blog/page.tsx
+index a7c9292..1f2d933 100644
+--- a/app/blog/page.tsx
++++ b/app/blog/page.tsx
+@@ -47,7 +47,7 @@ export default async function PageBlog() {
+     <>
+       {/* ── Héros ───────────────────────────────────────────────── */}
+       <section className="hero-verre border-b border-bordure">
+-        <div className="mx-auto max-w-7xl px-4 py-12 text-center lg:py-16">
++        <div className="conteneur-page py-12 text-center lg:py-16">
+           <p className="text-[13px] font-semibold tracking-wide text-sky-500 uppercase">
+             Webgiverse
+           </p>
+@@ -61,7 +61,7 @@ export default async function PageBlog() {
+         </div>
+       </section>
+ 
+-      <div className="mx-auto max-w-7xl px-4 py-12 lg:py-16">
++      <div className="conteneur-page py-12 lg:py-16">
+         {/* ── Les 4 séries Webgiverse ─────────────────────────────── */}
+         <section aria-labelledby="titres-series">
+           <div className="flex flex-wrap items-end justify-between gap-3">
+@@ -142,4 +142,4 @@ export default async function PageBlog() {
+       </div>
+     </>
+   );
+-}
+\ No newline at end of file
++}
+diff --git a/app/categorie/[slug]/page.tsx b/app/categorie/[slug]/page.tsx
+index a8c068f..47b30ac 100644
+--- a/app/categorie/[slug]/page.tsx
++++ b/app/categorie/[slug]/page.tsx
+@@ -48,7 +48,7 @@ export default async function PageCategorie({ params }: { params: Promise<{ slug
+     <>
+       {/* ── Héros de catégorie (style Aixploria) ───────────────── */}
+       <section className="hero-verre border-b border-bordure">
+-        <div className="mx-auto max-w-7xl px-4 py-12 text-center lg:py-16">
++        <div className="conteneur-page py-12 text-center lg:py-16">
+           <p className="inline-flex items-center gap-2 rounded-[7px]  not-italic border border-sky-500/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
+             <IconeCategorie nom={categorie.icone} className="size-4" />
+             Catégorie Webgiverse
+@@ -80,7 +80,7 @@ export default async function PageCategorie({ params }: { params: Promise<{ slug
+ 
+       {/* ── Navigation croisée : toutes les catégories en pastilles ── */}
+       <nav aria-label="Toutes les catégories" className="border-b border-bordure bg-white">
+-        <div className="mx-auto max-w-7xl px-4 py-6">
++        <div className="conteneur-page py-6">
+           <ul className="flex flex-wrap justify-center gap-2">
+             {categories.map((c) => (
+               <li key={c.slug}>
+@@ -105,7 +105,7 @@ export default async function PageCategorie({ params }: { params: Promise<{ slug
+       </nav>
+ 
+       {/* ── Grille des outils de la catégorie ──────────────────── */}
+-      <div className="mx-auto max-w-7xl px-4 py-12 lg:py-14">
++      <div className="conteneur-page py-12 lg:py-14">
+         {outils.length ? (
+           <>
+             <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4">
+@@ -164,4 +164,4 @@ export default async function PageCategorie({ params }: { params: Promise<{ slug
+       </div>
+     </>
+   );
+-}
+\ No newline at end of file
++}
+diff --git a/app/categories/page.tsx b/app/categories/page.tsx
+index de5dce2..11a3c22 100644
+--- a/app/categories/page.tsx
++++ b/app/categories/page.tsx
+@@ -27,7 +27,7 @@ export default async function PageCategories() {
+     <>
+       {/* ── Héros ───────────────────────────────────────────────── */}
+       <section className="hero-verre border-b border-bordure">
+-        <div className="mx-auto max-w-7xl px-4 py-12 text-center lg:py-16">
++        <div className="conteneur-page py-12 text-center lg:py-16">
+           <p className="inline-flex items-center gap-2 rounded-[7px]  not-italic border border-sky-500/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
+             Annuaire Webgiverse
+           </p>
+@@ -53,7 +53,7 @@ export default async function PageCategories() {
+       </section>
+ 
+       {/* ── Grille des catégories ───────────────────────────────── */}
+-      <div className="mx-auto max-w-7xl px-4 py-12 lg:py-14">
++      <div className="conteneur-page py-12 lg:py-14">
+         <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4">
+           {categories.map((c) => (
+             <Link
+@@ -110,4 +110,4 @@ export default async function PageCategories() {
+       </div>
+     </>
+   );
+-}
+\ No newline at end of file
++}
+diff --git a/app/contact/page.tsx b/app/contact/page.tsx
+index 982a4d5..79e3ec2 100644
+--- a/app/contact/page.tsx
++++ b/app/contact/page.tsx
+@@ -90,7 +90,7 @@ const questionsFrequentes = [
+ 
+ export default function PageContact() {
+   return (
+-    <div className="mx-auto w-full max-w-7xl px-4 py-12">
++    <div className="conteneur-page py-12">
+       {/* ── Hero : grand titre + promesses ──────────────────────── */}
+       <header className="mx-auto max-w-3xl text-center">
+         <h1 className="text-h2 font-titre font-semibold text-bleu">Contact</h1>
+@@ -241,4 +241,4 @@ export default function PageContact() {
+       </p>
+     </div>
+   );
+-}
+\ No newline at end of file
++}
+diff --git a/app/listes/[slug]/page.tsx b/app/listes/[slug]/page.tsx
+index 707a095..40e257d 100644
+--- a/app/listes/[slug]/page.tsx
++++ b/app/listes/[slug]/page.tsx
+@@ -92,7 +92,7 @@ export default async function PageListePublique({ params }: Props) {
+   }));
+ 
+   return (
+-    <div className="mx-auto w-full max-w-7xl px-4 py-12">
++    <div className="conteneur-page py-12">
+       {/* Lot 55 — compteur de vues (invisible, 1 max par mois et par navigateur) */}
+       <CompteurVuesListe listeId={liste.id} />
+ 
+@@ -214,4 +214,4 @@ export default async function PageListePublique({ params }: Props) {
+       )}
+     </div>
+   );
+-}
+\ No newline at end of file
++}
+diff --git a/app/outils/page.tsx b/app/outils/page.tsx
+index 22b70a5..92a6181 100644
+--- a/app/outils/page.tsx
++++ b/app/outils/page.tsx
+@@ -174,7 +174,7 @@ export default async function PageOutils({ searchParams }: { searchParams: Param
+     "text-xs font-semibold uppercase tracking-wide text-gray-600";
+ 
+   return (
+-    <div className="mx-auto w-full max-w-7xl px-4 py-10 lg:py-14">
++    <div className="conteneur-page py-10 lg:py-14">
+       {/* ---------- En-tête ---------- */}
+       <header className="max-w-2xl">
+         <h1 className="font-titre text-[28px] font-semibold text-encre sm:text-h2">
+@@ -317,4 +317,4 @@ export default async function PageOutils({ searchParams }: { searchParams: Param
+       )}
+     </div>
+   );
+-}
+\ No newline at end of file
++}
+diff --git a/app/page.tsx b/app/page.tsx
+index c0d7a54..baaf838 100644
+--- a/app/page.tsx
++++ b/app/page.tsx
+@@ -170,7 +170,7 @@ export default async function Accueil() {
+           type="application/ld+json"
+           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD_ACCUEIL) }}
+         />
+-        <div className="mx-auto max-w-7xl px-4 py-14 text-center lg:py-20">
++        <div className="conteneur-page py-14 text-center lg:py-20">
+           <h1 className="mx-auto max-w-215 text-[34px] leading-[42px] font-bold tracking-tight sm:text-h1">
+             Trouve le <span className="texte-accent">bon outil IA</span> pour ton projet
+           </h1>
+@@ -240,7 +240,7 @@ export default async function Accueil() {
+           Lot 15 : section masquée si la base n'a pas répondu. */}
+       {categories.length > 0 && (
+       <section className="bg-white py-14 lg:py-18">
+-        <div className="mx-auto max-w-7xl px-4">
++        <div className="conteneur-page">
+           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+             <TitreSection>Parcourir par catégorie</TitreSection>
+               <Link href="/categories" className="inline-flex min-h-11 items-center gap-1 text-[15px] leading-5 font-semibold text-sky-500 hover:underline">
+@@ -266,7 +266,7 @@ export default async function Accueil() {
+           la base n'a pas répondu. ─────────────────────────────── */}
+       {enAvant.length > 0 && (
+       <section className="py-14 lg:py-18">
+-        <div className="mx-auto max-w-7xl px-4">
++        <div className="conteneur-page">
+           <div className="mb-6 flex flex-wrap items-center gap-3">
+             <TitreSection>À la une</TitreSection>
+             <Badge variante="magenta"><Star aria-hidden /> Sélection</Badge>
+@@ -281,7 +281,7 @@ export default async function Accueil() {
+       {/* ── Nouveautés — Lot 15 : masquée si la base n'a pas répondu ─ */}
+       {nouveautes.outils.length > 0 && (
+       <section className="bg-white py-14 lg:py-18">
+-        <div className="mx-auto max-w-7xl px-4">
++        <div className="conteneur-page">
+           <div className="mb-6 flex items-end justify-between gap-4">
+             <TitreSection>Nouveautés</TitreSection>
+               <Link href="/outils" className="inline-flex min-h-11 items-center gap-1 text-[15px] leading-5 font-semibold text-sky-500 hover:underline">
+@@ -303,7 +303,7 @@ export default async function Accueil() {
+           Lot 15 : section masquée si la base n'a pas répondu. */}
+       {tutoriels.length > 0 && (
+       <section className="py-14 lg:py-18">
+-        <div className="mx-auto max-w-7xl px-4">
++        <div className="conteneur-page">
+           <div className="mb-6 flex items-end justify-between gap-4">
+             <TitreSection>Nouveautés</TitreSection>
+               <Link href="/outils" className="inline-flex min-h-11 items-center gap-1 text-[15px] leading-5 font-semibold text-sky-500 hover:underline">
+@@ -358,7 +358,7 @@ export default async function Accueil() {
+           Section masquée si la base n'a pas répondu ou est vide. ── */}
+       {promptsVedettes.length > 0 && (
+       <section className="py-14 lg:py-18">
+-        <div className="mx-auto max-w-7xl px-4">
++        <div className="conteneur-page">
+           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+             <div>
+               <TitreSection>Des prompts prêts à l&apos;emploi</TitreSection>
+@@ -389,7 +389,7 @@ export default async function Accueil() {
+           répondu ou est vide. ────────────────────────────────── */}
+       {skillsVedettes.length > 0 && (
+       <section className="bg-white py-14 lg:py-18">
+-        <div className="mx-auto max-w-7xl px-4">
++        <div className="conteneur-page">
+           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+             <div>
+               <TitreSection>Des skills IA prêtes à installer</TitreSection>
+@@ -415,7 +415,7 @@ export default async function Accueil() {
+ 
+       {/* ── Témoignages ──────────────────────────────────────── */}
+       <section className="bg-white py-14 lg:py-18">
+-        <div className="mx-auto max-w-7xl px-4">
++        <div className="conteneur-page">
+           <TitreSection>Ils ont trouvé leur outil sur Webgiverse</TitreSection>
+           <p className="mesure mt-2 mb-8 text-encre">
+             Freelances, étudiants et entrepreneurs francophones gagnent du temps chaque semaine.
+@@ -463,7 +463,7 @@ export default async function Accueil() {
+ 
+       {/* ── L'actu IA du jour ────────────────────────────────── */}
+       <section className="bg-white py-14 lg:py-18">
+-        <div className="mx-auto max-w-7xl px-4">
++        <div className="conteneur-page">
+           <TitreSection>L'actu IA du jour</TitreSection>
+           <div className="mt-8 grid gap-4 md:grid-cols-3">
+             {ACTU.map((a) => (
+@@ -483,7 +483,7 @@ export default async function Accueil() {
+ 
+       {/* ── Derniers articles du blog ────────────────────────── */}
+       <section className="py-14 lg:py-18">
+-        <div className="mx-auto max-w-7xl px-4">
++        <div className="conteneur-page">
+           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+             <TitreSection>Derniers articles du blog</TitreSection>
+             <Link href="/blog" className="inline-flex min-h-11 items-center gap-1 text-[15px] leading-5 font-semibold text-sky-500 hover:underline">
+diff --git a/app/populaires/page.tsx b/app/populaires/page.tsx
+index ffc7dff..bcbf280 100644
+--- a/app/populaires/page.tsx
++++ b/app/populaires/page.tsx
+@@ -16,7 +16,7 @@ export default async function PagePopulaires() {
+   });
+ 
+   return (
+-    <div className="mx-auto w-full max-w-7xl px-4 py-12">
++    <div className="conteneur-page py-12">
+       <header className="mb-10">
+         <h1 className="font-titre text-h2 text-encre">Outils populaires</h1>
+         <p className="mt-2 max-w-2xl text-encre">
+@@ -63,4 +63,4 @@ export default async function PagePopulaires() {
+       )}
+     </div>
+   );
+-}
+\ No newline at end of file
++}
+diff --git a/app/prompts/page.tsx b/app/prompts/page.tsx
+index 828a132..52d65b6 100644
+--- a/app/prompts/page.tsx
++++ b/app/prompts/page.tsx
+@@ -97,7 +97,7 @@ export default async function PagePrompts({ searchParams }: { searchParams: Para
+     <>
+       {/* ── Héros ───────────────────────────────────────────────── */}
+       <section className="hero-verre border-b border-bordure">
+-        <div className="mx-auto max-w-7xl px-4 py-12 text-center lg:py-16">
++        <div className="conteneur-page py-12 text-center lg:py-16">
+           <p className="inline-flex items-center gap-2 rounded-[7px]  not-italic border border-sky-500/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
+             <TerminalSquare className="size-3.5" aria-hidden /> Bibliothèque de prompts
+           </p>
+@@ -122,7 +122,7 @@ export default async function PagePrompts({ searchParams }: { searchParams: Para
+         </div>
+       </section>
+ 
+-      <div className="mx-auto max-w-7xl px-4 py-10 lg:py-12">
++      <div className="conteneur-page py-10 lg:py-12">
+         {/* ── Bandeau d'accès Premium ─────────────────────────────── */}
+         <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-carte border border-sky-500/30 bg-sky-500/5 p-4 sm:px-6">
+           <div className="flex items-start gap-3">
+@@ -341,4 +341,4 @@ function hrefSans(
+   }
+   const qs = usp.toString();
+   return qs ? `/prompts?${qs}` : "/prompts";
+-}
+\ No newline at end of file
++}
+diff --git a/app/skills/page.tsx b/app/skills/page.tsx
+index 5302190..b23aab3 100644
+--- a/app/skills/page.tsx
++++ b/app/skills/page.tsx
+@@ -70,7 +70,7 @@ export default async function PageSkills({ searchParams }: { searchParams: Param
+     <>
+       {/* ── Héros ─────────────────────────────────────────────────── */}
+       <section className="hero-verre border-b border-bordure">
+-        <div className="mx-auto max-w-7xl px-4 pt-12 pb-12 text-center lg:pt-16 lg:pb-16">
++        <div className="conteneur-page pt-12 pb-12 text-center lg:pt-16 lg:pb-16">
+           <p className="inline-flex items-center gap-2 rounded-[7px]  not-italic border border-sky-500/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
+             <Terminal className="size-3.5" aria-hidden /> Skills IA
+           </p>
+@@ -97,7 +97,7 @@ export default async function PageSkills({ searchParams }: { searchParams: Param
+         </div>
+       </section>
+ 
+-      <div className="mx-auto max-w-7xl px-4 py-10 lg:py-12">
++      <div className="conteneur-page py-10 lg:py-12">
+         {/* ── Bandeau selon le statut (fin, UNE ligne — plus de bloc
+                verrou sur la liste, c'était le point demandé) ──────── */}
+         <div
+@@ -286,4 +286,4 @@ export default async function PageSkills({ searchParams }: { searchParams: Param
+       </div>
+     </>
+   );
+-}
+\ No newline at end of file
++}
+diff --git a/app/tutoriels/page.tsx b/app/tutoriels/page.tsx
+index a7d694c..39728c5 100644
+--- a/app/tutoriels/page.tsx
++++ b/app/tutoriels/page.tsx
+@@ -78,7 +78,7 @@ export default async function PageTutoriels({ searchParams }: { searchParams: Pa
+     <>
+       {/* ── Héros ───────────────────────────────────────────────── */}
+       <section className="hero-verre border-b border-bordure">
+-        <div className="mx-auto max-w-7xl px-4 py-12 text-center lg:py-16">
++        <div className="conteneur-page py-12 text-center lg:py-16">
+           <p className="inline-flex items-center gap-2 rounded-[7px]  not-italic border border-sky-500/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
+             <Play className="size-3.5" aria-hidden /> Tutoriels IA
+           </p>
+@@ -103,7 +103,7 @@ export default async function PageTutoriels({ searchParams }: { searchParams: Pa
+         </div>
+       </section>
+ 
+-      <div className="mx-auto max-w-7xl px-4 py-10 lg:py-12">
++      <div className="conteneur-page py-10 lg:py-12">
+         {/* ── Bandeau d'accès Premium ─────────────────────────────── */}
+         <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-carte border border-sky-500/30 bg-sky-500/5 p-4 sm:px-6">
+           <div className="flex items-start gap-3">
+@@ -276,4 +276,4 @@ export default async function PageTutoriels({ searchParams }: { searchParams: Pa
+       </div>
+     </>
+   );
+-}
+\ No newline at end of file
++}
+diff --git a/components/annuaire/vue-annuaire.tsx b/components/annuaire/vue-annuaire.tsx
+index 4cd5a4d..4238808 100644
+--- a/components/annuaire/vue-annuaire.tsx
++++ b/components/annuaire/vue-annuaire.tsx
+@@ -23,7 +23,7 @@ export async function VueAnnuaire({ titre, sousTitre, filtres, icone, base }: {
+ }) {
+   const { outils, total, page, pages } = await listerOutils(filtres);
+   return (
+-    <div className="mx-auto max-w-7xl px-4 py-10 lg:py-14">
++    <div className="conteneur-page py-10 lg:py-14">
+       <div className="flex items-center gap-4">
+         {icone && <IconeCategorie nom={icone} className="size-10 shrink-0 text-sky-500" />}
+         <div>
+@@ -47,4 +47,4 @@ export async function VueAnnuaire({ titre, sousTitre, filtres, icone, base }: {
+       )}
+     </div>
+   );
+-}
+\ No newline at end of file
++}
+diff --git a/components/comparer/comparateur.tsx b/components/comparer/comparateur.tsx
+index d8d32b9..38ad6a7 100644
+--- a/components/comparer/comparateur.tsx
++++ b/components/comparer/comparateur.tsx
+@@ -36,7 +36,7 @@ export function Comparateur({ outils }: { outils: (CarteOutil & { langues?: stri
+   }
+ 
+   return (
+-    <div className="mx-auto max-w-6xl px-4 py-10 lg:py-14">
++    <div className="conteneur-page py-10 lg:py-14">
+       <h1 className="text-[30px] leading-9 font-semibold sm:text-h2">Comparer des outils</h1>
+       <p className="mesure mt-2 text-encre">Ajoute deux ou trois outils pour les voir côte à côte.</p>
+ 
+@@ -119,4 +119,4 @@ export function Comparateur({ outils }: { outils: (CarteOutil & { langues?: stri
+       </Bouton>
+     </div>
+   );
+-}
+\ No newline at end of file
++}
