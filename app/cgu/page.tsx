@@ -95,7 +95,7 @@ export default function PageCgu() {
     <>
       {/* En-tête */}
       <section className="hero-verre border-b border-bordure">
-        <div className="mx-auto max-w-6xl px-4 py-14 text-center lg:py-18">
+        <div className="conteneur-page py-14 text-center lg:py-18">
           <h1 className="text-[30px] leading-9 font-bold tracking-tight sm:text-h1">
             Conditions générales{" "}
             <span className="texte-accent">d&apos;utilisation</span>
@@ -109,7 +109,7 @@ export default function PageCgu() {
       </section>
 
       <section className="py-14 lg:py-18">
-        <div className="mx-auto max-w-3xl px-4">
+        <div className="mx-auto w-full max-w-[1100px] px-4 sm:px-6 lg:px-10">
           <p className="text-legende text-bleu">
             Dernière mise à jour : 5 novembre 2026
           </p>
