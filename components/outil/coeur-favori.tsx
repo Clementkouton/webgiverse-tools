@@ -16,10 +16,10 @@ function BulleErreur({
   useEffect(() => {
     const delai = setTimeout(onFermer, 8000);
     return () => clearTimeout(delai);
-  }, [message, onFermer]);
+  }, [onFermer, message]);
 
   return createPortal(
-    <div className="fixed bottom-4 right-4 z-[9999] w-80 rounded-carte border border-red-200 bg-white p-4 shadow-carte">
+    <div className="fixed bottom-24 right-4 z-[9999] w-80 rounded-carte border border-red-200 bg-white p-4 shadow-carte">
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold text-red-600">
