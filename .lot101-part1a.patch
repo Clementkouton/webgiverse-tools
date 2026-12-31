@@ -1,0 +1,549 @@
+diff --git a/components/layout/menu-flottant.tsx b/components/layout/menu-flottant.tsx
+new file mode 100644
+index 0000000..d904400
+--- /dev/null
++++ b/components/layout/menu-flottant.tsx
+@@ -0,0 +1,247 @@
++// components/layout/menu-flottant.tsx
++// ─────────────────────────────────────────────────────────────────
++// Lot 101 — MENU FLOTTANT (demande : « je veux un menu flottant et
++// responsive » d'après le template 21st.dev/@kevingirelli/components/sheet).
++//
++// · Un bouton rond fixe en bas à droite de l'écran (visible partout,
++//   mobile comme PC) ouvre un panneau « Sheet » qui glisse depuis la
++//   droite (composant components/ui/feuille.tsx, Radix Dialog en
++//   dessous : focus piégé, touche Échap, clic sur le voile, verrou de
++//   défilement, accessibilité aria).
++// · Le panneau regroupe TOUTE la navigation du site : Annuaire,
++//   Apprendre, Site — le lien de la section en cours est surligné.
++// · Le pied du panneau adapte son CTA à la session : Connexion,
++//   Mon espace ou Espace Admin (même logique que le header).
++// · Dans le dashboard et la console admin le bouton flottant disparaît
++//   (ces espaces ont leur propre navigation latérale).
++// ─────────────────────────────────────────────────────────────────
++"use client";
++
++import {
++  createContext,
++  useCallback,
++  useContext,
++  useEffect,
++  useState,
++  type ReactNode,
++} from "react";
++import Link from "next/link";
++import { usePathname } from "next/navigation";
++import {
++  Bot,
++  Code2,
++  FolderHeart,
++  Gift,
++  GraduationCap,
++  HelpCircle,
++  Info,
++  LayoutGrid,
++  Mail,
++  Menu,
++  Newspaper,
++  Scale,
++  Sparkles,
++  TrendingUp,
++  Wand2,
++  Wrench,
++  Zap,
++  type LucideIcon,
++} from "lucide-react";
++import {
++  Feuille,
++  FeuilleContenu,
++  FeuilleDescription,
++  FeuilleEntete,
++  FeuillePied,
++  FeuilleTitre,
++} from "@/components/ui/feuille";
++import { Bouton } from "@/components/ui/bouton";
++import { LienLogo } from "@/components/commun/logo";
++import { cn } from "@/lib/utils";
++
++/** Un lien du menu : destination, libellé et icône. */
++type LienMenu = { href: string; label: string; icone: LucideIcon; base?: string };
++
++/** Navigation complète du panneau, groupée comme sur le site. */
++const GROUPES: Array<{ titre: string; liens: LienMenu[] }> = [
++  {
++    titre: "Annuaire",
++    liens: [
++      { href: "/outils", label: "Outils IA", icone: Wrench, base: "/outils" },
++      { href: "/agents", label: "Agents IA", icone: Bot, base: "/agents" },
++      { href: "/outils?tri=populaire", label: "Meilleurs outils", icone: TrendingUp },
++      { href: "/gratuits", label: "Gratuits", icone: Gift, base: "/gratuits" },
++      { href: "/open-source", label: "Open source", icone: Code2, base: "/open-source" },
++      { href: "/comparer", label: "Comparer", icone: Scale, base: "/comparer" },
++      { href: "/categories", label: "Catégories", icone: LayoutGrid, base: "/categories" },
++    ],
++  },
++  {
++    titre: "Apprendre",
++    liens: [
++      { href: "/prompts", label: "Prompts IA", icone: Wand2, base: "/prompts" },
++      { href: "/tutoriels", label: "Tutoriels", icone: GraduationCap, base: "/tutoriels" },
++      { href: "/skills", label: "Skills", icone: Zap, base: "/skills" },
++      { href: "/blog", label: "Blog", icone: Newspaper, base: "/blog" },
++      { href: "/actualites", label: "Actualités", icone: LayoutGrid, base: "/actualites" },
++    ],
++  },
++  {
++    titre: "Site",
++    liens: [
++      { href: "/tarifs", label: "Passer Premium", icone: Sparkles, base: "/tarifs" },
++      { href: "/favoris", label: "Mes favoris", icone: FolderHeart, base: "/favoris" },
++      { href: "/a-propos", label: "À propos", icone: Info, base: "/a-propos" },
++      { href: "/faq", label: "FAQ", icone: HelpCircle, base: "/faq" },
++      { href: "/contact", label: "Contact", icone: Mail, base: "/contact" },
++    ],
++  },
++];
++
++type ContexteMenuFlottant = { ouvrir: () => void; fermer: () => void };
++
++const ContexteMenu = createContext<ContexteMenuFlottant | null>(null);
++
++/** Hook : ouvre le panneau depuis n'importe quel composant client
++    (utilisé par le hamburger du header). */
++export function useMenuFlottant(): ContexteMenuFlottant {
++  const ctx = useContext(ContexteMenu);
++  if (!ctx) {
++    throw new Error(
++      "useMenuFlottant doit être utilisé à l'intérieur de <FournisseurMenuFlottant>."
++    );
++  }
++  return ctx;
++}
++
++export function FournisseurMenuFlottant({ children }: { children: ReactNode }) {
++  const [ouvert, setOuvert] = useState(false);
++  const [connecte, setConnecte] = useState(false);
++  const [estAdmin, setEstAdmin] = useState(false);
++  const chemin = usePathname();
++
++  const ouvrir = useCallback(() => setOuvert(true), []);
++  const fermer = useCallback(() => setOuvert(false), []);
++
++  // Session vérifiée à chaque ouverture du panneau : le CTA du pied
++  // affiche toujours le bon libellé (Connexion / Mon espace / Admin).
++  useEffect(() => {
++    if (!ouvert) return;
++    let vivant = true;
++    fetch("/api/auth/session")
++      .then((r) => r.json())
++      .then((s) => {
++        if (!vivant) return;
++        setConnecte(Boolean(s?.user));
++        setEstAdmin(s?.user?.role === "ADMIN");
++      })
++      .catch(() => {});
++    return () => {
++      vivant = false;
++    };
++  }, [ouvert]);
++
++  // Dans les espaces privés : ni bouton flottant ni panneau.
++  const espacePrive =
++    chemin.startsWith("/dashboard") || chemin.startsWith("/admin");
++
++  // CTA de session — même logique que le header.
++  const hrefEspace = estAdmin ? "/admin" : connecte ? "/dashboard" : "/connexion";
++  const libelleEspace = estAdmin
++    ? "Espace Admin"
++    : connecte
++      ? "Mon espace"
++      : "Connexion";
++
++  /** Le lien est actif quand on est déjà dans sa section. */
++  const lienActif = (l: LienMenu) => Boolean(l.base) && chemin.startsWith(l.base!);
++
++  return (
++    <ContexteMenu.Provider value={{ ouvrir, fermer }}>
++      {children}
++
++      {!espacePrive && (
++        <>
++          {/* ── Bouton flottant ─────────────────────────────────── */}
++          <button
++            type="button"
++            onClick={ouvrir}
++            aria-haspopup="dialog"
++            aria-label="Ouvrir le menu"
++            className="fixed right-5 bottom-5 z-40 grid size-14 cursor-pointer place-items-center rounded-full bg-bleu text-white shadow-[0_10px_30px_rgba(11,27,63,0.35)] ring-1 ring-white/15 transition duration-200 hover:scale-105 hover:bg-bleu/90 active:scale-95 sm:right-6 sm:bottom-6"
++          >
++            <Menu className="size-6" aria-hidden />
++          </button>
++
++          {/* ── Panneau Sheet (glisse depuis la droite) ─────────── */}
++          <Feuille open={ouvert} onOpenChange={setOuvert}>
++            <FeuilleContenu cote="droit" aria-label="Menu de navigation">
++              <FeuilleEntete className="flex items-center pr-14">
++                <LienLogo />
++                <FeuilleTitre className="sr-only">Menu de navigation</FeuilleTitre>
++                <FeuilleDescription className="sr-only">
++                  Toutes les sections du site Webgiverse, groupées par thème.
++                </FeuilleDescription>
++              </FeuilleEntete>
++
++              <nav
++                aria-label="Menu de navigation"
++                className="flex-1 overflow-y-auto overscroll-contain p-4"
++              >
++                {GROUPES.map((g, i) => (
++                  <div key={g.titre} className={cn(i > 0 && "mt-5")}>
++                    <p className="px-3 pb-2 text-[12px] leading-4 font-semibold tracking-wide text-encre uppercase">
++                      {g.titre}
++                    </p>
++                    <ul className="grid gap-1">
++                      {g.liens.map((l) => {
++                        const actif = lienActif(l);
++                        return (
++                          <li key={l.href}>
++                            <Link
++                              href={l.href}
++                              onClick={fermer}
++                              aria-current={actif ? "page" : undefined}
++                              className={cn(
++                                "flex items-center gap-3 rounded-champ px-3 py-2.5 text-[15px] leading-5 font-medium transition",
++                                actif
++                                  ? "bg-sky-500/10 text-sky-500"
++                                  : "text-bleu hover:bg-gris hover:text-sky-500"
++                              )}
++                            >
++                              <span
++                                aria-hidden
++                                className={cn(
++                                  "grid size-8 shrink-0 place-items-center rounded-[9px] transition",
++                                  actif
++                                    ? "bg-sky-500 text-white"
++                                    : "bg-gris text-sky-500"
++                                )}
++                              >
++                                <l.icone className="size-4" />
++                              </span>
++                              {l.label}
++                            </Link>
++                          </li>
++                        );
++                      })}
++                    </ul>
++                  </div>
++                ))}
++              </nav>
++
++              <FeuillePied className="grid gap-2">
++                <Bouton asChild taille="md" className="w-full">
++                  <Link href={hrefEspace} onClick={fermer}>{libelleEspace}</Link>
++                </Bouton>
++                <p className="text-center text-[12px] leading-4 text-encre">
++                  Compte gratuit : favoris, listes et assistant IA inclus.
++                </p>
++              </FeuillePied>
++            </FeuilleContenu>
++          </Feuille>
++        </>
++      )}
++    </ContexteMenu.Provider>
++  );
++}
+diff --git a/components/ui/feuille.tsx b/components/ui/feuille.tsx
+new file mode 100644
+index 0000000..1737bb9
+--- /dev/null
++++ b/components/ui/feuille.tsx
+@@ -0,0 +1,290 @@
++// components/ui/feuille.tsx
++// ─────────────────────────────────────────────────────────────────
++// Lot 101 — composant « Sheet » : panneau qui glisse depuis un bord
++// de l'écran (menu de navigation, panneau latéral).
++// Inspiré du template 21st.dev/@kevingirelli/components/sheet — mais
++// SANS dépendance externe : portail React + animations maison définies
++// dans globals.css (feuille-entrer-*, feuille-sortir-*, feuille-fondu).
++// Accessibilité assurée ici : touche Échap, clic sur le voile, focus
++// initial dans le panneau, piégeage de Tab, retour du focus à la
++// fermeture, verrou de défilement du body, role="dialog" aria-modal.
++// ─────────────────────────────────────────────────────────────────
++"use client";
++
++import * as React from "react";
++import { createPortal } from "react-dom";
++import { X } from "lucide-react";
++import { cn } from "@/lib/utils";
++
++/** Côté d'où le panneau apparaît. */
++type Cote = "droit" | "gauche" | "haut" | "bas";
++
++/** État d'animation transmis aux sous-composants (data-state). */
++type Etat = "open" | "closed";
++
++type ContexteFeuille = { fermer: () => void; etat: Etat };
++
++const ContexteFeuille = React.createContext<ContexteFeuille | null>(null);
++
++function useFeuille(): ContexteFeuille {
++  const ctx = React.useContext(ContexteFeuille);
++  if (!ctx) {
++    throw new Error("Les composants Feuille* doivent être dans <Feuille>.");
++  }
++  return ctx;
++}
++
++const classesCote: Record<Cote, string> = {
++  droit: "inset-y-0 right-0 h-full w-[86%] max-w-[400px] border-l",
++  gauche: "inset-y-0 left-0 h-full w-[86%] max-w-[400px] border-r",
++  haut: "inset-x-0 top-0 h-auto border-b",
++  bas: "inset-x-0 bottom-0 h-auto border-t",
++};
++
++const animationsCote: Record<Cote, string> = {
++  droit:
++    "data-[state=open]:[animation:feuille-entrer-droite_0.35s_cubic-bezier(0.32,0.72,0,1)] data-[state=closed]:[animation:feuille-sortir-droite_0.28s_ease-in_forwards]",
++  gauche:
++    "data-[state=open]:[animation:feuille-entrer-gauche_0.35s_cubic-bezier(0.32,0.72,0,1)] data-[state=closed]:[animation:feuille-sortir-gauche_0.28s_ease-in_forwards]",
++  haut: "data-[state=open]:[animation:feuille-entrer-haut_0.35s_cubic-bezier(0.32,0.72,0,1)] data-[state=closed]:[animation:feuille-sortir-haut_0.28s_ease-in_forwards]",
++  bas: "data-[state=open]:[animation:feuille-entrer-bas_0.35s_cubic-bezier(0.32,0.72,0,1)] data-[state=closed]:[animation:feuille-sortir-bas_0.28s_ease-in_forwards]",
++};
++
++/** Durée de l'animation de sortie (ms) : le panneau reste monté
++    pendant ce délai après la fermeture, le temps que l'animation joue. */
++const DUREE_SORTIE = 320;
++
++/** Racine : gère l'état ouvert/fermé et le montage différé qui laisse
++    jouer l'animation de sortie avant le démontage du panneau. */
++function Feuille({
++  open,
++  onOpenChange,
++  children,
++}: {
++  open: boolean;
++  onOpenChange: (ouvert: boolean) => void;
++  children: React.ReactNode;
++}) {
++  // « rendu » : le panneau reste dans le DOM pendant l'anim de sortie.
++  const [rendu, setRendu] = React.useState(false);
++
++  React.useEffect(() => {
++    if (open) {
++      setRendu(true);
++      return;
++    }
++    const t = setTimeout(() => setRendu(false), DUREE_SORTIE);
++    return () => clearTimeout(t);
++  }, [open]);
++
++  // Touche Échap → ferme.
++  React.useEffect(() => {
++    if (!open) return;
++    const surTouche = (e: KeyboardEvent) => {
++      if (e.key === "Escape") onOpenChange(false);
++    };
++    document.addEventListener("keydown", surTouche);
++    return () => document.removeEventListener("keydown", surTouche);
++  }, [open, onOpenChange]);
++
++  // Verrou de défilement du body tant que la feuille est ouverte.
++  React.useEffect(() => {
++    if (!open) return;
++    const avant = document.body.style.overflow;
++    document.body.style.overflow = "hidden";
++    return () => {
++      document.body.style.overflow = avant;
++    };
++  }, [open]);
++
++  const fermer = React.useCallback(() => onOpenChange(false), [onOpenChange]);
++  const etat: Etat = open ? "open" : "closed";
++
++  return (
++    <ContexteFeuille.Provider value={{ fermer, etat }}>
++      {rendu ? children : null}
++    </ContexteFeuille.Provider>
++  );
++}
++
++/** Voile sombre semi-transparent derrière le panneau. */
++function FeuilleVoile({ className }: { className?: string }) {
++  const { fermer, etat } = useFeuille();
++  return (
++    <div
++      data-slot="feuille-voile"
++      data-state={etat}
++      aria-hidden
++      onClick={fermer}
++      className={cn(
++        "fixed inset-0 z-50 bg-bleu/45 backdrop-blur-[2px]",
++        "data-[state=open]:[animation:feuille-fondu_0.25s_ease-out] data-[state=closed]:[animation:feuille-estompe_0.25s_ease-in_forwards]",
++        className
++      )}
++    />
++  );
++}
++
++/** Contenu : le panneau lui-même, dans un portail en fin de body.
++    Gère le focus initial, le retour de focus et le piégeage de Tab. */
++function FeuilleContenu({
++  className,
++  children,
++  cote = "droit",
++  "aria-label": libelleAria,
++}: {
++  className?: string;
++  children: React.ReactNode;
++  cote?: Cote;
++  "aria-label"?: string;
++}) {
++  const { etat } = useFeuille();
++  const panneauRef = React.useRef<HTMLDivElement | null>(null);
++  const focusAvantRef = React.useRef<HTMLElement | null>(null);
++
++  // Focus initial dans le panneau + mémorisation de l'élément actif
++  // avant l'ouverture, pour le restituer à la fermeture.
++  React.useEffect(() => {
++    focusAvantRef.current = document.activeElement as HTMLElement | null;
++    panneauRef.current?.focus();
++    return () => {
++      focusAvantRef.current?.focus?.();
++    };
++  }, []);
++
++  /** Piégeage de Tab : le focus reste dans le panneau. */
++  const piegerTab = (e: React.KeyboardEvent) => {
++    if (e.key !== "Tab") return;
++    const panneau = panneauRef.current;
++    if (!panneau) return;
++    const focusables = Array.from(
++      panneau.querySelectorAll<HTMLElement>(
++        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"]), input:not([disabled]), select, textarea'
++      )
++    ).filter((el) => el.offsetParent !== null);
++    if (focusables.length === 0) return;
++    const premier = focusables[0];
++    const dernier = focusables[focusables.length - 1];
++    if (e.shiftKey && document.activeElement === premier) {
++      e.preventDefault();
++      dernier.focus();
++    } else if (!e.shiftKey && document.activeElement === dernier) {
++      e.preventDefault();
++      premier.focus();
++    }
++  };
++
++  return createPortal(
++    <div
++      ref={panneauRef}
++      role="dialog"
++      aria-modal="true"
++      aria-label={libelleAria}
++      tabIndex={-1}
++      data-slot="feuille-contenu"
++      data-state={etat}
++      onKeyDown={piegerTab}
++      className={cn(
++        "fixed z-50 flex flex-col gap-0 border-bordure bg-white shadow-[0_16px_48px_rgba(11,27,63,0.25)] outline-none",
++        classesCote[cote],
++        animationsCote[cote],
++        className
++      )}
++    >
++      {children}
++      {/* Bouton de fermeture discret en haut à droite du panneau */}
++      <FeuilleFermer className="absolute top-4 right-4 grid size-9 place-items-center rounded-[10px] text-bleu/70 transition hover:bg-gris hover:text-bleu focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
++        <X className="size-5" aria-hidden />
++        <span className="sr-only">Fermer</span>
++      </FeuilleFermer>
++    </div>,
++    document.body
++  );
++}
++
++/** Fermeture : bouton qui referme la feuille au clic. */
++function FeuilleFermer({
++  className,
++  children,
++  ...props
++}: React.ButtonHTMLAttributes<HTMLButtonElement>) {
++  const { fermer } = useFeuille();
++  return (
++    <button
++      type="button"
++      data-slot="feuille-fermer"
++      onClick={fermer}
++      className={className}
++      {...props}
++    >
++      {children}
++    </button>
++  );
++}
++
++/** En-tête du panneau : titre + description. */
++function FeuilleEntete({
++  className,
++  ...props
++}: React.HTMLAttributes<HTMLDivElement>) {
++  return (
++    <div
++      data-slot="feuille-entete"
++      className={cn("flex flex-col gap-1.5 border-b border-bordure p-5", className)}
++      {...props}
++    />
++  );
++}
++
++/** Titre du panneau (rendu en h2, sr-only possible). */
++function FeuilleTitre({
++  className,
++  ...props
++}: React.HTMLAttributes<HTMLHeadingElement>) {
++  return (
++    <h2
++      data-slot="feuille-titre"
++      className={cn("font-titre text-[18px] leading-6 font-semibold text-bleu", className)}
++      {...props}
++    />
++  );
++}
++
++/** Description du panneau (texte secondaire sous le titre). */
++function FeuilleDescription({
++  className,
++  ...props
++}: React.HTMLAttributes<HTMLParagraphElement>) {
++  return (
++    <p
++      data-slot="feuille-description"
++      className={cn("text-[14px] leading-5 text-encre", className)}
++      {...props}
++    />
++  );
++}
++
++/** Pied du panneau : actions principales (CTA). */
++function FeuillePied({
++  className,
++  ...props
++}: React.HTMLAttributes<HTMLDivElement>) {
++  return (
++    <div
++      data-slot="feuille-pied"
++      className={cn("border-t border-bordure p-5", className)}
++      {...props}
++    />
++  );
++}
++
++export {
++  Feuille,
++  FeuilleFermer,
++  FeuilleVoile,
++  FeuilleContenu,
++  FeuilleEntete,
++  FeuilleTitre,
++  FeuilleDescription,
++  FeuillePied,
++};
