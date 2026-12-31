@@ -97,7 +97,7 @@ export default async function PagePrompts({ searchParams }: { searchParams: Para
     <>
       {/* ── Héros ───────────────────────────────────────────────── */}
       <section className="hero-verre border-b border-bordure">
-        <div className="mx-auto max-w-7xl px-4 py-12 text-center lg:py-16">
+        <div className="conteneur-page py-12 text-center lg:py-16">
           <p className="inline-flex items-center gap-2 rounded-[7px]  not-italic border border-sky-500/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
             <TerminalSquare className="size-3.5" aria-hidden /> Bibliothèque de prompts
           </p>
@@ -122,7 +122,7 @@ export default async function PagePrompts({ searchParams }: { searchParams: Para
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-10 lg:py-12">
+      <div className="conteneur-page py-10 lg:py-12">
         {/* ── Bandeau d'accès Premium ─────────────────────────────── */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-carte border border-sky-500/30 bg-sky-500/5 p-4 sm:px-6">
           <div className="flex items-start gap-3">
