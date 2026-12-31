@@ -70,7 +70,7 @@ export default async function PageSkills({ searchParams }: { searchParams: Param
     <>
       {/* ── Héros ─────────────────────────────────────────────────── */}
       <section className="hero-verre border-b border-bordure">
-        <div className="mx-auto max-w-7xl px-4 pt-12 pb-12 text-center lg:pt-16 lg:pb-16">
+        <div className="conteneur-page pt-12 pb-12 text-center lg:pt-16 lg:pb-16">
           <p className="inline-flex items-center gap-2 rounded-[7px]  not-italic border border-sky-500/30 bg-white px-4 py-1.5 text-[13px] leading-4 font-semibold text-sky-500">
             <Terminal className="size-3.5" aria-hidden /> Skills IA
           </p>
@@ -97,7 +97,7 @@ export default async function PageSkills({ searchParams }: { searchParams: Param
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-10 lg:py-12">
+      <div className="conteneur-page py-10 lg:py-12">
         {/* ── Bandeau selon le statut (fin, UNE ligne — plus de bloc
                verrou sur la liste, c'était le point demandé) ──────── */}
         <div
@@ -123,7 +123,7 @@ export default async function PageSkills({ searchParams }: { searchParams: Param
               </p>
             ) : (
               <p className="max-w-2xl text-[14px] leading-6 text-encre">
-                <strong className="font-semibold text-bleu">Parcours libre</strong> : explore les{" "}
+                <strong className="font-semibold text-bleu">Parcours libre</strong> : explore les {" "}
                 {stats.total} skills ci-dessous. L&apos;accès aux{" "}
                 <strong className="font-semibold text-bleu">fiches détaillées</strong> (article
                 complet, commande d&apos;installation, retours d&apos;usage) est{" "}
