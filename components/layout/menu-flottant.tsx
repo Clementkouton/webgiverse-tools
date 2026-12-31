@@ -12,6 +12,12 @@
 //   Apprendre, Site — le lien de la section en cours est surligné.
 // · Le pied du panneau adapte son CTA à la session : Connexion,
 //   Mon espace ou Espace Admin (même logique que le header).
+// · Connecté : une ligne « Se déconnecter » (icône LogOut, accent
+//   rouge) apparaît sous le CTA. Déconnexion RÉELLE côté client :
+//   POST /api/auth/signout via signOut() de next-auth/react puis
+//   rechargement complet de la page — le cookie de session est
+//   effacé pour de bon (même mécanisme éprouvé que le bouton du
+//   dashboard, voir components/auth/bouton-deconnexion.tsx).
 // · Dans le dashboard et la console admin le bouton flottant disparaît
 //   (ces espaces ont leur propre navigation latérale).
 // ─────────────────────────────────────────────────────────────────
@@ -36,6 +42,8 @@ import {
   HelpCircle,
   Info,
   LayoutGrid,
+  Loader2,
+  LogOut,
   Mail,
   Menu,
   Newspaper,
@@ -47,6 +55,7 @@ import {
   Zap,
   type LucideIcon,
 } from "lucide-react";
+import { signOut } from "next-auth/react";
 import {
   Feuille,
   FeuilleContenu,
@@ -118,6 +127,7 @@ export function FournisseurMenuFlottant({ children }: { children: ReactNode }) {
   const [ouvert, setOuvert] = useState(false);
   const [connecte, setConnecte] = useState(false);
   const [estAdmin, setEstAdmin] = useState(false);
+  const [deconnexionEnCours, setDeconnexionEnCours] = useState(false);
   const chemin = usePathname();
 
   const ouvrir = useCallback(() => setOuvert(true), []);
@@ -234,9 +244,38 @@ export function FournisseurMenuFlottant({ children }: { children: ReactNode }) {
                 <Bouton asChild taille="md" className="w-full">
                   <Link href={hrefEspace} onClick={fermer}>{libelleEspace}</Link>
                 </Bouton>
-                <p className="text-center text-[12px] leading-4 text-encre">
-                  Compte gratuit : favoris, listes et assistant IA inclus.
-                </p>
+                {connecte ? (
+                  /* Connecté : déconnexion réelle (POST /api/auth/signout
+                     + rechargement complet) — même mécanisme que le bouton
+                     « Se déconnecter » du dashboard. */
+                  <button
+                    type="button"
+                    disabled={deconnexionEnCours}
+                    onClick={() => {
+                      setDeconnexionEnCours(true);
+                      signOut({ redirectTo: "/" }).catch(() =>
+                        setDeconnexionEnCours(false)
+                      );
+                    }}
+                    className="flex min-h-11 w-full items-center gap-3 rounded-champ px-3 py-2.5 text-[15px] leading-5 font-medium text-red-600 transition hover:bg-red-50 active:scale-[0.99] disabled:cursor-wait disabled:opacity-60"
+                  >
+                    <span
+                      aria-hidden
+                      className="grid size-8 shrink-0 place-items-center rounded-[9px] bg-red-50 text-red-600"
+                    >
+                      {deconnexionEnCours ? (
+                        <Loader2 className="size-4 animate-spin" />
+                      ) : (
+                        <LogOut className="size-4" />
+                      )}
+                    </span>
+                    {deconnexionEnCours ? "Déconnexion…" : "Se déconnecter"}
+                  </button>
+                ) : (
+                  <p className="text-center text-[12px] leading-4 text-encre">
+                    Compte gratuit : favoris, listes et assistant IA inclus.
+                  </p>
+                )}
               </FeuillePied>
             </FeuilleContenu>
           </Feuille>
