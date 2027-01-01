@@ -40,13 +40,19 @@ function CarteOutilView({ outil }: { outil: OutilCarte }) {
     : null;
 
   return (
-    <div className="group relative flex h-full flex-col rounded-carte border border-bordure bg-white p-5 shadow-carte transition hover:-translate-y-0.5 hover:shadow-lg">
+    // Lot 102 — min-w-0 sur la RACINE de la carte : sans lui, la carte est
+    // un item de grille à min-width:auto et son contenu nowrap (tarif
+    // « Freemium — Pro à 12 €/mois »…) pousse la piste de grille au-delà
+    // du viewport → les cartes « débordent » de l'écran sur mobile.
+    <div className="group relative flex h-full min-w-0 flex-col rounded-carte border border-bordure bg-white p-5 shadow-carte transition hover:-translate-y-0.5 hover:shadow-lg">
       <div className="absolute right-3 top-3 z-10 flex items-center gap-1.5">
         <BoutonVote slug={outil.slug} compact />
         <CoeurFavori slug={outil.slug} />
       </div>
 
-      <Link href={`/outil/${outil.slug}`} className="flex h-full flex-col">
+      {/* min-w-0 ici aussi : le lien est l'item flex de la carte, la
+          largeur minimale doit rester compressible à chaque étage. */}
+      <Link href={`/outil/${outil.slug}`} className="flex h-full min-w-0 flex-col">
         <div className="mb-3 flex items-center gap-3 pr-16">
           {outil.logo ? (
             <img
@@ -88,7 +94,12 @@ function CarteOutilView({ outil }: { outil: OutilCarte }) {
                   className="inline-flex items-center gap-1 rounded-[7px]  not-italic bg-sky-500/10 px-2 py-0.5 text-xs font-medium text-sky-500"
                 >
                   <BadgeCheck className="size-3" aria-hidden />
-                  Vérifié le {verifie}
+                  {/* Lot 102 — mobile : icône + date seulement, pour que le
+                      badge tienne dans la carte sans passer sous les boutons
+                      vote/favori ; sm et plus : libellé complet. Le libellé
+                      reste disponible via l'infobulle (title) et la fiche. */}
+                  <span className="hidden sm:inline">Vérifié le</span>
+                  {verifie}
                 </span>
               )}
             </div>
@@ -102,7 +113,10 @@ function CarteOutilView({ outil }: { outil: OutilCarte }) {
           {outil.description}
         </p>
 
-        <div className="mt-auto flex items-center justify-between gap-2">
+        {/* Lot 102 — min-w-0 sur la rangée tarif : le libellé nowrap du
+            span.truncate ne pousse plus la largeur de la carte, il tronque
+            avec « … » comme prévu. */}
+        <div className="mt-auto flex min-w-0 items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2">
             <span className="truncate text-sm font-medium text-encre">
               {outil.tarif || "Voir le site"}
