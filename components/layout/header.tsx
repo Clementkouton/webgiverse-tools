@@ -14,6 +14,9 @@
 // Lot 101 — le menu mobile n'est plus un panneau déroulant sous la
 // barre : le hamburger (et le bouton flottant en bas à droite)
 // ouvrent le même « Sheet » glissant (menu-flottant.tsx).
+// Lot 102 — logo et boutons plus discrets sur mobile : bouton de
+// session compact (min-h-9) et hamburger size-10 sous sm ; tailles
+// standard dès sm.
 // ─────────────────────────────────────────────────────────────────
 "use client";
 import Link from "next/link";
@@ -183,11 +186,13 @@ export function Header() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <Bouton taille="sm" asChild>
+          {/* Lot 102 — bouton de session compact sur mobile (min-h-9),
+              taille sm standard à partir de sm. */}
+          <Bouton taille="sm" className="min-h-9 px-3.5 text-[13px] sm:min-h-10 sm:px-4 sm:text-[14px]" asChild>
             <Link href={hrefEspace}>{libelleEspace}</Link>
           </Bouton>
           <button
-            className="grid size-11 place-items-center rounded-[7px]  not-italic text-bleu hover:bg-sky-500/10 lg:hidden"
+            className="grid size-10 place-items-center rounded-[7px]  not-italic text-bleu hover:bg-sky-500/10 sm:size-11 lg:hidden"
             aria-haspopup="dialog"
             aria-label="Ouvrir le menu"
             onClick={ouvrir}
