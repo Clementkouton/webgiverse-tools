@@ -20,6 +20,8 @@
 //   dashboard, voir components/auth/bouton-deconnexion.tsx).
 // · Dans le dashboard et la console admin le bouton flottant disparaît
 //   (ces espaces ont leur propre navigation latérale).
+// Lot 102 — bouton flottant plus discret sur mobile : size-12 sous sm
+// (48 px au lieu de 56), size-14 conservé dès sm.
 // ─────────────────────────────────────────────────────────────────
 "use client";
 
@@ -173,12 +175,14 @@ export function FournisseurMenuFlottant({ children }: { children: ReactNode }) {
       {!espacePrive && (
         <>
           {/* ── Bouton flottant ─────────────────────────────────── */}
+          {/* Lot 102 — size-12 sous sm : moins d'emprise sur l'écran
+              mobile, la taille 56 px reste la référence dès sm. */}
           <button
             type="button"
             onClick={ouvrir}
             aria-haspopup="dialog"
             aria-label="Ouvrir le menu"
-            className="fixed right-5 bottom-5 z-40 grid size-14 cursor-pointer place-items-center rounded-full bg-bleu text-white shadow-[0_10px_30px_rgba(11,27,63,0.35)] ring-1 ring-white/15 transition duration-200 hover:scale-105 hover:bg-bleu/90 active:scale-95 sm:right-6 sm:bottom-6"
+            className="fixed right-5 bottom-5 z-40 grid size-12 cursor-pointer place-items-center rounded-full bg-bleu text-white shadow-[0_10px_30px_rgba(11,27,63,0.35)] ring-1 ring-white/15 transition duration-200 hover:scale-105 hover:bg-bleu/90 active:scale-95 sm:size-14 sm:right-6 sm:bottom-6"
           >
             <Menu className="size-6" aria-hidden />
           </button>
