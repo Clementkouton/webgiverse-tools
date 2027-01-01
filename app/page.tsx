@@ -18,6 +18,9 @@
 // abonnés Premium sur les fiches). Nouvelle section « Skills IA » avec
 // les 4 premières skills de /skills. Compteurs du héros enrichis avec
 // les totaux réels de prompts et de skills.
+// Lot 102 — boutons du héros et des CTA compacts sur mobile (taille
+// standard dès sm) ; les cartes « À la une » ne débordent plus
+// (correctif min-w-0 dans components/outil/carte-outil.tsx).
 import Link from "next/link";
 import { ArrowRight, ChevronRight, ExternalLink, Play, Search, Sparkles, Star } from "lucide-react";
 import { Bouton } from "@/components/ui/bouton";
@@ -194,14 +197,16 @@ export default async function Accueil() {
               aria-label="Rechercher un outil IA"
               className="min-h-11 w-full min-w-0 flex-1 bg-transparent text-[15px] text-bleu outline-none placeholder:text-encre/80"
             />
-            <Bouton type="submit">Rechercher</Bouton>
+            {/* Lot 102 — bouton de recherche compact sur mobile. */}
+            <Bouton type="submit" className="min-h-10 px-4 sm:min-h-11 sm:px-6">Rechercher</Bouton>
           </form>
 
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Bouton taille="lg" asChild>
+            {/* Lot 102 — CTA du héros compact sur mobile, taille lg dès sm. */}
+            <Bouton taille="lg" className="min-h-11 px-5 text-[15px] sm:min-h-12 sm:px-8 sm:text-[16px]" asChild>
               <Link href="/outils">Explorer l'annuaire <ArrowRight aria-hidden /></Link>
             </Bouton>
-            <Bouton variante="secondaire" taille="lg" asChild>
+            <Bouton variante="secondaire" taille="lg" className="min-h-11 px-5 text-[15px] sm:min-h-12 sm:px-8 sm:text-[16px]" asChild>
               <Link href="/assistant"> Lancer l'assistant</Link>
             </Bouton>
           </div>
@@ -340,7 +345,8 @@ export default async function Accueil() {
                     100 % gratuits à parcourir
                   </li>
                 </ul>
-                <Bouton taille="lg" asChild>
+                {/* Lot 102 — CTA compact sur mobile, taille lg dès sm. */}
+                <Bouton taille="lg" className="min-h-11 px-5 text-[15px] sm:min-h-12 sm:px-8 sm:text-[16px]" asChild>
                   <Link href="/tutoriels">Commencer à apprendre <ArrowRight aria-hidden /></Link>
                 </Bouton>
               </div>
@@ -543,8 +549,8 @@ export default async function Accueil() {
             Webgiverse t'accompagne pour apprendre, créer et réussir avec l'IA — en français, sans jargon.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Bouton taille="lg" asChild><Link href="/outils">Explorer l'annuaire <ArrowRight aria-hidden /></Link></Bouton>
-            <Bouton variante="sombre" taille="lg" asChild><Link href="/assistant"> Lancer l'assistant</Link></Bouton>
+            <Bouton taille="lg" className="min-h-11 px-5 text-[15px] sm:min-h-12 sm:px-8 sm:text-[16px]" asChild><Link href="/outils">Explorer l'annuaire <ArrowRight aria-hidden /></Link></Bouton>
+            <Bouton variante="sombre" taille="lg" className="min-h-11 px-5 text-[15px] sm:min-h-12 sm:px-8 sm:text-[16px]" asChild><Link href="/assistant"> Lancer l'assistant</Link></Bouton>
           </div>
         </div>
       </section>
